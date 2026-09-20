@@ -8,7 +8,10 @@ size = Vector2(64, 64)
 
 [node name="Player" type="CharacterBody2D" unique_id=922773309]
 collision_layer = 2
+safe_margin = 0.1
 script = ExtResource("1_6ln3a")
+MaxWalkSpeed = 300.0
+DecelRate = 100.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1869194390]
 scale = Vector2(0.5, 0.5)
@@ -16,3 +19,18 @@ texture = ExtResource("2_6kqjw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1597867867]
 shape = SubResource("RectangleShape2D_3ivh0")
+
+[node name="WallCast1" type="RayCast2D" parent="." unique_id=1063897142]
+unique_name_in_owner = true
+target_position = Vector2(48, 32)
+collision_mask = 2
+
+[node name="WallCast2" type="RayCast2D" parent="." unique_id=2119762910]
+unique_name_in_owner = true
+target_position = Vector2(-48, 32)
+collision_mask = 2
+
+[node name="WallJumpLock" type="Timer" parent="." unique_id=347929618]
+unique_name_in_owner = true
+wait_time = 0.2
+one_shot = true

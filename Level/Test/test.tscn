@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://c1irnushf3pi3"]
 
 [ext_resource type="PackedScene" uid="uid://cdj2y1txxlwpe" path="res://Char/player.tscn" id="1_lp4xe"]
-[ext_resource type="TileSet" uid="uid://qw5xns3ky5ph" path="res://Level/Test/tileset_test.tres" id="2_03v6v"]
+[ext_resource type="TileSet" uid="uid://qw5xns3ky5ph" path="res://Level/Test/Tileset/tileset_test.tres" id="2_03v6v"]
 [ext_resource type="Script" uid="uid://bkgb1tj3bxca0" path="res://Level/Test/pick_up.gd" id="3_dfkc8"]
 [ext_resource type="Texture2D" uid="uid://dht674q4t7plk" path="res://assets/rock-svgrepo-com.svg" id="4_jkgxf"]
 

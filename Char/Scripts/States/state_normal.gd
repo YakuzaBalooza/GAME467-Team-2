@@ -1,0 +1,58 @@
+extends State
+##The Normal state is for any "normal" gameplay movement and actions.
+##This includes walking and jumping.
+
+@export_group("Physics Vars")
+##The maximum walk speed of the player.
+@export var MaxWalkSpeed : float = 450.0
+##Rate at which player decelerates horizontal speed to 0.
+@export var DecelRate : float = 1.0
+##The upwards force applied to the player when jumping.
+@export var JumpForce : float = -500
+##Scale of gravity force when jumping.
+@export var GravityScale : float = 2.0
+##Scale of gravity force when not jumping.
+@export var GravityScaleJump : float = 1.0
+##The maximum number of jumps the player can perform.
+@export var MaxJumpCount : int = 1
+
+func enter() -> void:
+	pass #Pass to bypass inherit animation logic, since Normal handles multiple states itself.
+
+func process_physics(delta: float) -> State:
+	#Handle gravity force.
+	if !parent.is_on_floor():
+		var s : float = GravityScale
+		if Input.is_action_pressed("Jump"): s = GravityScaleJump
+		if Input.is_action_pressed("MoveDown"): s *= 1.5
+		parent.velocity += parent.get_gravity() * delta * s
+	
+	#Handle jump force, if jumping is allowed.
+	if can_wall_jump():
+		parent.velocity.y = JumpForce
+		%WallJumpLock.start()
+		if %WallCast1.is_colliding():
+			parent.velocity.x = MaxWalkSpeed * -1 * 1.2
+		else:
+			parent.velocity.x = MaxWalkSpeed * 1.2
+	elif can_jump():
+		parent.velocity.y = JumpForce
+	
+	if can_move():
+		#Handle movement (accel + decel).
+		var direction := Input.get_axis("MoveLeft", "MoveRight")
+		if direction:
+			parent.velocity.x = direction * MaxWalkSpeed
+		elif !is_zero_approx(parent.velocity.x):
+			parent.velocity.x = move_toward(parent.velocity.x, 0, DecelRate)
+	
+	parent.move_and_slide()
+	
+	return null
+
+func can_move() -> bool:
+	return %WallJumpLock.is_stopped()
+func can_jump() -> bool:
+	return parent.is_on_floor() and Input.is_action_just_pressed("Jump")
+func can_wall_jump() -> bool:
+	return Input.is_action_just_pressed("Jump") and parent.is_on_wall_only() and (%WallCast1.is_colliding() or %WallCast2.is_colliding())

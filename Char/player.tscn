@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://wymkusenxd5j" path="res://Char/Scripts/player.gd" id="1_6ln3a"]
 [ext_resource type="Texture2D" uid="uid://64uj2hr81csa" path="res://icon.svg" id="2_6kqjw"]
+[ext_resource type="Script" uid="uid://clxoe8forvl6k" path="res://Char/Scripts/States/state_machine.gd" id="3_6kqjw"]
+[ext_resource type="Script" uid="uid://b40eycchqb6lv" path="res://Char/Scripts/States/state_normal.gd" id="4_bu0ex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3ivh0"]
 size = Vector2(64, 64)
@@ -19,6 +21,17 @@ texture = ExtResource("2_6kqjw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1597867867]
 shape = SubResource("RectangleShape2D_3ivh0")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1261535627 node_paths=PackedStringArray("state_start")]
+unique_name_in_owner = true
+script = ExtResource("3_6kqjw")
+state_start = NodePath("Normal")
+metadata/_custom_type_script = "uid://clxoe8forvl6k"
+
+[node name="Normal" type="Node" parent="StateMachine" unique_id=962321454]
+script = ExtResource("4_bu0ex")
+MaxWalkSpeed = 300.0
+DecelRate = 100.0
 
 [node name="WallCast1" type="RayCast2D" parent="." unique_id=1063897142]
 unique_name_in_owner = true

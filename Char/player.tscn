@@ -47,3 +47,13 @@ collision_mask = 2
 unique_name_in_owner = true
 wait_time = 0.2
 one_shot = true
+
+[node name="Interaction_Prompt_Text" type="Label" parent="." unique_id=37751146]
+visible = false
+offset_left = -122.0
+offset_top = -61.0
+offset_right = 127.0
+offset_bottom = -38.0
+text = "Placeholder Button Prompt Text"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true

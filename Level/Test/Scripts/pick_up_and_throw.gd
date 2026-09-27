@@ -1,0 +1,129 @@
+extends RigidBody2D
+
+@export var item_name: String = "Rock"
+@export var throw_speed: float = 900.0
+
+@export_group("Physics Tuning")
+@export var friction_val: float = 1.0
+@export var bounce_val: float = 0.0
+@export var angular_damp_val: float = 8.0
+@export var linear_damp_val: float = 1.0
+
+# Thresholds where the rock is considered "settled" so that the interaction prompt can come up again
+@export_group("Settlement Thresholds")
+@export var max_settled_linear_speed: float = 5.0
+@export var max_settled_angular_speed: float = 0.2
+@export var min_floor_normal_y: float = -0.7  # Max ~45 degree slope
+
+var player_in_range: bool = false
+var held: bool = false
+var can_be_picked_up: bool = true
+var player_ref: Node2D = null
+
+@onready var orig_layer: int = collision_layer
+@onready var orig_mask: int = collision_mask
+
+func _ready() -> void:
+	contact_monitor = true
+	max_contacts_reported = 4
+	
+	# Prevent tunneling through walls when crushed or moving fast
+	continuous_cd = CCD_MODE_CAST_RAY
+	
+	# Apply physics damping directly
+	angular_damp = angular_damp_val
+	linear_damp = linear_damp_val
+	
+	# Create and apply the PhysicsMaterial in code
+	var mat = PhysicsMaterial.new()
+	mat.friction = friction_val
+	mat.bounce = bounce_val
+	physics_material_override = mat #Assign the properties above to the RigidBody2D's Physics Material Override slot
+	
+	$Rock_Interactable_Area.body_entered.connect(_on_area_body_entered)
+	$Rock_Interactable_Area.body_exited.connect(_on_area_body_exited)
+
+func _on_area_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		player_in_range = true
+		player_ref = body
+		
+		# Undo direct character collision to prevent crushing into wall geometry
+		add_collision_exception_with(body)
+		
+		if not held and can_be_picked_up:
+			_show_player_prompt(true)
+
+func _on_area_body_exited(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		player_in_range = false
+		if not held:
+			_show_player_prompt(false)
+			player_ref = null
+
+func _unhandled_input(event: InputEvent) -> void:
+	if held and event.is_action_pressed("Throw"):
+		_throw()
+	elif player_in_range and not held and can_be_picked_up and event.is_action_pressed("Interact"):
+		_pick_up()
+
+func _pick_up() -> void:
+	if not is_instance_valid(player_ref):
+		return
+		
+	held = true
+	can_be_picked_up = false
+	_show_player_prompt(false)
+	
+	# Disable body collisions while rock is held
+	collision_layer = 0
+	collision_mask = 0
+	linear_velocity = Vector2.ZERO
+	angular_velocity = 0.0
+
+func _physics_process(_delta: float) -> void:
+	if held and is_instance_valid(player_ref):
+		if player_ref.has_node("Carried_Rock_Position"):
+			global_position = player_ref.get_node("Carried_Rock_Position").global_position
+		else:
+			global_position = player_ref.global_position + Vector2(0, -50)
+
+func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+	if held or can_be_picked_up:
+		return
+
+	for i in range(state.get_contact_count()):
+		var contact_normal = state.get_contact_local_normal(i)
+		
+		var is_stable_floor = contact_normal.y < min_floor_normal_y
+		var is_not_moving = linear_velocity.length() < max_settled_linear_speed
+		var is_not_rolling = abs(angular_velocity) < max_settled_angular_speed
+
+		if is_stable_floor and is_not_moving and is_not_rolling:
+			can_be_picked_up = true
+			if player_in_range:
+				_show_player_prompt(true)
+			break
+
+func _throw() -> void:
+	held = false
+	can_be_picked_up = false
+	
+	# Restore standard collisions instantly
+	collision_layer = orig_layer
+	collision_mask = orig_mask
+	
+	var mouse_pos: Vector2 = get_global_mouse_position()
+	var throw_dir: Vector2 = (mouse_pos - global_position).normalized()
+	
+	linear_velocity = throw_dir * throw_speed
+
+func _show_player_prompt(visible_state: bool) -> void:
+	if not is_instance_valid(player_ref):
+		return
+		
+	if player_ref.has_node("Interaction_Prompt_Text"):
+		var prompt = player_ref.get_node("Interaction_Prompt_Text")
+		prompt.visible = visible_state
+		if visible_state:
+			prompt.text = "[E] Pick up %s" % item_name

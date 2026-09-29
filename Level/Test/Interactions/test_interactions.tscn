@@ -26,9 +26,10 @@ collision_mask = 2
 [node name="Rock" parent="." unique_id=1178682023 node_paths=PackedStringArray("switch_label") instance=ExtResource("2_r1r02")]
 position = Vector2(252, 578)
 mass = 10.0
+gravity_scale = 1.5
 continuous_cd = 1
 max_contacts_reported = 10
-throw_speed = 2000.0
+throw_speed = 1000.0
 switch_label = NodePath("../Switch_Label")
 
 [node name="Trajectory_Line" type="Line2D" parent="Rock" unique_id=1156168489]

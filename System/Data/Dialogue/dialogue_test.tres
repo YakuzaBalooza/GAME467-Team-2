@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://ww45fulr41n0"]
+
+[ext_resource type="Texture2D" uid="uid://b70kavpea5oc4" path="res://Level/Test/Dialogue/test.png" id="1_a3n0a"]
+[ext_resource type="Script" uid="uid://daqld867c2jdh" path="res://System/Data/Dialogue/dialogue_data.gd" id="1_hn8ti"]
+[ext_resource type="Texture2D" uid="uid://h1373u0tnonb" path="res://Level/Test/Dialogue/test2.png" id="2_i21pt"]
+
+[resource]
+script = ExtResource("1_hn8ti")
+Text = Array[String](["Speaker 1", "Speaker 2", "Speaker 1 (again)"])
+Portraits = Array[Texture]([ExtResource("1_a3n0a"), ExtResource("2_i21pt"), ExtResource("1_a3n0a")])
+metadata/_custom_type_script = "uid://daqld867c2jdh"

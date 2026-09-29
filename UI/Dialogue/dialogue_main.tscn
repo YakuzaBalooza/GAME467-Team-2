@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://qgatnu54ek3q"]
+
+[ext_resource type="Script" uid="uid://dqv5ef0wbx0bh" path="res://UI/Dialogue/dialogue_main.gd" id="1_0eqxj"]
+[ext_resource type="Texture2D" uid="uid://b70kavpea5oc4" path="res://Level/Test/Dialogue/test.png" id="1_fdmqy"]
+[ext_resource type="Theme" uid="uid://ddmgkhxsh4itr" path="res://UI/Common/Theme/BodyText.tres" id="2_ra8k0"]
+
+[sub_resource type="Animation" id="Animation_20puq"]
+resource_name = "Hide"
+length = 0.5
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:scale:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(1, 0, 0, 0.1, -0.77498025, 0, -0.16666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+
+[sub_resource type="Animation" id="Animation_23li3"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:scale:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_0eqxj"]
+resource_name = "Show"
+length = 0.5
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:scale:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(0, 0, 0, 0.13333334, 0.95066255, 1, -0.16666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_23li3"]
+_data = {
+&"Hide": SubResource("Animation_20puq"),
+&"RESET": SubResource("Animation_23li3"),
+&"Show": SubResource("Animation_0eqxj")
+}
+
+[node name="DialogueMain" type="Control" unique_id=1667465287]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0eqxj")
+
+[node name="Panel" type="Panel" parent="." unique_id=938995922]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 192.0
+offset_top = 32.0
+offset_right = -192.0
+offset_bottom = 160.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="Portrait" type="TextureRect" parent="Panel" unique_id=2027009059]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 112.0
+offset_bottom = 112.0
+size_flags_horizontal = 0
+texture = ExtResource("1_fdmqy")
+expand_mode = 1
+
+[node name="Text" type="Label" parent="Panel" unique_id=1584094414]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 128.0
+offset_top = 10.0
+offset_right = -32.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+theme = ExtResource("2_ra8k0")
+text = "This is some test dialogue.
+It should show when in screens dedicated to story beats or dialogue.
+"
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Anim" type="AnimationPlayer" parent="." unique_id=1034942743]
+libraries/ = SubResource("AnimationLibrary_23li3")
+
+[node name="ChangeDelay" type="Timer" parent="." unique_id=1173158345]
+unique_name_in_owner = true
+one_shot = true

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://d32fdsyigwphv"]
+
+[ext_resource type="Script" uid="uid://ba168gommbe3p" path="res://Level/Test/Dialogue/dialogue_collider.gd" id="1_823o5"]
+[ext_resource type="Resource" uid="uid://ww45fulr41n0" path="res://System/Data/Dialogue/dialogue_test.tres" id="2_b4u2j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ivh0"]
+size = Vector2(128, 128)
+
+[node name="Node2D" type="Area2D" unique_id=550144982]
+script = ExtResource("1_823o5")
+res = ExtResource("2_b4u2j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1013386655]
+shape = SubResource("RectangleShape2D_3ivh0")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

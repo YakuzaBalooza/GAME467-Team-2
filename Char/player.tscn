@@ -57,3 +57,6 @@ offset_bottom = -38.0
 text = "Placeholder Button Prompt Text"
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="Held_Rock_Position" type="Marker2D" parent="." unique_id=195216703]
+position = Vector2(0, -58)

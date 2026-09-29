@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dht674q4t7plk"
-path="res://.godot/imported/rock-svgrepo-com.svg-6e3b9907676387030d7076f8294e76f2.ctex"
+uid="uid://y1xu3s6jo4r8"
+path="res://.godot/imported/PracticeTarget.png-b4d980273a46f6a336b36b6c0e106704.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/rock-svgrepo-com.svg"
-dest_files=["res://.godot/imported/rock-svgrepo-com.svg-6e3b9907676387030d7076f8294e76f2.ctex"]
+source_file="res://Level/Test/Interactions/Switch/PracticeTarget.png"
+dest_files=["res://.godot/imported/PracticeTarget.png-b4d980273a46f6a336b36b6c0e106704.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

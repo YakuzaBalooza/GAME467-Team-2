@@ -14,7 +14,9 @@ extends RigidBody2D
 @export var max_settled_linear_speed: float = 5.0
 @export var max_settled_angular_speed: float = 0.2
 @export var min_floor_normal_y: float = -0.7  # Max ~45 degree slope
+@export var switch_label: Label
 
+var label_tween: Tween
 var player_in_range: bool = false
 var held: bool = false
 var can_be_picked_up: bool = true
@@ -22,6 +24,7 @@ var player_ref: Node2D = null
 
 @onready var orig_layer: int = collision_layer
 @onready var orig_mask: int = collision_mask
+@onready var trajectory: Line2D = $Trajectory_Line
 
 func _ready() -> void:
 	contact_monitor = true
@@ -42,6 +45,12 @@ func _ready() -> void:
 	
 	$Rock_Interactable_Area.body_entered.connect(_on_area_body_entered)
 	$Rock_Interactable_Area.body_exited.connect(_on_area_body_exited)
+	
+	body_entered.connect(func(body):
+		if body.name == "Switch":
+			player_ref = get_tree().get_first_node_in_group("player")
+			_pick_up()
+			_flash_switch_label())
 
 func _on_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
@@ -83,8 +92,8 @@ func _pick_up() -> void:
 
 func _physics_process(_delta: float) -> void:
 	if held and is_instance_valid(player_ref):
-		if player_ref.has_node("Carried_Rock_Position"):
-			global_position = player_ref.get_node("Carried_Rock_Position").global_position
+		if player_ref.has_node("Held_Rock_Position"):
+			global_position = player_ref.get_node("Held_Rock_Position").global_position
 		else:
 			global_position = player_ref.global_position + Vector2(0, -50)
 
@@ -127,3 +136,30 @@ func _show_player_prompt(visible_state: bool) -> void:
 		prompt.visible = visible_state
 		if visible_state:
 			prompt.text = "[E] Pick up %s" % item_name
+			
+func _process(_delta: float) -> void:
+	trajectory.top_level = true
+	trajectory.global_position = Vector2.ZERO
+	trajectory.clear_points()
+	if not held or not Input.is_action_pressed("Aim"):
+		return
+
+	var pos: Vector2 = global_position
+	var vel: Vector2 = (get_global_mouse_position() - pos).normalized() * throw_speed
+	var gravity: Vector2 = ProjectSettings.get_setting("physics/2d/default_gravity_vector") * ProjectSettings.get_setting("physics/2d/default_gravity") * gravity_scale
+	var dt := 1.0 / 60.0
+
+	for i in 60:
+		trajectory.add_point(pos)
+		vel += gravity * dt
+		vel *= clampf(1.0 - linear_damp * dt, 0.0, 1.0)
+		pos += vel * dt
+
+
+func _flash_switch_label() -> void:
+	if label_tween:
+		label_tween.kill()
+	switch_label.modulate.a = 1.0
+	label_tween = create_tween()
+	label_tween.tween_interval(0.5)
+	label_tween.tween_property(switch_label, "modulate:a", 0.0, 1.0)

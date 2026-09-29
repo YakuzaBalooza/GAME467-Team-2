@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://o1ur0x21il6q"]
+
+[ext_resource type="Texture2D" uid="uid://y1xu3s6jo4r8" path="res://Level/Test/Interactions/Switch/PracticeTarget.png" id="1_esawe"]
+
+[sub_resource type="GDScript" id="GDScript_esawe"]
+script/source = "extends StaticBody2D
+
+signal activated
+
+var is_pressed := false
+
+func hit() -> void:
+	if is_pressed:
+		return
+	is_pressed = true
+	activated.emit()
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6pmnr"]
+radius = 23.021729
+
+[node name="Switch" type="StaticBody2D" unique_id=2055527107 groups=["switch"]]
+collision_layer = 2
+script = SubResource("GDScript_esawe")
+
+[node name="Switch_Image" type="Sprite2D" parent="." unique_id=1948595855]
+texture = ExtResource("1_esawe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1442447280]
+position = Vector2(-1, -6)
+shape = SubResource("CircleShape2D_6pmnr")

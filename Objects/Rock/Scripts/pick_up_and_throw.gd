@@ -1,4 +1,4 @@
-extends RigidBody2D
+class_name Rock extends RigidBody2D
 
 @export var item_name: String = "Rock"
 @export var throw_speed: float = 900.0

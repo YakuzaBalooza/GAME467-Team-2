@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c47x2kl5rsn6t"]
+
+[ext_resource type="Script" uid="uid://dvojwjq1xo7x8" path="res://Objects/SequenceMgr/sequence_mgr.gd" id="1_68k6o"]
+
+[node name="SequenceMgr" type="Node2D" unique_id=1976225944]
+script = ExtResource("1_68k6o")

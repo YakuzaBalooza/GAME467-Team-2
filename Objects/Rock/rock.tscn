@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bi2320vc315f1"]
 
-[ext_resource type="Script" uid="uid://bkgb1tj3bxca0" path="res://Level/Test/Interactions/Rock/pick_up_and_throw.gd" id="1_uahat"]
-[ext_resource type="Texture2D" uid="uid://dht674q4t7plk" path="res://Level/Test/Interactions/Rock/rock_placeholder_image.svg" id="2_rimyn"]
+[ext_resource type="Script" uid="uid://bkgb1tj3bxca0" path="res://Objects/Rock/Scripts/pick_up_and_throw.gd" id="1_uahat"]
+[ext_resource type="Texture2D" uid="uid://dht674q4t7plk" path="res://Objects/Rock/Sprites/rock_placeholder_image.svg" id="2_rimyn"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qa2gp"]
 radius = 12.0

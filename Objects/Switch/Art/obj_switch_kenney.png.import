@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dht674q4t7plk"
-path="res://.godot/imported/rock_placeholder_image.svg-f801471acea4bcc937d156856e1f86cf.ctex"
+uid="uid://b7l03klvop307"
+path="res://.godot/imported/obj_switch_kenney.png-6694722bc42a8b9a5174b87a43a93229.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Level/Test/Interactions/Rock/rock_placeholder_image.svg"
-dest_files=["res://.godot/imported/rock_placeholder_image.svg-f801471acea4bcc937d156856e1f86cf.ctex"]
+source_file="res://Objects/Switch/Art/obj_switch_kenney.png"
+dest_files=["res://.godot/imported/obj_switch_kenney.png-6694722bc42a8b9a5174b87a43a93229.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

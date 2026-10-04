@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://2r72d3dooefa"]
+
+[ext_resource type="Script" uid="uid://lv5gd7l88qgr" path="res://Objects/MovingPlat/moving_plat.gd" id="1_durh8"]
+
+[node name="MovingPlat" type="Node2D" unique_id=1065032186]
+script = ExtResource("1_durh8")

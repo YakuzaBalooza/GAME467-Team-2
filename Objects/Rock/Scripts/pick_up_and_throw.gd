@@ -20,7 +20,7 @@ var label_tween: Tween
 var player_in_range: bool = false
 var held: bool = false
 var can_be_picked_up: bool = true
-var player_ref: Node2D = null
+var player_ref: Player = null
 
 @onready var orig_layer: int = collision_layer
 @onready var orig_mask: int = collision_mask
@@ -126,6 +126,8 @@ func _throw() -> void:
 	var throw_dir: Vector2 = (mouse_pos - global_position).normalized()
 	
 	linear_velocity = throw_dir * throw_speed
+	
+	player_ref.do_throw_anim()
 
 func _show_player_prompt(visible_state: bool) -> void:
 	if not is_instance_valid(player_ref):

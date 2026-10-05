@@ -1,12 +1,248 @@
 [gd_scene format=3 uid="uid://cdj2y1txxlwpe"]
 
 [ext_resource type="Script" uid="uid://wymkusenxd5j" path="res://Char/Scripts/player.gd" id="1_6ln3a"]
-[ext_resource type="Texture2D" uid="uid://64uj2hr81csa" path="res://icon.svg" id="2_6kqjw"]
+[ext_resource type="Texture2D" uid="uid://dtpwvcx3s3j0h" path="res://Char/Sprites/char_sprites.png" id="2_0x27b"]
 [ext_resource type="Script" uid="uid://clxoe8forvl6k" path="res://Char/Scripts/States/state_machine.gd" id="3_6kqjw"]
 [ext_resource type="Script" uid="uid://b40eycchqb6lv" path="res://Char/Scripts/States/state_normal.gd" id="4_bu0ex"]
+[ext_resource type="Script" uid="uid://cyitm42362oec" path="res://Char/Scripts/States/state_transition.gd" id="5_0x27b"]
+
+[sub_resource type="Animation" id="Animation_xey1r"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_0x27b"]
+resource_name = "idle"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"idle", 1.0, false],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_wbaqb"]
+resource_name = "jump"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"jump", 1.0, false],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_kyi06"]
+resource_name = "throw"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"throw", 1.0, false],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_d6ky0"]
+resource_name = "walk"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"walk", 1.0, false],
+"method": &"play"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xey1r"]
+_data = {
+&"RESET": SubResource("Animation_xey1r"),
+&"idle": SubResource("Animation_0x27b"),
+&"jump": SubResource("Animation_wbaqb"),
+&"throw": SubResource("Animation_kyi06"),
+&"walk": SubResource("Animation_d6ky0")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0x27b"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xey1r"]
+animation = &"jump"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wbaqb"]
+animation = &"throw"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kyi06"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_d6ky0"]
+advance_mode = 2
+advance_expression = "throw"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_salyf"]
+advance_mode = 2
+advance_expression = "!throw"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_r5blc"]
+advance_mode = 2
+advance_expression = "velocity"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i7p6t"]
+advance_mode = 2
+advance_expression = "!is_on_floor()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_42x74"]
+advance_mode = 2
+advance_expression = "!is_on_floor()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_52qfy"]
+advance_mode = 2
+advance_expression = "is_on_floor()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2t8eg"]
+advance_mode = 2
+advance_expression = "!throw"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_dkihf"]
+advance_mode = 2
+advance_expression = "!velocity"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0x27b"]
+advance_mode = 2
+advance_expression = "throw"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xey1r"]
+advance_mode = 2
+advance_expression = "throw"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wbaqb"]
+advance_mode = 2
+advance_expression = "throw"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_kyi06"]
+states/End/position = Vector2(704, 101.76)
+states/Start/position = Vector2(206.4, 100.8)
+states/idle/node = SubResource("AnimationNodeAnimation_0x27b")
+states/idle/position = Vector2(386.88, 153.168)
+states/jump/node = SubResource("AnimationNodeAnimation_xey1r")
+states/jump/position = Vector2(591.45593, 154.16641)
+states/throw/node = SubResource("AnimationNodeAnimation_wbaqb")
+states/throw/position = Vector2(387.2, 59.6)
+states/walk/node = SubResource("AnimationNodeAnimation_kyi06")
+states/walk/position = Vector2(591.51996, 58.767998)
+transitions = ["Start", "throw", SubResource("AnimationNodeStateMachineTransition_d6ky0"), "throw", "idle", SubResource("AnimationNodeStateMachineTransition_salyf"), "idle", "walk", SubResource("AnimationNodeStateMachineTransition_r5blc"), "idle", "jump", SubResource("AnimationNodeStateMachineTransition_i7p6t"), "walk", "jump", SubResource("AnimationNodeStateMachineTransition_42x74"), "jump", "idle", SubResource("AnimationNodeStateMachineTransition_52qfy"), "Start", "idle", SubResource("AnimationNodeStateMachineTransition_2t8eg"), "walk", "idle", SubResource("AnimationNodeStateMachineTransition_dkihf"), "jump", "throw", SubResource("AnimationNodeStateMachineTransition_0x27b"), "idle", "throw", SubResource("AnimationNodeStateMachineTransition_xey1r"), "walk", "throw", SubResource("AnimationNodeStateMachineTransition_wbaqb")]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xey1r"]
+atlas = ExtResource("2_0x27b")
+region = Rect2(0, 0, 240, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wbaqb"]
+atlas = ExtResource("2_0x27b")
+region = Rect2(240, 0, 240, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kyi06"]
+atlas = ExtResource("2_0x27b")
+region = Rect2(720, 0, 240, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d6ky0"]
+atlas = ExtResource("2_0x27b")
+region = Rect2(0, 800, 240, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_salyf"]
+atlas = ExtResource("2_0x27b")
+region = Rect2(240, 800, 240, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r5blc"]
+atlas = ExtResource("2_0x27b")
+region = Rect2(480, 800, 240, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i7p6t"]
+atlas = ExtResource("2_0x27b")
+region = Rect2(0, 400, 240, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_42x74"]
+atlas = ExtResource("2_0x27b")
+region = Rect2(240, 400, 240, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_52qfy"]
+atlas = ExtResource("2_0x27b")
+region = Rect2(480, 400, 240, 400)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bu0ex"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xey1r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wbaqb")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kyi06")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d6ky0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_salyf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r5blc")
+}],
+"loop": 0,
+"name": &"throw",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i7p6t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_42x74")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_52qfy")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3ivh0"]
-size = Vector2(64, 64)
+size = Vector2(48, 72)
 
 [node name="Player" type="CharacterBody2D" unique_id=922773309]
 collision_layer = 2
@@ -17,11 +253,25 @@ DecelRate = 100.0
 GravityScale = 3.0
 GravityScaleJump = 1.8
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1869194390]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_6kqjw")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1422021779]
+root_node = NodePath("../Sprite2D")
+libraries/ = SubResource("AnimationLibrary_xey1r")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=448173020]
+root_node = NodePath("%Sprite2D")
+tree_root = SubResource("AnimationNodeStateMachine_kyi06")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=758691649]
+unique_name_in_owner = true
+position = Vector2(0, -44)
+scale = Vector2(0.25, 0.25)
+sprite_frames = SubResource("SpriteFrames_bu0ex")
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1597867867]
+position = Vector2(0, -36)
 shape = SubResource("RectangleShape2D_3ivh0")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1261535627 node_paths=PackedStringArray("state_start")]
@@ -35,13 +285,18 @@ script = ExtResource("4_bu0ex")
 MaxWalkSpeed = 300.0
 DecelRate = 100.0
 
+[node name="Transition" type="Node" parent="StateMachine" unique_id=623382998]
+script = ExtResource("5_0x27b")
+
 [node name="WallCast1" type="RayCast2D" parent="." unique_id=1063897142]
 unique_name_in_owner = true
+position = Vector2(0, -56)
 target_position = Vector2(48, 32)
 collision_mask = 2
 
 [node name="WallCast2" type="RayCast2D" parent="." unique_id=2119762910]
 unique_name_in_owner = true
+position = Vector2(0, -56)
 target_position = Vector2(-48, 32)
 collision_mask = 2
 

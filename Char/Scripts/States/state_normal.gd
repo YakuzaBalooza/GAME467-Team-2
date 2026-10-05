@@ -46,6 +46,9 @@ func process_physics(delta: float) -> State:
 		elif !is_zero_approx(parent.velocity.x):
 			parent.velocity.x = move_toward(parent.velocity.x, 0, DecelRate)
 	
+	if !is_zero_approx(parent.velocity.x):
+		%Sprite2D.flip_h = parent.velocity.x < 0
+	
 	parent.move_and_slide()
 	
 	return null

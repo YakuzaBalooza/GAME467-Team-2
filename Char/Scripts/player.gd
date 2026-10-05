@@ -18,6 +18,8 @@ class_name Player extends CharacterBody2D
 @onready var state_machine : StateMachine = %StateMachine
 
 func _ready() -> void:
+	Global.player = self
+	
 	##Initialize StateMachine
 	state_machine.init(self)
 
@@ -29,3 +31,9 @@ func _physics_process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	state_machine.process_input(event)
+
+var throw : bool = false
+func do_throw_anim() -> void:
+	throw = true
+	await %Sprite2D.animation_finished
+	throw = false

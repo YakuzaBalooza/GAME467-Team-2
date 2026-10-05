@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c38cny6keb0pq"]
+
+[ext_resource type="Script" uid="uid://dmnjd0nvn6sf8" path="res://Objects/Screen/obj_screen.gd" id="1_jugsm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4g165"]
+size = Vector2(1280, 720)
+
+[node name="ObjScreen" type="Area2D" unique_id=2116035090]
+script = ExtResource("1_jugsm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=758833160]
+shape = SubResource("RectangleShape2D_4g165")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://clxoe8forvl6k" path="res://Char/Scripts/States/state_machine.gd" id="3_6kqjw"]
 [ext_resource type="Script" uid="uid://b40eycchqb6lv" path="res://Char/Scripts/States/state_normal.gd" id="4_bu0ex"]
 [ext_resource type="Script" uid="uid://cyitm42362oec" path="res://Char/Scripts/States/state_transition.gd" id="5_0x27b"]
+[ext_resource type="Theme" uid="uid://ddmgkhxsh4itr" path="res://UI/Common/Theme/BodyText.tres" id="6_xey1r"]
 
 [sub_resource type="Animation" id="Animation_xey1r"]
 length = 0.001
@@ -307,13 +308,14 @@ one_shot = true
 
 [node name="Interaction_Prompt_Text" type="Label" parent="." unique_id=37751146]
 visible = false
-offset_left = -122.0
-offset_top = -61.0
-offset_right = 127.0
-offset_bottom = -38.0
-text = "Placeholder Button Prompt Text"
+offset_left = -128.0
+offset_top = -96.0
+offset_right = 128.0
+offset_bottom = -72.0
+theme = ExtResource("6_xey1r")
+theme_override_font_sizes/font_size = 16
+text = "Text"
 horizontal_alignment = 1
-metadata/_edit_use_anchors_ = true
 
 [node name="Held_Rock_Position" type="Marker2D" parent="." unique_id=195216703]
-position = Vector2(0, -58)
+position = Vector2(-8, -48)

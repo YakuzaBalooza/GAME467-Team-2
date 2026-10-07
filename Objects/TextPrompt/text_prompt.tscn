@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c6xglw06yxwsn"]
+
+[ext_resource type="Script" uid="uid://d2cla6hmx75kg" path="res://Objects/TextPrompt/text_prompt.gd" id="1_7ije6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_55vp4"]
+size = Vector2(128, 128)
+
+[node name="TextPrompt" type="Area2D" unique_id=437155660]
+script = ExtResource("1_7ije6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1156375959]
+shape = SubResource("RectangleShape2D_55vp4")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

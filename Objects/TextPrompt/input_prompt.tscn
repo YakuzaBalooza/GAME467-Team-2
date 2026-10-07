@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bqsbu5loymi7c"]
+
+[ext_resource type="Theme" uid="uid://ddmgkhxsh4itr" path="res://UI/Common/Theme/BodyText.tres" id="1_84oxp"]
+[ext_resource type="Script" uid="uid://bsj80kybykpjc" path="res://Objects/TextPrompt/input_prompt.gd" id="1_mb26k"]
+[ext_resource type="Texture2D" uid="uid://cdh7ewckhy2xc" path="res://UI/Common/Input/keyboard_space.png" id="2_71l18"]
+
+[node name="InputPrompt" type="Control" unique_id=1274841668]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 192.0
+offset_bottom = 64.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_mb26k")
+Title = "On Wall"
+Action = "Wall Jump"
+Icon = ExtResource("2_71l18")
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=417205359]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -69.0
+offset_top = -23.0
+offset_right = 69.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="VBox" unique_id=1170103740]
+unique_name_in_owner = true
+self_modulate = Color(0.6, 0.6, 0.6, 1)
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("1_84oxp")
+theme_override_font_sizes/font_size = 16
+text = "On Wall"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBox" unique_id=882387524]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="VBox/HBoxContainer" unique_id=347724667]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_71l18")
+expand_mode = 2
+
+[node name="Action" type="Label" parent="VBox/HBoxContainer" unique_id=1014040932]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("1_84oxp")
+theme_override_font_sizes/font_size = 20
+text = "Wall Jump"

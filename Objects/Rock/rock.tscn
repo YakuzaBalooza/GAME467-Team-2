@@ -5,12 +5,13 @@
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qa2gp"]
 radius = 12.0
-height = 52.0
+height = 50.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a51da"]
 height = 222.0
 
 [node name="Rock" type="RigidBody2D" unique_id=1178682023]
+z_index = -1
 collision_layer = 4
 collision_mask = 2
 continuous_cd = 2
@@ -20,7 +21,7 @@ angular_damp_val = 0.0
 
 [node name="Rock_Image" type="Sprite2D" parent="." unique_id=703756339]
 z_index = 5
-scale = Vector2(0.07250001, 0.036250003)
+scale = Vector2(0.05, 0.03)
 texture = ExtResource("2_rimyn")
 
 [node name="Rock_Shape" type="CollisionShape2D" parent="." unique_id=1279508467]

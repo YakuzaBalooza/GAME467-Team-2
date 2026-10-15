@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cdj2y1txxlwpe" path="res://Char/player.tscn" id="1_nrkyc"]
 [ext_resource type="PackedScene" uid="uid://blvqrmsh6825c" path="res://Level/Test/Camera Test/Level.tscn" id="2_fwpal"]
 [ext_resource type="Script" uid="uid://dftx3bis6s7hw" path="res://Level/Test/Camera Test/camera_2d.gd" id="3_8guc5"]
+[ext_resource type="PackedScene" uid="uid://di00agw07c2fa" path="res://Level/Test/Camera Test/JumpPad.tscn" id="4_fwpal"]
 
 [node name="World" type="Node2D" unique_id=317271108]
 
@@ -20,3 +21,7 @@ position = Vector2(6, 5)
 position_smoothing_enabled = true
 position_smoothing_speed = 10.0
 script = ExtResource("3_8guc5")
+
+[node name="JumpPad" parent="." unique_id=1945361313 instance=ExtResource("4_fwpal")]
+position = Vector2(294, 203)
+scale = Vector2(0.5, 0.5)

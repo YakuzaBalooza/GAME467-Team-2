@@ -17,6 +17,9 @@ class_name Player extends CharacterBody2D
 ##The StateMachine for this Player.
 @onready var state_machine : StateMachine = %StateMachine
 
+##If the player is on a swing pole or not.
+var on_pole : bool = false
+
 func _ready() -> void:
 	Global.player = self
 	

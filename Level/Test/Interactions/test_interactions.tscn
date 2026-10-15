@@ -33,6 +33,7 @@ gravity_scale = 1.5
 continuous_cd = 1
 max_contacts_reported = 10
 throw_speed = 1000.0
+max_pickup_distance = 500.0
 switch_label = NodePath("../Switch_Label")
 
 [node name="Trajectory_Line" type="Line2D" parent="Rock" unique_id=1156168489]

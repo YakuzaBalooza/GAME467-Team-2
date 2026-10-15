@@ -2,6 +2,7 @@ class_name Rock extends RigidBody2D
 
 @export var item_name: String = "Rock"
 @export var throw_speed: float = 900.0
+@export var max_pickup_distance: float = 1000.0 
 
 @export_group("Physics Tuning")
 @export var friction_val: float = 1.0
@@ -37,6 +38,9 @@ func _ready() -> void:
 	angular_damp = angular_damp_val
 	linear_damp = linear_damp_val
 	
+	#Grab the player reference immediately for the distance check
+	player_ref = get_tree().get_first_node_in_group("player")
+	
 	# Create and apply the PhysicsMaterial in code
 	var mat = PhysicsMaterial.new()
 	mat.friction = friction_val
@@ -60,21 +64,33 @@ func _on_area_body_entered(body: Node2D) -> void:
 		# Undo direct character collision to prevent crushing into wall geometry
 		add_collision_exception_with(body)
 		
+		#automatically pick up the rock instead of showing the prompt
 		if not held and can_be_picked_up:
-			_show_player_prompt(true)
+			_pick_up()
 
 func _on_area_body_exited(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		player_in_range = false
 		if not held:
 			_show_player_prompt(false)
-			player_ref = null
+			# Removing player_ref = null here so we knwo where where the player is for this auto pick up
 
 func _unhandled_input(event: InputEvent) -> void:
 	if held and event.is_action_pressed("Throw"):
 		_throw()
-	elif player_in_range and not held and can_be_picked_up and event.is_action_pressed("Interact"):
-		_pick_up()
+	# Removed the manual input check since we auto-collect now
+
+
+# useless rn; imma just leave this here in case it's handy later
+func _show_player_prompt(visible_state: bool) -> void:
+	if not is_instance_valid(player_ref):
+		return
+		
+	if player_ref.has_node("Interaction_Prompt_Text"):
+		var prompt = player_ref.get_node("Interaction_Prompt_Text")
+		prompt.visible = visible_state
+		if visible_state:
+			prompt.text = "[E] Pick up %s" % item_name
 
 func _pick_up() -> void:
 	if not is_instance_valid(player_ref):
@@ -96,6 +112,10 @@ func _physics_process(_delta: float) -> void:
 			global_position = player_ref.get_node("Held_Rock_Position").global_position
 		else:
 			global_position = player_ref.global_position + Vector2(0, -50)
+	#Distance check to automatically collect the rock when too far away
+	elif not held and is_instance_valid(player_ref):
+		if global_position.distance_to(player_ref.global_position) > max_pickup_distance:
+			_pick_up()
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 	if held or can_be_picked_up:
@@ -111,7 +131,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 		if is_stable_floor and is_not_moving and is_not_rolling:
 			can_be_picked_up = true
 			if player_in_range:
-				_show_player_prompt(true)
+				_pick_up() # Replaced showing the input prompt with just picking up the rock
 			break
 
 func _throw() -> void:
@@ -129,21 +149,16 @@ func _throw() -> void:
 	
 	player_ref.do_throw_anim()
 
-func _show_player_prompt(visible_state: bool) -> void:
-	if not is_instance_valid(player_ref):
-		return
+
 		
-	if player_ref.has_node("Interaction_Prompt_Text"):
-		var prompt = player_ref.get_node("Interaction_Prompt_Text")
-		prompt.visible = visible_state
-		if visible_state:
-			prompt.text = "[E] Pick up %s" % item_name
 			
 func _process(_delta: float) -> void:
 	trajectory.top_level = true
 	trajectory.global_position = Vector2.ZERO
 	trajectory.clear_points()
-	if not held or not Input.is_action_pressed("Aim"):
+	
+	#Removed the check for the aim key so it always shows when held
+	if not held:
 		return
 
 	var pos: Vector2 = global_position

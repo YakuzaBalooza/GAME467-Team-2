@@ -21,5 +21,12 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if player_in_vine and Input.is_action_pressed("Jump"):
+	if not is_instance_valid(player_in_vine):
+		return
+
+	if Input.is_action_pressed("Jump"):
 		player_in_vine.velocity.y = -180.0
+	elif Input.is_action_pressed("MoveDown"):
+		player_in_vine.velocity.y = 180.0
+	else:
+		player_in_vine.velocity.y = 0.0

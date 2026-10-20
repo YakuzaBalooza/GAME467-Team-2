@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bhnsqsgjfcoef"]
+
+[ext_resource type="TileSet" uid="uid://qw5xns3ky5ph" path="res://Level/Test/Tileset/tileset_test.tres" id="1_b5vdv"]
+[ext_resource type="PackedScene" uid="uid://c38cny6keb0pq" path="res://Objects/Screen/obj_screen.tscn" id="2_pbrbu"]
+
+[node name="ScreenBase" type="Node2D" unique_id=390357545]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1587443274]
+texture_filter = 1
+tile_set = ExtResource("1_b5vdv")
+
+[node name="ObjScreen" parent="." unique_id=2116035090 instance=ExtResource("2_pbrbu")]
+position = Vector2(640, 360)
+
+[node name="Objects" type="Node2D" parent="." unique_id=1616740443]

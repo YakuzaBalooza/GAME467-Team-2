@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://5tiha1dp0m8h"]
+
+[ext_resource type="Script" uid="uid://cicfni8q6evdx" path="res://Objects/SwingPole/obj_pole.gd" id="1_pdq8a"]
+[ext_resource type="Texture2D" uid="uid://64uj2hr81csa" path="res://icon.svg" id="2_el8a6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pdq8a"]
+radius = 20.0
+
+[sub_resource type="Animation" id="Animation_kurl4"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SwingRoot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:vel:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:vel:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_el8a6"]
+resource_name = "Swing"
+loop_mode = 2
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SwingRoot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(1.3962634, 0, 0, 0.33333334, 0, -1.3962634, -0.33333334, 0, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:vel:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2, 2),
+"points": PackedFloat32Array(-1, 0, 0, 0.16666667, 0.33333334, -0.2, -0.08331667, -0.16663334, 0.08335, 0.1667, 0.2, -3.3333898e-05, -7.998536e-05, 0.08331667, 0.19992003, 1, -0.16666667, -0.16666667, 0, 0),
+"times": PackedFloat32Array(0, 0.4999, 0.5001, 1)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:vel:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2, 2),
+"points": PackedFloat32Array(-1, 0, 0, 0.16666667, 0, -0.2, -0.08331667, 0, 0.08335, 0, -0.2, -3.3333898e-05, 5.3323573e-05, 0.08331667, -0.13328001, -1, -0.16666667, 0.16666667, 0, 0),
+"times": PackedFloat32Array(0, 0.4999, 0.5001, 1)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kurl4"]
+_data = {
+&"RESET": SubResource("Animation_kurl4"),
+&"Swing": SubResource("Animation_el8a6")
+}
+
+[node name="ObjPole" type="Node2D" unique_id=1464481155]
+script = ExtResource("1_pdq8a")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=348199091]
+collision_layer = 2
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2063078559]
+shape = SubResource("CircleShape2D_pdq8a")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1914788277]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_el8a6")
+
+[node name="SwingRoot" type="Node2D" parent="." unique_id=192828703]
+unique_name_in_owner = true
+
+[node name="Point" type="Node2D" parent="SwingRoot" unique_id=642105675]
+unique_name_in_owner = true
+position = Vector2(0, 192)
+
+[node name="Line2D" type="Line2D" parent="SwingRoot" unique_id=1997409016]
+unique_name_in_owner = true
+z_index = -1
+points = PackedVector2Array(0, 0, 0, 128)
+width = 6.0
+default_color = Color(0.28, 0.055999998, 0.055999998, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2133952229]
+libraries/ = SubResource("AnimationLibrary_kurl4")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

@@ -14,8 +14,15 @@ class_name Player extends CharacterBody2D
 ##The maximum number of jumps the player can perform.
 @export var MaxJumpCount : int = 1
 
+@export_group("States")
+@export var StateNormal : State
+@export var StateTransition : State
+
 ##The StateMachine for this Player.
 @onready var state_machine : StateMachine = %StateMachine
+
+##If the player is on a swing pole or not.
+var on_pole : bool = false
 
 func _ready() -> void:
 	Global.player = self

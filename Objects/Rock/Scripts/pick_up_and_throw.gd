@@ -120,14 +120,14 @@ func _physics_process(_delta: float) -> void:
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 	if held or can_be_picked_up:
 		return
-
+	
 	for i in range(state.get_contact_count()):
 		var contact_normal = state.get_contact_local_normal(i)
 		
 		var is_stable_floor = contact_normal.y < min_floor_normal_y
 		var is_not_moving = linear_velocity.length() < max_settled_linear_speed
 		var is_not_rolling = abs(angular_velocity) < max_settled_angular_speed
-
+	
 		if is_stable_floor and is_not_moving and is_not_rolling:
 			can_be_picked_up = true
 			if player_in_range:
@@ -149,9 +149,6 @@ func _throw() -> void:
 	
 	player_ref.do_throw_anim()
 
-
-		
-			
 func _process(_delta: float) -> void:
 	trajectory.top_level = true
 	trajectory.global_position = Vector2.ZERO

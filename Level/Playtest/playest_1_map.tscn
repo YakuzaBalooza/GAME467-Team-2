@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://b7kmgdx1o36ea" path="res://UI/Common/Input/mouse_move.png" id="10_irf00"]
 [ext_resource type="Texture2D" uid="uid://b5xgexwyyi0aj" path="res://UI/Common/Input/mouse_right.png" id="10_v5o47"]
 [ext_resource type="Texture2D" uid="uid://do846ewlf21pu" path="res://UI/Common/Input/mouse_left.png" id="11_irf00"]
+[ext_resource type="PackedScene" uid="uid://5tiha1dp0m8h" path="res://Objects/SwingPole/obj_pole.tscn" id="14_ppyoa"]
 
 [sub_resource type="Gradient" id="Gradient_stjx2"]
 interpolation_mode = 1
@@ -261,3 +262,12 @@ offset_bottom = 192.0
 Title = ""
 Action = "Throw"
 Icon = ExtResource("11_irf00")
+
+[node name="ObjPole" parent="." unique_id=1464481155 instance=ExtResource("14_ppyoa")]
+position = Vector2(416, 336)
+
+[node name="ObjPole2" parent="." unique_id=224357666 instance=ExtResource("14_ppyoa")]
+position = Vector2(216, 224)
+
+[node name="ObjPole3" parent="." unique_id=996408401 instance=ExtResource("14_ppyoa")]
+position = Vector2(360, 96)

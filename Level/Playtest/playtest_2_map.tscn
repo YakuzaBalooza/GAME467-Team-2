@@ -1,0 +1,138 @@
+[gd_scene format=4 uid="uid://bjrgxelfkgj4g"]
+
+[ext_resource type="PackedScene" uid="uid://cdj2y1txxlwpe" path="res://Char/player.tscn" id="1_8lttx"]
+[ext_resource type="PackedScene" uid="uid://bn0512j80cgk" path="res://Objects/Camera/game_camera.tscn" id="2_ojc01"]
+[ext_resource type="TileSet" uid="uid://qw5xns3ky5ph" path="res://Level/Test/Tileset/tileset_test.tres" id="4_r2m2p"]
+[ext_resource type="PackedScene" uid="uid://dxumupcrj4ufk" path="res://Objects/Switch/obj_switch.tscn" id="6_s77ju"]
+[ext_resource type="PackedScene" uid="uid://2r72d3dooefa" path="res://Objects/MovingPlat/moving_plat.tscn" id="7_xngv7"]
+[ext_resource type="Theme" uid="uid://ddmgkhxsh4itr" path="res://UI/Common/Theme/BodyText.tres" id="8_i6d68"]
+[ext_resource type="PackedScene" uid="uid://cb1pbqnt7wbv0" path="res://Level/Screens/p_2_screen_jump1.tscn" id="13_au4rb"]
+[ext_resource type="PackedScene" uid="uid://dgpkqqq4b24ux" path="res://Level/Screens/p_2_screen_jump2.tscn" id="14_s77ju"]
+[ext_resource type="PackedScene" uid="uid://ct1jykk6h0mu1" path="res://Level/Screens/p_2_screen_rock1.tscn" id="15_xngv7"]
+[ext_resource type="PackedScene" uid="uid://s3qef7j7sboi" path="res://Level/Screens/p_2_screen_rock2.tscn" id="16_i6d68"]
+[ext_resource type="PackedScene" uid="uid://csynbyriwy5o" path="res://Level/Screens/p_2_screen_start.tscn" id="17_hl8eq"]
+[ext_resource type="PackedScene" uid="uid://6oxgwdk7fmsg" path="res://Level/Screens/p_2_screen_vines.tscn" id="18_h3nwt"]
+
+[node name="Map" type="Node2D" unique_id=868001660]
+metadata/_edit_vertical_guides_ = [-896.0]
+
+[node name="Player" parent="." unique_id=922773309 groups=["player"] instance=ExtResource("1_8lttx")]
+position = Vector2(128, 544)
+collision_layer = 1
+collision_mask = 2
+
+[node name="GameCamera" parent="." unique_id=1911502346 instance=ExtResource("2_ojc01")]
+position = Vector2(640, 360)
+position_smoothing_speed = 8.0
+
+[node name="Screens" type="Node2D" parent="." unique_id=920248588]
+
+[node name="p2screen_start" parent="Screens" unique_id=880842092 instance=ExtResource("17_hl8eq")]
+
+[node name="p2screen_jump1" parent="Screens" unique_id=390357545 instance=ExtResource("13_au4rb")]
+position = Vector2(1280, 0)
+
+[node name="p2screen_jump2" parent="Screens" unique_id=1265216370 instance=ExtResource("14_s77ju")]
+position = Vector2(2560, -288)
+
+[node name="p2screen_vines" parent="Screens" unique_id=742049035 instance=ExtResource("18_h3nwt")]
+position = Vector2(3840, -680)
+
+[node name="p2screen_rock1" parent="Screens" unique_id=1955324117 instance=ExtResource("15_xngv7")]
+position = Vector2(5120, -824)
+
+[node name="p2screen_rock2" parent="Screens" unique_id=473841424 instance=ExtResource("16_i6d68")]
+position = Vector2(6400, -1000)
+
+[node name="Objects" type="Node2D" parent="." unique_id=1838942500]
+
+[node name="ObjSwitch2" parent="Objects" unique_id=1081174900 node_paths=PackedStringArray("LinkedObjects") instance=ExtResource("6_s77ju")]
+position = Vector2(5256, 407.99997)
+rotation = -4.712389
+scale = Vector2(1.5, 1.5)
+LinkedObjects = [NodePath("../Plat3")]
+
+[node name="ObjSwitch3" parent="Objects" unique_id=2055728806 node_paths=PackedStringArray("LinkedObjects") instance=ExtResource("6_s77ju")]
+position = Vector2(5528, 320.00003)
+rotation = -3.1415927
+scale = Vector2(1.5, 1.5)
+LinkedObjects = [NodePath("../Plat2")]
+
+[node name="ObjSwitch4" parent="Objects" unique_id=1293454379 node_paths=PackedStringArray("LinkedObjects") instance=ExtResource("6_s77ju")]
+z_index = -1
+position = Vector2(6720, 64)
+rotation = -3.1415927
+scale = Vector2(1.5, 1.5)
+LinkedObjects = [NodePath("../Plat4")]
+
+[node name="ObjSwitch5" parent="Objects" unique_id=141249444 node_paths=PackedStringArray("LinkedObjects") instance=ExtResource("6_s77ju")]
+position = Vector2(8512, 576)
+scale = Vector2(1.5, 1.5)
+LinkedObjects = [NodePath("../Plat5")]
+
+[node name="Plat2" parent="Objects" unique_id=862332535 node_paths=PackedStringArray("start_marker", "end_marker") instance=ExtResource("7_xngv7")]
+z_index = -1
+position = Vector2(6082, 450)
+start_marker = NodePath("../Plat2s")
+end_marker = NodePath("../Plat2e")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Objects/Plat2" unique_id=338004387]
+tile_map_data = PackedByteArray("AAD//wAAAQASAAUAAAAAAAAAAQATAAUAAAABAAAAAQATAAUAAAACAAAAAQATAAUAAAADAAAAAQATAAUAAAAEAAAAAQATAAUAAAA=")
+tile_set = ExtResource("4_r2m2p")
+
+[node name="Plat2s" type="Marker2D" parent="Objects" unique_id=860503994]
+position = Vector2(6082, 450)
+
+[node name="Plat2e" type="Marker2D" parent="Objects" unique_id=1314285829]
+position = Vector2(5906, 450)
+
+[node name="Plat3" parent="Objects" unique_id=771851677 node_paths=PackedStringArray("start_marker", "end_marker") instance=ExtResource("7_xngv7")]
+z_index = -1
+position = Vector2(6082, 322)
+start_marker = NodePath("../Plat3s")
+end_marker = NodePath("../Plat3e")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Objects/Plat3" unique_id=8026912]
+tile_map_data = PackedByteArray("AAD//wAAAQASAAUAAAAAAAAAAQATAAUAAAABAAAAAQATAAUAAAACAAAAAQATAAUAAAADAAAAAQATAAUAAAAEAAAAAQATAAUAAAA=")
+tile_set = ExtResource("4_r2m2p")
+
+[node name="Plat3s" type="Marker2D" parent="Objects" unique_id=1850906883]
+position = Vector2(6082, 322)
+
+[node name="Plat3e" type="Marker2D" parent="Objects" unique_id=2056658937]
+position = Vector2(5906, 322)
+
+[node name="Plat4" parent="Objects" unique_id=118757550 node_paths=PackedStringArray("start_marker", "end_marker") instance=ExtResource("7_xngv7")]
+z_index = -1
+position = Vector2(6552, 256)
+start_marker = NodePath("../Plat4s")
+end_marker = NodePath("../Plat4e")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Objects/Plat4" unique_id=234803108]
+tile_map_data = PackedByteArray("AAD//wAAAQASAAUAAAAAAAAAAQATAAUAAAABAAAAAQATAAUAAAACAAAAAQATAAUAAAADAAAAAQATAAUAAAAEAAAAAQATAAUAAAAFAAAAAQATAAUAAAA=")
+tile_set = ExtResource("4_r2m2p")
+
+[node name="Plat4s" type="Marker2D" parent="Objects" unique_id=793869897]
+position = Vector2(6552, 256)
+
+[node name="Plat4e" type="Marker2D" parent="Objects" unique_id=868721381]
+position = Vector2(6768, 256)
+
+[node name="Plat5" parent="Objects" unique_id=1151193649 node_paths=PackedStringArray("start_marker", "end_marker") instance=ExtResource("7_xngv7")]
+z_index = -1
+position = Vector2(8064, 768)
+start_marker = NodePath("../Plat5s")
+end_marker = NodePath("../Plat5e")
+
+[node name="Label" type="Label" parent="Objects/Plat5" unique_id=480912527]
+offset_right = 40.0
+offset_bottom = 23.0
+theme = ExtResource("8_i6d68")
+theme_override_font_sizes/font_size = 64
+text = "Thank you for playing!"
+
+[node name="Plat5s" type="Marker2D" parent="Objects" unique_id=1963323354]
+position = Vector2(8064, 768)
+
+[node name="Plat5e" type="Marker2D" parent="Objects" unique_id=942945259]
+position = Vector2(8064, 256)

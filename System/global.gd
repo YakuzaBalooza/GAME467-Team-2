@@ -5,3 +5,5 @@ extends Node
 var player : Player
 ##Current reference to GameCamera object.
 var camera : GameCamera
+##Current Screen the player is on/in, to prevent weird re-entry that might happen.
+var cur_screen : Screen

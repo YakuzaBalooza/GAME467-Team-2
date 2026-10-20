@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://di00agw07c2fa"]
+
+[ext_resource type="Script" uid="uid://du0asiicsdod8" path="res://Objects/Jumppad/jump_pad.gd" id="1_ynva4"]
+[ext_resource type="Texture2D" uid="uid://b2s70vxckk6je" path="res://Level/Test/Tileset/tilemap_packed.png" id="2_ynva4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_im1eo"]
+size = Vector2(64, 40)
+
+[node name="ObjJumppad" type="Node2D" unique_id=1945361313]
+script = ExtResource("1_ynva4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=286383019]
+texture_filter = 1
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_ynva4")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(288, 180, 36, 36)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=323172022]
+position = Vector2(-1, 0)
+collision_mask = 3
+
+[node name="Solid" type="CollisionShape2D" parent="Area2D" unique_id=1639601785]
+position = Vector2(1, -20)
+shape = SubResource("RectangleShape2D_im1eo")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

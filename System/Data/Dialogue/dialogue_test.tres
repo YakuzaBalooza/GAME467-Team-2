@@ -1,13 +1,104 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://ww45fulr41n0"]
 
-[ext_resource type="Texture2D" uid="uid://b70kavpea5oc4" path="res://Level/Test/Dialogue/test.png" id="1_a3n0a"]
 [ext_resource type="Script" uid="uid://daqld867c2jdh" path="res://System/Data/Dialogue/dialogue_data.gd" id="1_hn8ti"]
-[ext_resource type="Texture2D" uid="uid://h1373u0tnonb" path="res://Level/Test/Dialogue/test2.png" id="2_i21pt"]
+[ext_resource type="Script" uid="uid://cq1mun7cai8ih" path="res://System/Data/Dialogue/dialogue_chat_data.gd" id="3_i21pt"]
+
+[sub_resource type="Resource" id="Resource_c7aak"]
+script = ExtResource("3_i21pt")
+Text = "???: Uuuugh"
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_0eqxj"]
+script = ExtResource("3_i21pt")
+Text = "Leif: Who’s there?!?"
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_23li3"]
+script = ExtResource("3_i21pt")
+Text = "???: Would you mind?"
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_20puq"]
+script = ExtResource("3_i21pt")
+Text = "Leif: *Looks around.* What?"
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_68lhn"]
+script = ExtResource("3_i21pt")
+Text = "???: Down here!"
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_4g5mf"]
+script = ExtResource("3_i21pt")
+Text = "Rock: Would you mind not throwing so hard!"
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_m75co"]
+script = ExtResource("3_i21pt")
+Text = "Leif: …"
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_m0i0f"]
+script = ExtResource("3_i21pt")
+Text = "Rock: Quit acting as if you’ve never seen a talking rock before."
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_kbfd0"]
+script = ExtResource("3_i21pt")
+Text = "Leif: Well… I haven't"
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_go3iy"]
+script = ExtResource("3_i21pt")
+Text = "Rock: Well, enough jabbering and drop me; I was enjoying my ‘slumber.’"
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_i78c1"]
+script = ExtResource("3_i21pt")
+Text = "Leif: Why were you slumbering, Mr. Rock?"
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_ce5ao"]
+script = ExtResource("3_i21pt")
+Text = "Rock: Not my name. And I don’t know just screw off, kid"
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_apbbg"]
+script = ExtResource("3_i21pt")
+Text = "Leif: Well, what’s your name?"
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_175it"]
+script = ExtResource("3_i21pt")
+Text = "Rock: … "
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_seq7u"]
+script = ExtResource("3_i21pt")
+Text = "Rock: Great question… don’t know that either."
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_3ymtc"]
+script = ExtResource("3_i21pt")
+Text = "Leif: Sounds like a mystery…"
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_o836u"]
+script = ExtResource("3_i21pt")
+Text = "Leif: I LOVE MYSTERIES!!! Looks like we’re going to have to find out! Together!"
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_kgk02"]
+script = ExtResource("3_i21pt")
+Text = "Rock: *groans*, you’re not going to leave me be, are you, kid? "
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_i21pt"]
+script = ExtResource("3_i21pt")
+Text = "Leif: Nope!"
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
 [resource]
 script = ExtResource("1_hn8ti")
-Text = Array[String](["???: Uuuugh", "Leif: Who’s there?!? ", "???: Would you mind? ", "Leif: *Looks around.* What? 
-", "???: Down here!", "Rock: Would you mind not throwing so hard!", "Leif: … ", "Rock: Quit acting as if you’ve never seen a talking rock before.", "Leif: Well… I haven't
-", "Rock: Well, enough jabbering and drop me; I was enjoying my ‘slumber.’", "Leif: Why were you slumbering, Mr. Rock? ", "Rock: Not my name. And I don’t know just screw off, kid ", "Leif: Well, what’s your name?", "Rock: … ", "Rock: Great question… don’t know that either.", "Leif: Sounds like a mystery…", "Leif: I LOVE MYSTERIES!!! Looks like we’re going to have to find out! Together!", "Rock: *groans*, you’re not going to leave me be, are you, kid? ", "Leif: Nope!"])
-Portraits = Array[Texture]([ExtResource("1_a3n0a"), ExtResource("2_i21pt"), ExtResource("1_a3n0a"), null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null])
+Steps = Array[ExtResource("3_i21pt")]([SubResource("Resource_c7aak"), SubResource("Resource_0eqxj"), SubResource("Resource_23li3"), SubResource("Resource_20puq"), SubResource("Resource_68lhn"), SubResource("Resource_4g5mf"), SubResource("Resource_m75co"), SubResource("Resource_m0i0f"), SubResource("Resource_kbfd0"), SubResource("Resource_go3iy"), SubResource("Resource_i78c1"), SubResource("Resource_ce5ao"), SubResource("Resource_apbbg"), SubResource("Resource_175it"), SubResource("Resource_seq7u"), SubResource("Resource_3ymtc"), SubResource("Resource_o836u"), SubResource("Resource_kgk02"), SubResource("Resource_i21pt")])
 metadata/_custom_type_script = "uid://daqld867c2jdh"

@@ -6,6 +6,8 @@
 
 [resource]
 script = ExtResource("1_hn8ti")
-Text = Array[String](["Speaker 1", "Speaker 2", "Speaker 1 (again)"])
-Portraits = Array[Texture]([ExtResource("1_a3n0a"), ExtResource("2_i21pt"), ExtResource("1_a3n0a")])
+Text = Array[String](["???: Uuuugh", "Leif: Who’s there?!? ", "???: Would you mind? ", "Leif: *Looks around.* What? 
+", "???: Down here!", "Rock: Would you mind not throwing so hard!", "Leif: … ", "Rock: Quit acting as if you’ve never seen a talking rock before.", "Leif: Well… I haven't
+", "Rock: Well, enough jabbering and drop me; I was enjoying my ‘slumber.’", "Leif: Why were you slumbering, Mr. Rock? ", "Rock: Not my name. And I don’t know just screw off, kid ", "Leif: Well, what’s your name?", "Rock: … ", "Rock: Great question… don’t know that either.", "Leif: Sounds like a mystery…", "Leif: I LOVE MYSTERIES!!! Looks like we’re going to have to find out! Together!", "Rock: *groans*, you’re not going to leave me be, are you, kid? ", "Leif: Nope!"])
+Portraits = Array[Texture]([ExtResource("1_a3n0a"), ExtResource("2_i21pt"), ExtResource("1_a3n0a"), null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null])
 metadata/_custom_type_script = "uid://daqld867c2jdh"

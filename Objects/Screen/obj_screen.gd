@@ -12,4 +12,4 @@ func enter_screen() -> void:
 	
 	#Handle logic for pausing player movement until transition is done.
 	if Global.player:
-		pass
+		Global.player.state_machine.change_state(Global.player.StateTransition)

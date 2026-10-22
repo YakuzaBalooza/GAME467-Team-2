@@ -20,6 +20,7 @@ class_name Rock extends RigidBody2D
 var label_tween: Tween
 var player_in_range: bool = false
 var held: bool = false
+var is_aiming: bool = false
 var can_be_picked_up: bool = true
 var player_ref: Player = null
 
@@ -76,10 +77,13 @@ func _on_area_body_exited(body: Node2D) -> void:
 			# Removing player_ref = null here so we knwo where where the player is for this auto pick up
 
 func _unhandled_input(event: InputEvent) -> void:
-	if held and event.is_action_pressed("Throw"):
-		_throw()
-	# Removed the manual input check since we auto-collect now
-
+	if held:
+		if event.is_action_pressed("Cancel throw"):
+			is_aiming = false
+		elif event.is_action_pressed("Throw"):
+			is_aiming = true
+		elif event.is_action_released("Throw") and is_aiming:
+			_throw()
 
 # useless rn; imma just leave this here in case it's handy later
 func _show_player_prompt(visible_state: bool) -> void:
@@ -97,6 +101,7 @@ func _pick_up() -> void:
 		return
 		
 	held = true
+	is_aiming = false
 	can_be_picked_up = false
 	_show_player_prompt(false)
 	
@@ -136,6 +141,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 
 func _throw() -> void:
 	held = false
+	is_aiming = false
 	can_be_picked_up = false
 	
 	# Restore standard collisions instantly
@@ -155,7 +161,7 @@ func _process(_delta: float) -> void:
 	trajectory.clear_points()
 	
 	#Removed the check for the aim key so it always shows when held
-	if not held:
+	if not held or not is_aiming:
 		return
 
 	var pos: Vector2 = global_position

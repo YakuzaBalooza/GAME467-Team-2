@@ -3,11 +3,12 @@
 [ext_resource type="PackedScene" uid="uid://cdj2y1txxlwpe" path="res://Char/player.tscn" id="1_78aeo"]
 [ext_resource type="PackedScene" uid="uid://bi2320vc315f1" path="res://Objects/Rock/rock.tscn" id="2_r1r02"]
 [ext_resource type="TileSet" uid="uid://qw5xns3ky5ph" path="res://Level/Test/Tileset/tileset_test.tres" id="3_03tri"]
-[ext_resource type="PackedScene" uid="uid://o1ur0x21il6q" path="res://Level/Test/Interactions/Switch/switch.tscn" id="4_me85e"]
-[ext_resource type="PackedScene" uid="uid://415o3000xdln" path="res://Level/Test/Interactions/Switch/node_2d.tscn" id="5_74jim"]
+[ext_resource type="PackedScene" uid="uid://o1ur0x21il6q" path="res://Level/Test/Interactions/Target/switch.tscn" id="4_me85e"]
+[ext_resource type="PackedScene" uid="uid://415o3000xdln" path="res://Level/Test/Interactions/Target/node_2d.tscn" id="5_74jim"]
 [ext_resource type="PackedScene" uid="uid://dxumupcrj4ufk" path="res://Objects/Switch/obj_switch.tscn" id="6_78aeo"]
 [ext_resource type="PackedScene" uid="uid://2r72d3dooefa" path="res://Objects/MovingPlat/moving_plat.tscn" id="7_r1r02"]
 [ext_resource type="Texture2D" uid="uid://b2s70vxckk6je" path="res://Level/Test/Tileset/tilemap_packed.png" id="8_03tri"]
+[ext_resource type="PackedScene" uid="uid://dvpegw6ej48bh" path="res://Objects/InteractArea2D/InteractArea2D.tscn" id="9_me85e"]
 
 [sub_resource type="Gradient" id="Gradient_03tri"]
 interpolation_mode = 1
@@ -27,13 +28,12 @@ collision_layer = 1
 collision_mask = 2
 
 [node name="Rock" parent="." unique_id=1178682023 node_paths=PackedStringArray("switch_label") instance=ExtResource("2_r1r02")]
-position = Vector2(252, 578)
+position = Vector2(434, 500)
 mass = 10.0
 gravity_scale = 1.5
 continuous_cd = 1
 max_contacts_reported = 10
-throw_speed = 1000.0
-max_pickup_distance = 500.0
+angular_damp_val = 8.0
 switch_label = NodePath("../Switch_Label")
 
 [node name="Trajectory_Line" type="Line2D" parent="Rock" unique_id=1156168489]
@@ -85,3 +85,30 @@ texture = ExtResource("8_03tri")
 hframes = 20
 vframes = 9
 frame = 91
+
+[node name="InteractArea2D" parent="." unique_id=1653561287 node_paths=PackedStringArray("interaction_label", "flash_label") instance=ExtResource("9_me85e")]
+modulate = Color(0.29803923, 0.8, 0.34117648, 1)
+position = Vector2(164, 651)
+interaction_label = NodePath("../Interaction_Prompt")
+flash_label = NodePath("../Interaction_Test_Flash")
+
+[node name="ColorRect" type="ColorRect" parent="InteractArea2D" unique_id=1952736205]
+offset_left = -43.0
+offset_top = -82.0
+offset_right = 43.0
+offset_bottom = -39.0
+color = Color(0.17254902, 0.3764706, 0.27450982, 0.30980393)
+
+[node name="Interaction_Prompt" type="Label" parent="." unique_id=1636929758]
+offset_left = 92.0
+offset_top = 470.0
+offset_right = 240.0
+offset_bottom = 493.0
+text = "Interaction prompt"
+
+[node name="Interaction_Test_Flash" type="Label" parent="." unique_id=1385919296]
+offset_left = 77.0
+offset_top = 415.0
+offset_right = 287.0
+offset_bottom = 438.0
+text = "Test label; this should flash"

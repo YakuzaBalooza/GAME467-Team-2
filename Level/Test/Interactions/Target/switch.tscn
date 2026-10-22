@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://o1ur0x21il6q"]
 
-[ext_resource type="Texture2D" uid="uid://y1xu3s6jo4r8" path="res://Level/Test/Interactions/Switch/PracticeTarget.png" id="1_esawe"]
+[ext_resource type="Texture2D" uid="uid://y1xu3s6jo4r8" path="res://Level/Test/Interactions/Target/PracticeTarget.png" id="1_esawe"]
 
 [sub_resource type="GDScript" id="GDScript_esawe"]
 script/source = "extends StaticBody2D

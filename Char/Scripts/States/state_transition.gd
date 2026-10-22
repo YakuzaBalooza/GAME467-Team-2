@@ -8,13 +8,16 @@ var velocity_mag : float
 var finished : bool = false
 
 func enter() -> void:
+	if parent.on_pole:
+		parent.state_machine.change_state(parent.StateNormal)
+		return
 	velocity_init = parent.velocity
 	#Determine cardinal direction to move in while screen transitioning
 	var direction : Vector2 = velocity_init.normalized()
 	velocity_dir = Vector2.RIGHT.rotated(round(direction.angle() / TAU * 8) * TAU / 8).snapped(Vector2.ONE)
 	velocity_mag = (velocity_init * velocity_dir).length()
 	#Start timer for this state, transitions back to Normal when done
-	$Timer.start()
+	$Timer.call_deferred("start")
 	await $Timer.timeout
 	finished = true
 

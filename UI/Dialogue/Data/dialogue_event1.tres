@@ -1,0 +1,133 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://hw4app3y3rs3"]
+
+[ext_resource type="Script" uid="uid://cq1mun7cai8ih" path="res://System/Data/Dialogue/dialogue_chat_data.gd" id="1_noxra"]
+[ext_resource type="Texture2D" uid="uid://d13x8n8f61sd7" path="res://UI/Dialogue/Portrait/portrait_leif_test.png" id="2_e3y6v"]
+[ext_resource type="Texture2D" uid="uid://f7ulxoan3qiu" path="res://UI/Dialogue/Portrait/portrait_rock_test.png" id="3_e3y6v"]
+[ext_resource type="Script" uid="uid://daqld867c2jdh" path="res://System/Data/Dialogue/dialogue_data.gd" id="3_sbpuj"]
+
+[sub_resource type="Resource" id="Resource_c7aak"]
+script = ExtResource("1_noxra")
+Text = "Uuuugh..."
+Speaker = ""
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_0eqxj"]
+script = ExtResource("1_noxra")
+Text = "Who’s there?"
+Portrait = ExtResource("2_e3y6v")
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_23li3"]
+script = ExtResource("1_noxra")
+Text = "Would you mind?"
+Speaker = ""
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_20puq"]
+script = ExtResource("1_noxra")
+Text = "*Looks around.* What?"
+Portrait = ExtResource("2_e3y6v")
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_68lhn"]
+script = ExtResource("1_noxra")
+Text = "Down here!"
+Speaker = ""
+TextColor = Color(1, 0, 0, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_4g5mf"]
+script = ExtResource("1_noxra")
+Text = "Would you mind not throwing so hard!"
+Speaker = "Rock"
+Portrait = ExtResource("3_e3y6v")
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_m75co"]
+script = ExtResource("1_noxra")
+Text = "…"
+Portrait = ExtResource("2_e3y6v")
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_m0i0f"]
+script = ExtResource("1_noxra")
+Text = "Quit acting as if you’ve never seen a talking rock before."
+Speaker = "Rock"
+Portrait = ExtResource("3_e3y6v")
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_kbfd0"]
+script = ExtResource("1_noxra")
+Text = "Well… I haven't."
+Portrait = ExtResource("2_e3y6v")
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_go3iy"]
+script = ExtResource("1_noxra")
+Text = "Well, enough jabbering and drop me. I was enjoying my ‘slumber.’"
+Speaker = "Rock"
+Portrait = ExtResource("3_e3y6v")
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_i78c1"]
+script = ExtResource("1_noxra")
+Text = "Why were you slumbering, Mr. Rock?"
+Portrait = ExtResource("2_e3y6v")
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_ce5ao"]
+script = ExtResource("1_noxra")
+Text = "Not my name. And I don’t know. Just screw off, kid."
+Speaker = "Rock"
+Portrait = ExtResource("3_e3y6v")
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_apbbg"]
+script = ExtResource("1_noxra")
+Text = "Well, what’s your name?"
+Portrait = ExtResource("2_e3y6v")
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_175it"]
+script = ExtResource("1_noxra")
+Text = "… "
+Speaker = "Rock"
+Portrait = ExtResource("3_e3y6v")
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_seq7u"]
+script = ExtResource("1_noxra")
+Text = "Great question… don’t know that either."
+Speaker = "Rock"
+Portrait = ExtResource("3_e3y6v")
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_3ymtc"]
+script = ExtResource("1_noxra")
+Text = "Sounds like a mystery…"
+Portrait = ExtResource("2_e3y6v")
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_o836u"]
+script = ExtResource("1_noxra")
+Text = "I LOVE MYSTERIES!!! Looks like we’re going to have to find out! Together!"
+Portrait = ExtResource("2_e3y6v")
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_kgk02"]
+script = ExtResource("1_noxra")
+Text = "Ugh, you’re not going to leave me be, are you, kid? "
+Speaker = "Rock"
+Portrait = ExtResource("3_e3y6v")
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_i21pt"]
+script = ExtResource("1_noxra")
+Text = "Nope!"
+Portrait = ExtResource("2_e3y6v")
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[resource]
+script = ExtResource("3_sbpuj")
+Steps = Array[ExtResource("1_noxra")]([SubResource("Resource_c7aak"), SubResource("Resource_0eqxj"), SubResource("Resource_23li3"), SubResource("Resource_20puq"), SubResource("Resource_68lhn"), SubResource("Resource_4g5mf"), SubResource("Resource_m75co"), SubResource("Resource_m0i0f"), SubResource("Resource_kbfd0"), SubResource("Resource_go3iy"), SubResource("Resource_i78c1"), SubResource("Resource_ce5ao"), SubResource("Resource_apbbg"), SubResource("Resource_175it"), SubResource("Resource_seq7u"), SubResource("Resource_3ymtc"), SubResource("Resource_o836u"), SubResource("Resource_kgk02"), SubResource("Resource_i21pt")])
+metadata/_custom_type_script = "uid://daqld867c2jdh"

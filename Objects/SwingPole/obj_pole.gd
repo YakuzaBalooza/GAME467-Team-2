@@ -14,6 +14,7 @@ func attach() -> void:
 	Global.player.reparent(%Point)
 	Global.player.on_pole = true
 	Global.player.rotation = 0
+	Global.player.global_position = %Point.global_position
 	on_pole = true
 	$AnimationPlayer.play("Swing")
 
@@ -23,8 +24,8 @@ func _physics_process(_delta: float) -> void:
 			call_deferred("leave_rope")
 			return
 		
-		#Try to quickly bring player into swing range.
-		Global.player.global_position = Global.player.global_position.move_toward(%Point.global_position, 20)
+		#Try to quickly bring player into swing range. (BIT BUGGED RN)
+		#Global.player.global_position = Global.player.global_position.move_toward(%Point.global_position, 20)
 
 func _process(_delta: float) -> void:
 	if on_pole:

@@ -17,15 +17,31 @@ func start(res: DialogueData) -> void:
 var type_tween : Tween
 func update() -> void:
 	if get_cur_step().Portrait:
+		%Portrait.show()
 		%Portrait.texture = get_cur_step().Portrait
+		%Text.show()
+		%TextCenter.hide()
+	else:
+		%Portrait.hide()
+		%Text.hide()
+		%TextCenter.show()
 	%Text.text = get_cur_step().Text
+	%TextCenter.text = %Text.text
+	%Text.modulate = get_cur_step().TextColor
+	%TextCenter.modulate = %Text.modulate
+	%Speaker.modulate = %Text.modulate
+	%Speaker.text = get_cur_step().Speaker
 	%ChangeDelay.wait_time = get_cur_step().BoxDuration
 	
 	#Logic for typewriter effect
 	if type_tween: type_tween.kill()
 	%Text.visible_characters = 0
+	%TextCenter.visible_characters = 0
 	type_tween = create_tween()
-	type_tween.tween_property(%Text, "visible_characters", %Text.text.length(), get_cur_step().TypewriterTime)
+	if %TextCenter.visible:
+		type_tween.tween_property(%TextCenter, "visible_characters", %TextCenter.text.length(), get_cur_step().TypewriterTime)
+	else:
+		type_tween.tween_property(%Text, "visible_characters", %Text.text.length(), get_cur_step().TypewriterTime)
 
 func try_loop() -> void:
 	%ChangeDelay.stop()

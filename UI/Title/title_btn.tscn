@@ -1,0 +1,157 @@
+[gd_scene format=3 uid="uid://cnxmamrutgf8v"]
+
+[ext_resource type="Theme" uid="uid://ddmgkhxsh4itr" path="res://UI/Common/Theme/BodyText.tres" id="1_57y6x"]
+[ext_resource type="Texture2D" uid="uid://bcskj0y4vw5hw" path="res://UI/Common/ui_cmn_btn_normal.png" id="2_76135"]
+[ext_resource type="Texture2D" uid="uid://b20dgaku7h32d" path="res://UI/Common/ui_cmn_btn_pressed.png" id="3_asnr7"]
+[ext_resource type="Texture2D" uid="uid://ctq4bgbd3fxa2" path="res://UI/Common/ui_cmn_btn_hover.png" id="3_k55oq"]
+[ext_resource type="Texture2D" uid="uid://4dihh02n0bth" path="res://UI/Common/ui_cmn_btn_disabled.png" id="5_bjdue"]
+[ext_resource type="Script" uid="uid://5wt6dknlpsfw" path="res://UI/Title/title_btn.gd" id="6_ec6sh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_57y6x"]
+atlas = ExtResource("2_76135")
+region = Rect2(1, 1, 177, 89)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_asnr7"]
+atlas = ExtResource("3_asnr7")
+region = Rect2(1, 1, 177, 89)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bjdue"]
+atlas = ExtResource("3_k55oq")
+region = Rect2(1, 1, 177, 89)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ec6sh"]
+atlas = ExtResource("5_bjdue")
+region = Rect2(1, 1, 177, 89)
+
+[sub_resource type="Animation" id="Animation_bjdue"]
+resource_name = "Boil"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture_normal:region")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Rect2(1, 1, 177, 89), Rect2(1, 95, 177, 89)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:texture_pressed:region")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Rect2(1, 1, 177, 89), Rect2(1, 95, 177, 89)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:texture_hover:region")
+tracks/2/interp = 0
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Rect2(1, 1, 177, 89), Rect2(1, 95, 177, 89)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:texture_disabled:region")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Rect2(1, 1, 177, 89), Rect2(1, 95, 177, 89)]
+}
+
+[sub_resource type="Animation" id="Animation_ec6sh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture_normal:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(1, 1, 177, 89)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:texture_pressed:region")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(1, 1, 177, 89)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:texture_hover:region")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(1, 1, 177, 89)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:texture_disabled:region")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(1, 1, 177, 89)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ec6sh"]
+_data = {
+&"Boil": SubResource("Animation_bjdue"),
+&"RESET": SubResource("Animation_ec6sh")
+}
+
+[node name="TitleBtn" type="TextureButton" unique_id=868741290]
+custom_minimum_size = Vector2(0, 48)
+theme = ExtResource("1_57y6x")
+texture_normal = SubResource("AtlasTexture_57y6x")
+texture_pressed = SubResource("AtlasTexture_asnr7")
+texture_hover = SubResource("AtlasTexture_bjdue")
+texture_disabled = SubResource("AtlasTexture_ec6sh")
+stretch_mode = 0
+script = ExtResource("6_ec6sh")
+
+[node name="Label" type="Label" parent="." unique_id=1137955177]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Start Game"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Boil" type="AnimationPlayer" parent="." unique_id=980792880]
+libraries/ = SubResource("AnimationLibrary_ec6sh")

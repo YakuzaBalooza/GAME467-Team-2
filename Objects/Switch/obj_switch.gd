@@ -18,6 +18,8 @@ func _ready() -> void:
 	if StartOn:
 		on = true
 		$Sprite2D.frame = 1
+	else:
+		$Root.modulate = Color.AQUA
 
 var hit_squish : Tween
 func hit() -> void:
@@ -38,21 +40,18 @@ func hit() -> void:
 			else:
 				push_warning(name + ": Object " + obj.name + " has no state_change() method.")
 	
+	$AnimationPlayer.play("Spin")
+	
 	#Visuals and sounds for state change.
 	if on:
 		$CmnSfx.play_sound(SfxOn)
-		$Sprite2D.frame = 1
+		$Root.modulate = Color.HOT_PINK
 	else:
 		$CmnSfx.play_sound(SfxOff)
-		$Sprite2D.frame = 0
+		$Root.modulate = Color.AQUA
 	#Dim sprite if Switch should stay On (indicates no interaction).
 	if StayOn and on:
-		$Sprite2D.modulate = Color.WEB_GRAY
-	#Squish tween of sprite (for extra visual flair).
-	if hit_squish: hit_squish.kill()
-	hit_squish = create_tween()
-	$Sprite2D.scale = Vector2(1.2, 0.4)
-	hit_squish.tween_property($Sprite2D, "scale", Vector2(1,1), 0.2)
+		$Root.modulate = Color.MEDIUM_PURPLE
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body is Rock:

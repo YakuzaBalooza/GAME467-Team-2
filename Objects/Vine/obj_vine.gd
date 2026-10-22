@@ -1,4 +1,4 @@
-extends Node2D
+class_name Vine extends Node2D
 
 var player_in_vine: Player
 var player_attached: bool = false
@@ -10,11 +10,9 @@ func _ready() -> void:
 	area.body_entered.connect(_on_area_2d_body_entered)
 	area.body_exited.connect(_on_area_2d_body_exited)
 
-
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body is Player:
 		player_in_vine = body
-
 
 func _on_area_2d_body_exited(body: Node2D) -> void:
 	if body == player_in_vine:
@@ -23,25 +21,24 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 		player_attached = false
 		player_in_vine = null
 
-
 func _physics_process(_delta: float) -> void:
 	if not is_instance_valid(player_in_vine):
 		return
-
+	
 	if not player_attached:
 		if not Input.is_action_just_pressed("Jump") and not Input.is_action_just_pressed("MoveDown"):
 			return
-
+	
 		player_attached = true
 		player_in_vine.on_pole = true
-
+	
 	var horizontal_direction := Input.get_axis("MoveLeft", "MoveRight")
 	if player_attached and horizontal_direction != 0.0:
 		player_in_vine.on_pole = false
 		player_attached = false
 		player_in_vine.velocity.x = horizontal_direction * player_in_vine.MaxWalkSpeed
 		return
-
+	
 	player_in_vine.global_position.x = to_global(Vector2.ZERO).x
 	player_in_vine.velocity.x = 0.0
 	var vertical_speed := 0.0
@@ -49,6 +46,6 @@ func _physics_process(_delta: float) -> void:
 		vertical_speed = -360.0
 	elif Input.is_action_pressed("MoveDown"):
 		vertical_speed = 360.0
-
+	
 	player_in_vine.velocity.y = vertical_speed
 	player_in_vine.move_and_slide()

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bl76ktmwtj0bd"]
+
+[ext_resource type="Script" uid="uid://c0c2pqln57pd3" path="res://Objects/Vine/obj_vine.gd" id="1_7qpr3"]
+[ext_resource type="Texture2D" uid="uid://vg77vk1vgby0" path="res://Objects/Vine/Art/obj_vine_light.png" id="2_7qpr3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g81ig"]
+size = Vector2(96, 416)
+
+[node name="ObjVine" type="Node2D" unique_id=479540786]
+script = ExtResource("1_7qpr3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=668311910]
+z_index = -1
+position = Vector2(0, -243)
+rotation = -3.1415927
+texture = ExtResource("2_7qpr3")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1112980235]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=319760879]
+position = Vector2(0, -208)
+shape = SubResource("RectangleShape2D_g81ig")

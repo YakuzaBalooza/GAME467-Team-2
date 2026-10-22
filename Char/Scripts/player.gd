@@ -24,6 +24,10 @@ class_name Player extends CharacterBody2D
 ##If the player is on a swing pole or not.
 var on_pole : bool = false
 
+#Animation vars
+var throw : bool = false
+var on_vine : bool = false
+
 func _ready() -> void:
 	Global.player = self
 	
@@ -39,7 +43,6 @@ func _physics_process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	state_machine.process_input(event)
 
-var throw : bool = false
 func do_throw_anim() -> void:
 	throw = true
 	await %Sprite2D.animation_finished

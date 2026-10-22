@@ -155,6 +155,15 @@ states/throw/position = Vector2(387.2, 59.6)
 states/walk/node = SubResource("AnimationNodeAnimation_kyi06")
 states/walk/position = Vector2(591.51996, 58.767998)
 transitions = ["Start", "throw", SubResource("AnimationNodeStateMachineTransition_d6ky0"), "throw", "idle", SubResource("AnimationNodeStateMachineTransition_salyf"), "idle", "walk", SubResource("AnimationNodeStateMachineTransition_r5blc"), "idle", "jump", SubResource("AnimationNodeStateMachineTransition_i7p6t"), "walk", "jump", SubResource("AnimationNodeStateMachineTransition_42x74"), "jump", "idle", SubResource("AnimationNodeStateMachineTransition_52qfy"), "Start", "idle", SubResource("AnimationNodeStateMachineTransition_2t8eg"), "walk", "idle", SubResource("AnimationNodeStateMachineTransition_dkihf"), "jump", "throw", SubResource("AnimationNodeStateMachineTransition_0x27b"), "idle", "throw", SubResource("AnimationNodeStateMachineTransition_xey1r"), "walk", "throw", SubResource("AnimationNodeStateMachineTransition_wbaqb")]
+graph_offset = Vector2(112, -88)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2t8eg"]
+atlas = ExtResource("2_0x27b")
+region = Rect2(720, 400, 240, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dkihf"]
+atlas = ExtResource("2_0x27b")
+region = Rect2(960, 400, 240, 400)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xey1r"]
 atlas = ExtResource("2_0x27b")
@@ -194,6 +203,17 @@ region = Rect2(480, 400, 240, 400)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_bu0ex"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2t8eg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dkihf")
+}],
+"loop": 1,
+"name": &"climb",
+"speed": 2.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_xey1r")
@@ -274,7 +294,7 @@ unique_name_in_owner = true
 position = Vector2(0, -44)
 scale = Vector2(0.25, 0.25)
 sprite_frames = SubResource("SpriteFrames_bu0ex")
-animation = &"idle"
+animation = &"climb"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1597867867]
 position = Vector2(0, -36)

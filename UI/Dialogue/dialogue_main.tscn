@@ -1,8 +1,13 @@
 [gd_scene format=3 uid="uid://qgatnu54ek3q"]
 
 [ext_resource type="Script" uid="uid://dqv5ef0wbx0bh" path="res://UI/Dialogue/dialogue_main.gd" id="1_0eqxj"]
-[ext_resource type="Texture2D" uid="uid://b70kavpea5oc4" path="res://Level/Test/Dialogue/test.png" id="1_fdmqy"]
+[ext_resource type="Texture2D" uid="uid://baewlncg1alx7" path="res://UI/Common/ui_cmn_chat_big.png" id="2_23li3"]
 [ext_resource type="Theme" uid="uid://ddmgkhxsh4itr" path="res://UI/Common/Theme/BodyText.tres" id="2_ra8k0"]
+[ext_resource type="Texture2D" uid="uid://d13x8n8f61sd7" path="res://UI/Dialogue/Portrait/portrait_leif_test.png" id="4_23li3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_23li3"]
+atlas = ExtResource("2_23li3")
+region = Rect2(1, 2, 432, 153)
 
 [sub_resource type="Animation" id="Animation_20puq"]
 resource_name = "Hide"
@@ -55,6 +60,43 @@ _data = {
 &"Show": SubResource("Animation_0eqxj")
 }
 
+[sub_resource type="Animation" id="Animation_68lhn"]
+resource_name = "Boil"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:texture:region")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Rect2(1, 2, 432, 153), Rect2(1, 159, 429, 153)]
+}
+
+[sub_resource type="Animation" id="Animation_4g5mf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(1, 2, 432, 153)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4g5mf"]
+_data = {
+&"Boil": SubResource("Animation_68lhn"),
+&"RESET": SubResource("Animation_4g5mf")
+}
+
 [node name="DialogueMain" type="Control" unique_id=1667465287]
 layout_mode = 3
 anchors_preset = 15
@@ -64,21 +106,23 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0eqxj")
 
-[node name="Panel" type="Panel" parent="." unique_id=938995922]
+[node name="Panel" type="TextureRect" parent="." unique_id=2052534061]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_left = 192.0
+offset_left = 320.0
 offset_top = 32.0
-offset_right = -192.0
+offset_right = -320.0
 offset_bottom = 160.0
 grow_horizontal = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = SubResource("AtlasTexture_23li3")
+expand_mode = 1
 
 [node name="Speaker" type="Label" parent="Panel" unique_id=2048452901]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(1, 0)
-layout_mode = 1
+layout_mode = 0
 offset_left = 16.0
 offset_top = -16.0
 offset_right = 832.0
@@ -92,12 +136,12 @@ text = "Speaker Name"
 [node name="Portrait" type="TextureRect" parent="Panel" unique_id=2027009059]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 16.0
+offset_left = 32.0
 offset_top = 16.0
-offset_right = 112.0
+offset_right = 128.0
 offset_bottom = 112.0
 size_flags_horizontal = 0
-texture = ExtResource("1_fdmqy")
+texture = ExtResource("4_23li3")
 expand_mode = 1
 
 [node name="Text" type="Label" parent="Panel" unique_id=1584094414]
@@ -107,10 +151,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 128.0
+offset_left = 136.0
 offset_top = 10.0
 offset_right = -32.0
-offset_bottom = -10.0
+offset_bottom = -16.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 6
@@ -145,3 +189,6 @@ libraries/ = SubResource("AnimationLibrary_23li3")
 [node name="ChangeDelay" type="Timer" parent="." unique_id=1173158345]
 unique_name_in_owner = true
 one_shot = true
+
+[node name="Boil" type="AnimationPlayer" parent="." unique_id=385001949]
+libraries/ = SubResource("AnimationLibrary_4g5mf")

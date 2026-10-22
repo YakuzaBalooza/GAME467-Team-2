@@ -1,13 +1,70 @@
 [gd_scene format=3 uid="uid://dxumupcrj4ufk"]
 
 [ext_resource type="Script" uid="uid://bs7qjlrfcokt5" path="res://Objects/Switch/obj_switch.gd" id="1_1wdqh"]
-[ext_resource type="Texture2D" uid="uid://b7l03klvop307" path="res://Objects/Switch/Art/obj_switch_kenney.png" id="2_5kslu"]
 [ext_resource type="AudioStream" uid="uid://bkcxu22dr3s4d" path="res://Objects/Switch/Audio/obj_switch_hitOn.ogg" id="2_r3u18"]
 [ext_resource type="Script" uid="uid://dsoc13ul5cdn5" path="res://System/cmn_sfx.gd" id="3_5kslu"]
 [ext_resource type="AudioStream" uid="uid://ct4aq0fg0e5oi" path="res://Objects/Switch/Audio/obj_switch_hitOff.ogg" id="3_n8fes"]
+[ext_resource type="Texture2D" uid="uid://b0gwikrm0b15f" path="res://Objects/Switch/Art/obj_rune_center.png" id="4_n8fes"]
+[ext_resource type="Texture2D" uid="uid://bu3fa6b2ylxwl" path="res://Objects/Switch/Art/obj_rune_ring.png" id="5_n8fes"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_5kslu"]
-size = Vector2(32, 32)
+[sub_resource type="CircleShape2D" id="CircleShape2D_r3u18"]
+radius = 28.0
+
+[sub_resource type="Animation" id="Animation_n8fes"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Root/Center:scale:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Root/Ring:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_r3u18"]
+resource_name = "Spin"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Root/Center:scale:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2, 2, 2),
+"points": PackedFloat32Array(1, 0, 0, 0.050000004, 0, -1, -0.050000004, 0, 0.06666666, 0, 1, -0.06666666, 0, 0.08333334, 0, -1, -0.08333334, 0, 0.13333333, 0, 1, -0.13333333, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.15, 0.35, 0.6, 1)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Root/Ring:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(0, 0, 0, 0.16666667, 5.0671806, 6.2831855, -0.33333334, 0, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_n8fes"]
+_data = {
+&"RESET": SubResource("Animation_n8fes"),
+&"Spin": SubResource("Animation_r3u18")
+}
 
 [node name="ObjSwitch" type="Node2D" unique_id=1819367863 groups=["switch"]]
 texture_filter = 1
@@ -15,22 +72,26 @@ script = ExtResource("1_1wdqh")
 SfxOn = ExtResource("2_r3u18")
 SfxOff = ExtResource("3_n8fes")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1948595855]
-texture = ExtResource("2_5kslu")
-offset = Vector2(0, -17)
-hframes = 2
+[node name="Root" type="Node2D" parent="." unique_id=2140363341]
+
+[node name="Center" type="Sprite2D" parent="Root" unique_id=1948595855]
+texture = ExtResource("4_n8fes")
+
+[node name="Ring" type="Sprite2D" parent="Root" unique_id=350708753]
+texture = ExtResource("5_n8fes")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=323693974]
-position = Vector2(0, -8)
 collision_layer = 2
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1442447280]
-position = Vector2(0, -8)
-shape = SubResource("RectangleShape2D_5kslu")
+shape = SubResource("CircleShape2D_r3u18")
 
 [node name="CmnSfx" type="AudioStreamPlayer" parent="." unique_id=1390002483]
 script = ExtResource("3_5kslu")
 metadata/_custom_type_script = "uid://dsoc13ul5cdn5"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1242241449]
+libraries/ = SubResource("AnimationLibrary_n8fes")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

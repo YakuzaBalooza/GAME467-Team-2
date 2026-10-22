@@ -11,6 +11,7 @@ func start(res: DialogueData) -> void:
 	cur_res = res
 	show()
 	$Anim.play("Show")
+	$Boil.play("Boil")
 	update()
 	try_loop()
 

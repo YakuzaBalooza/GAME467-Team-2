@@ -54,4 +54,4 @@ position = Vector2(6400, -1000)
 position = Vector2(7680, -1144)
 
 [node name="p2screen_event1" parent="Screens" unique_id=42783044 instance=ExtResource("14_8lttx")]
-position = Vector2(8960, -1400)
+position = Vector2(8960, -1392)

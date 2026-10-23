@@ -17,6 +17,7 @@ class_name Player extends CharacterBody2D
 @export_group("States")
 @export var StateNormal : State
 @export var StateTransition : State
+@export var StateCutscene : State
 
 ##The StateMachine for this Player.
 @onready var state_machine : StateMachine = %StateMachine
@@ -26,7 +27,7 @@ var on_pole : bool = false
 
 #Animation vars
 var throw : bool = false
-var on_vine : bool = false
+var climb : bool = false
 
 func _ready() -> void:
 	Global.player = self
@@ -36,6 +37,13 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	state_machine.process_frame(delta)
+	if climb:
+		if velocity:
+			%Sprite2D.speed_scale = 1.0
+		else:
+			%Sprite2D.speed_scale = 0.0
+	else:
+		%Sprite2D.speed_scale = 1.0
 
 func _physics_process(delta: float) -> void:
 	state_machine.process_physics(delta)

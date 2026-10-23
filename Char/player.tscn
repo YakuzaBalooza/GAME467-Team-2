@@ -5,10 +5,28 @@
 [ext_resource type="Script" uid="uid://clxoe8forvl6k" path="res://Char/Scripts/States/state_machine.gd" id="3_6kqjw"]
 [ext_resource type="Script" uid="uid://b40eycchqb6lv" path="res://Char/Scripts/States/state_normal.gd" id="4_bu0ex"]
 [ext_resource type="Script" uid="uid://cyitm42362oec" path="res://Char/Scripts/States/state_transition.gd" id="5_0x27b"]
+[ext_resource type="Script" uid="uid://bdylf36gomlsx" path="res://Char/Scripts/States/state_cutscene.gd" id="6_wbaqb"]
 [ext_resource type="Theme" uid="uid://31bd3482r3ix" path="res://UI/Common/Theme/Header.tres" id="6_xey1r"]
 
 [sub_resource type="Animation" id="Animation_xey1r"]
 length = 0.001
+
+[sub_resource type="Animation" id="Animation_salyf"]
+resource_name = "climb"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"climb", 1.0, false],
+"method": &"play"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_0x27b"]
 resource_name = "idle"
@@ -81,11 +99,15 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_xey1r"]
 _data = {
 &"RESET": SubResource("Animation_xey1r"),
+&"climb": SubResource("Animation_salyf"),
 &"idle": SubResource("Animation_0x27b"),
 &"jump": SubResource("Animation_wbaqb"),
 &"throw": SubResource("Animation_kyi06"),
 &"walk": SubResource("Animation_d6ky0")
 }
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_d6ky0"]
+animation = &"climb"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0x27b"]
 animation = &"idle"
@@ -113,7 +135,7 @@ advance_expression = "velocity"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i7p6t"]
 advance_mode = 2
-advance_expression = "!is_on_floor()"
+advance_expression = "!is_on_floor() and !climb"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_42x74"]
 advance_mode = 2
@@ -143,19 +165,49 @@ advance_expression = "throw"
 advance_mode = 2
 advance_expression = "throw"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mbpa8"]
+advance_mode = 2
+advance_expression = "climb"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i52gq"]
+advance_mode = 2
+advance_expression = "!climb and velocity"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cxjcg"]
+advance_mode = 2
+advance_expression = "!climb and is_on_floor()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_o27rm"]
+advance_mode = 2
+advance_expression = "climb"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nu18q"]
+advance_mode = 2
+advance_expression = "climb"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nyrlq"]
+advance_mode = 2
+advance_expression = "!climb and !is_on_floor()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fdy61"]
+advance_mode = 2
+advance_expression = "throw"
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_kyi06"]
-states/End/position = Vector2(704, 101.76)
+states/End/position = Vector2(206.55997, 19.36)
 states/Start/position = Vector2(206.4, 100.8)
+states/climb/node = SubResource("AnimationNodeAnimation_d6ky0")
+states/climb/position = Vector2(611.2, -30.800001)
 states/idle/node = SubResource("AnimationNodeAnimation_0x27b")
-states/idle/position = Vector2(386.88, 153.168)
+states/idle/position = Vector2(370.176, 227.88672)
 states/jump/node = SubResource("AnimationNodeAnimation_xey1r")
-states/jump/position = Vector2(591.45593, 154.16641)
+states/jump/position = Vector2(653.85596, 286.1664)
 states/throw/node = SubResource("AnimationNodeAnimation_wbaqb")
-states/throw/position = Vector2(387.2, 59.6)
+states/throw/position = Vector2(352, 32.399998)
 states/walk/node = SubResource("AnimationNodeAnimation_kyi06")
-states/walk/position = Vector2(591.51996, 58.767998)
-transitions = ["Start", "throw", SubResource("AnimationNodeStateMachineTransition_d6ky0"), "throw", "idle", SubResource("AnimationNodeStateMachineTransition_salyf"), "idle", "walk", SubResource("AnimationNodeStateMachineTransition_r5blc"), "idle", "jump", SubResource("AnimationNodeStateMachineTransition_i7p6t"), "walk", "jump", SubResource("AnimationNodeStateMachineTransition_42x74"), "jump", "idle", SubResource("AnimationNodeStateMachineTransition_52qfy"), "Start", "idle", SubResource("AnimationNodeStateMachineTransition_2t8eg"), "walk", "idle", SubResource("AnimationNodeStateMachineTransition_dkihf"), "jump", "throw", SubResource("AnimationNodeStateMachineTransition_0x27b"), "idle", "throw", SubResource("AnimationNodeStateMachineTransition_xey1r"), "walk", "throw", SubResource("AnimationNodeStateMachineTransition_wbaqb")]
-graph_offset = Vector2(112, -88)
+states/walk/position = Vector2(832.31995, 113.968)
+transitions = ["Start", "throw", SubResource("AnimationNodeStateMachineTransition_d6ky0"), "throw", "idle", SubResource("AnimationNodeStateMachineTransition_salyf"), "idle", "walk", SubResource("AnimationNodeStateMachineTransition_r5blc"), "idle", "jump", SubResource("AnimationNodeStateMachineTransition_i7p6t"), "walk", "jump", SubResource("AnimationNodeStateMachineTransition_42x74"), "jump", "idle", SubResource("AnimationNodeStateMachineTransition_52qfy"), "Start", "idle", SubResource("AnimationNodeStateMachineTransition_2t8eg"), "walk", "idle", SubResource("AnimationNodeStateMachineTransition_dkihf"), "jump", "throw", SubResource("AnimationNodeStateMachineTransition_0x27b"), "idle", "throw", SubResource("AnimationNodeStateMachineTransition_xey1r"), "walk", "throw", SubResource("AnimationNodeStateMachineTransition_wbaqb"), "idle", "climb", SubResource("AnimationNodeStateMachineTransition_mbpa8"), "climb", "walk", SubResource("AnimationNodeStateMachineTransition_i52gq"), "climb", "idle", SubResource("AnimationNodeStateMachineTransition_cxjcg"), "walk", "climb", SubResource("AnimationNodeStateMachineTransition_o27rm"), "jump", "climb", SubResource("AnimationNodeStateMachineTransition_nu18q"), "climb", "jump", SubResource("AnimationNodeStateMachineTransition_nyrlq"), "climb", "throw", SubResource("AnimationNodeStateMachineTransition_fdy61")]
+graph_offset = Vector2(134, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2t8eg"]
 atlas = ExtResource("2_0x27b")
@@ -268,7 +320,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3ivh0"]
 size = Vector2(48, 72)
 
-[node name="Player" type="CharacterBody2D" unique_id=922773309 node_paths=PackedStringArray("StateNormal", "StateTransition")]
+[node name="Player" type="CharacterBody2D" unique_id=922773309 node_paths=PackedStringArray("StateNormal", "StateTransition", "StateCutscene")]
 collision_layer = 2
 safe_margin = 0.1
 script = ExtResource("1_6ln3a")
@@ -278,8 +330,10 @@ GravityScale = 3.0
 GravityScaleJump = 1.8
 StateNormal = NodePath("StateMachine/Normal")
 StateTransition = NodePath("StateMachine/Transition")
+StateCutscene = NodePath("StateMachine/Cutscene")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1422021779]
+unique_name_in_owner = true
 root_node = NodePath("../Sprite2D")
 libraries/ = SubResource("AnimationLibrary_xey1r")
 
@@ -295,6 +349,7 @@ position = Vector2(0, -44)
 scale = Vector2(0.25, 0.25)
 sprite_frames = SubResource("SpriteFrames_bu0ex")
 animation = &"climb"
+frame_progress = 0.51976854
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1597867867]
 position = Vector2(0, -36)
@@ -317,6 +372,9 @@ script = ExtResource("5_0x27b")
 [node name="Timer" type="Timer" parent="StateMachine/Transition" unique_id=681187315]
 wait_time = 0.2
 one_shot = true
+
+[node name="Cutscene" type="Node" parent="StateMachine" unique_id=995203032]
+script = ExtResource("6_wbaqb")
 
 [node name="WallCast1" type="RayCast2D" parent="." unique_id=1063897142]
 unique_name_in_owner = true

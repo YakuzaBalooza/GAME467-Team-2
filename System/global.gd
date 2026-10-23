@@ -7,3 +7,18 @@ var player : Player
 var camera : GameCamera
 ##Current Screen the player is on/in, to prevent weird re-entry that might happen.
 var cur_screen : Screen
+
+#Logic for determining if player is using gamepad or KBM, for cosmetics only.
+var usingPad : bool = false
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		if event.relative.is_zero_approx():
+			usingPad = true
+		else:
+			usingPad = false
+	elif event is InputEventMouseButton:
+		usingPad = false
+	elif event is InputEventKey:
+		usingPad = false
+	else:
+		usingPad = true

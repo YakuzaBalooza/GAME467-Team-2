@@ -3,6 +3,7 @@
 [ext_resource type="Theme" uid="uid://ddmgkhxsh4itr" path="res://UI/Common/Theme/BodyText.tres" id="1_84oxp"]
 [ext_resource type="Script" uid="uid://bsj80kybykpjc" path="res://Objects/TextPrompt/input_prompt.gd" id="1_mb26k"]
 [ext_resource type="Texture2D" uid="uid://cdh7ewckhy2xc" path="res://UI/Common/Input/keyboard_space.png" id="2_71l18"]
+[ext_resource type="Texture2D" uid="uid://mt6ot5oj8lig" path="res://UI/Common/Input/xbox_button_color_a.png" id="3_h3bmq"]
 
 [node name="InputPrompt" type="Control" unique_id=1274841668]
 layout_mode = 3
@@ -14,7 +15,8 @@ size_flags_vertical = 3
 script = ExtResource("1_mb26k")
 Title = "On Wall"
 Action = "Wall Jump"
-Icon = ExtResource("2_71l18")
+Icon_kbm = ExtResource("2_71l18")
+Icon_pad = ExtResource("3_h3bmq")
 
 [node name="VBox" type="VBoxContainer" parent="." unique_id=417205359]
 layout_mode = 1

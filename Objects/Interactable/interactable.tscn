@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dvpegw6ej48bh"]
+
+[ext_resource type="Script" uid="uid://hbxh572vvqb7" path="res://Objects/Interactable/interactable.gd" id="1_72jt2"]
+[ext_resource type="PackedScene" uid="uid://bqsbu5loymi7c" path="res://Objects/TextPrompt/input_prompt.tscn" id="2_vbc6v"]
+[ext_resource type="Texture2D" uid="uid://dacqclhn2f8tn" path="res://UI/Common/Input/keyboard_e.png" id="3_autnf"]
+[ext_resource type="Texture2D" uid="uid://bkwoefy6twfva" path="res://UI/Common/Input/xbox_button_color_x.png" id="4_6pm1x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6pmnr"]
+size = Vector2(64, 64)
+
+[node name="Interactable" type="Area2D" unique_id=1653561287]
+collision_layer = 0
+script = ExtResource("1_72jt2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1022609713]
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_6pmnr")
+
+[node name="InputPrompt" parent="." unique_id=1274841668 instance=ExtResource("2_vbc6v")]
+offset_left = -96.0
+offset_top = -128.0
+offset_right = 96.0
+offset_bottom = -64.0
+Title = ""
+Action = "Interact"
+Icon_kbm = ExtResource("3_autnf")
+Icon_pad = ExtResource("4_6pm1x")
+
+[connection signal="body_entered" from="." to="." method="player_entered"]
+[connection signal="body_exited" from="." to="." method="player_exited"]

@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://dxumupcrj4ufk" path="res://Objects/Switch/obj_switch.tscn" id="6_78aeo"]
 [ext_resource type="PackedScene" uid="uid://2r72d3dooefa" path="res://Objects/MovingPlat/moving_plat.tscn" id="7_r1r02"]
 [ext_resource type="Texture2D" uid="uid://b2s70vxckk6je" path="res://Level/Test/Tileset/tilemap_packed.png" id="8_03tri"]
-[ext_resource type="PackedScene" uid="uid://dvpegw6ej48bh" path="res://Objects/InteractArea2D/InteractArea2D.tscn" id="9_me85e"]
 
 [sub_resource type="Gradient" id="Gradient_03tri"]
 interpolation_mode = 1
@@ -85,31 +84,3 @@ texture = ExtResource("8_03tri")
 hframes = 20
 vframes = 9
 frame = 91
-
-[node name="InteractArea2D" parent="." unique_id=1653561287 node_paths=PackedStringArray("interaction_label", "flash_label") instance=ExtResource("9_me85e")]
-modulate = Color(0.29803923, 0.8, 0.34117648, 1)
-position = Vector2(164, 651)
-interaction_label = NodePath("../Interaction_Prompt")
-flash_label = NodePath("../Interaction_Test_Flash")
-
-[node name="ColorRect" type="ColorRect" parent="InteractArea2D" unique_id=1952736205]
-offset_left = -43.0
-offset_top = -82.0
-offset_right = 43.0
-offset_bottom = -39.0
-color = Color(0.17254902, 0.3764706, 0.27450982, 0.30980393)
-
-[node name="Interaction_Test_Flash" type="Label" parent="." unique_id=1385919296]
-offset_left = 77.0
-offset_top = 415.0
-offset_right = 287.0
-offset_bottom = 438.0
-text = "Test label; this should flash"
-
-[node name="Interaction_Prompt" type="RichTextLabel" parent="." unique_id=610583306]
-offset_left = 84.0
-offset_top = 487.0
-offset_right = 251.0
-offset_bottom = 527.0
-bbcode_enabled = true
-text = "Interaction prompt"

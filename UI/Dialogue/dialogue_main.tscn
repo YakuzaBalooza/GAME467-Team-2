@@ -97,16 +97,18 @@ _data = {
 &"RESET": SubResource("Animation_4g5mf")
 }
 
-[node name="DialogueMain" type="Control" unique_id=1667465287]
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1646595946]
+script = ExtResource("1_0eqxj")
+
+[node name="DialogueMain" type="Control" parent="." unique_id=1667465287]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_0eqxj")
 
-[node name="Panel" type="TextureRect" parent="." unique_id=2052534061]
+[node name="Panel" type="TextureRect" parent="DialogueMain" unique_id=2052534061]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -119,7 +121,7 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = SubResource("AtlasTexture_23li3")
 expand_mode = 1
 
-[node name="Speaker" type="Label" parent="Panel" unique_id=2048452901]
+[node name="Speaker" type="Label" parent="DialogueMain/Panel" unique_id=2048452901]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(1, 0)
 layout_mode = 0
@@ -133,7 +135,7 @@ theme = ExtResource("2_ra8k0")
 theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
 text = "Speaker Name"
 
-[node name="Portrait" type="TextureRect" parent="Panel" unique_id=2027009059]
+[node name="Portrait" type="TextureRect" parent="DialogueMain/Panel" unique_id=2027009059]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 32.0
@@ -144,7 +146,7 @@ size_flags_horizontal = 0
 texture = ExtResource("4_23li3")
 expand_mode = 1
 
-[node name="Text" type="Label" parent="Panel" unique_id=1584094414]
+[node name="Text" type="Label" parent="DialogueMain/Panel" unique_id=1584094414]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(1, 0)
 layout_mode = 1
@@ -165,7 +167,7 @@ It should show when in screens dedicated to story beats or dialogue."
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="TextCenter" type="Label" parent="Panel" unique_id=620599772]
+[node name="TextCenter" type="Label" parent="DialogueMain/Panel" unique_id=620599772]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(1, 0)
@@ -184,6 +186,7 @@ vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="Anim" type="AnimationPlayer" parent="." unique_id=1034942743]
+root_node = NodePath("../DialogueMain")
 libraries/ = SubResource("AnimationLibrary_23li3")
 
 [node name="ChangeDelay" type="Timer" parent="." unique_id=1173158345]
@@ -191,4 +194,5 @@ unique_name_in_owner = true
 one_shot = true
 
 [node name="Boil" type="AnimationPlayer" parent="." unique_id=385001949]
+root_node = NodePath("../DialogueMain")
 libraries/ = SubResource("AnimationLibrary_4g5mf")

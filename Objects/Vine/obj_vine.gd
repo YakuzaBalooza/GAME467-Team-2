@@ -19,6 +19,7 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 		if player_attached:
 			player_in_vine.on_pole = false
 		player_attached = false
+		Global.player.climb = false
 		player_in_vine = null
 
 func _physics_process(_delta: float) -> void:
@@ -30,12 +31,14 @@ func _physics_process(_delta: float) -> void:
 			return
 	
 		player_attached = true
+		Global.player.climb = true
 		player_in_vine.on_pole = true
 	
 	var horizontal_direction := Input.get_axis("MoveLeft", "MoveRight")
 	if player_attached and horizontal_direction != 0.0:
 		player_in_vine.on_pole = false
 		player_attached = false
+		Global.player.climb = false
 		player_in_vine.velocity.x = horizontal_direction * player_in_vine.MaxWalkSpeed
 		return
 	

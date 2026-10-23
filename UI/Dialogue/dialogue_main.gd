@@ -1,4 +1,7 @@
-extends Control
+extends CanvasLayer
+
+signal on_start
+signal on_finished
 
 var cur_res : DialogueData
 var id : int = 0
@@ -14,6 +17,7 @@ func start(res: DialogueData) -> void:
 	$Boil.play("Boil")
 	update()
 	try_loop()
+	on_start.emit()
 
 var type_tween : Tween
 func update() -> void:
@@ -59,6 +63,7 @@ func exit() -> void:
 	$Anim.play("Hide")
 	await $Anim.animation_finished
 	hide()
+	on_finished.emit()
 
 func reset() -> void:
 	%ChangeDelay.stop()

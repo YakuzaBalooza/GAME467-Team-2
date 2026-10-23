@@ -17,7 +17,8 @@ var on : bool = false
 func _ready() -> void:
 	if StartOn:
 		on = true
-		$Sprite2D.frame = 1
+		if StayOn: $Root.modulate = Color.PINK
+		else: $Root.modulate = Color.GREEN_YELLOW
 	else:
 		$Root.modulate = Color.AQUA
 
@@ -45,13 +46,13 @@ func hit() -> void:
 	#Visuals and sounds for state change.
 	if on:
 		$CmnSfx.play_sound(SfxOn)
-		$Root.modulate = Color.HOT_PINK
+		$Root.modulate = Color.GREEN_YELLOW
 	else:
 		$CmnSfx.play_sound(SfxOff)
 		$Root.modulate = Color.AQUA
 	#Dim sprite if Switch should stay On (indicates no interaction).
 	if StayOn and on:
-		$Root.modulate = Color.MEDIUM_PURPLE
+		$Root.modulate = Color.PINK
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body is Rock:

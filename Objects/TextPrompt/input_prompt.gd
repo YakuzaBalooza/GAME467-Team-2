@@ -4,18 +4,26 @@ class_name InputPrompt extends Control
 @export var Title : String
 ##The input action for this InputPrompt.
 @export var Action : String
-##The button to press for this action.
-@export var Icon : Texture
+##The button to press for this action, for KBM.
+@export var Icon_kbm : Texture
+##The button to press for this action, for Gamepad.
+@export var Icon_pad : Texture
 
 func _ready() -> void:
+	setup()
+
+func setup() -> void:
 	$VBox.offset_transform_scale = Vector2(1,0)
 	%Title.text = Title
 	%Action.text = Action
-	%Icon.texture = Icon
 	
 	if Title.is_empty():
 		%Title.hide()
 		%Icon.offset_transform_scale = Vector2(1,1)
+
+func _process(_delta: float) -> void:
+	if Global.usingPad: %Icon.texture = Icon_pad
+	else: %Icon.texture = Icon_kbm
 
 var tween : Tween
 func set_state(b: bool) -> void:

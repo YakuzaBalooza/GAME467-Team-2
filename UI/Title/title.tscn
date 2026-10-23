@@ -4,6 +4,7 @@
 [ext_resource type="Theme" uid="uid://31bd3482r3ix" path="res://UI/Common/Theme/Header.tres" id="2_cs6dp"]
 [ext_resource type="Theme" uid="uid://ddmgkhxsh4itr" path="res://UI/Common/Theme/BodyText.tres" id="3_gbbk2"]
 [ext_resource type="PackedScene" uid="uid://cnxmamrutgf8v" path="res://UI/Title/title_btn.tscn" id="4_ewcyg"]
+[ext_resource type="Script" uid="uid://bv1g08jeiejwu" path="res://Objects/Camera/game_camera.gd" id="5_y7csd"]
 
 [node name="Title" type="Control" unique_id=572907748]
 layout_mode = 3
@@ -55,8 +56,14 @@ layout_mode = 2
 size_flags_horizontal = 4
 
 [node name="Quit" parent="VBoxContainer/VBoxContainer" unique_id=1927560593 instance=ExtResource("4_ewcyg")]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 Text = "Quit Game"
+
+[node name="GameCamera" type="Camera2D" parent="." unique_id=789619223]
+position = Vector2(640, 360)
+script = ExtResource("5_y7csd")
+metadata/_custom_type_script = "uid://bv1g08jeiejwu"
 
 [connection signal="pressed" from="VBoxContainer/VBoxContainer/Start" to="." method="_on_start_pressed"]

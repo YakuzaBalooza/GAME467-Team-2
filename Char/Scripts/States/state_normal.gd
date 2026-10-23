@@ -38,6 +38,7 @@ func process_physics(delta: float) -> State:
 				parent.velocity.x = MaxWalkSpeed * 1.2
 		elif can_jump():
 			parent.velocity.y = JumpForce
+			SfxMgr.play_sound(parent.SfxJump, 0.5, 1.0)
 		
 		if can_move():
 			#Handle movement (accel + decel).

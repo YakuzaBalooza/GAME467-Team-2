@@ -19,6 +19,10 @@ class_name Player extends CharacterBody2D
 @export var StateTransition : State
 @export var StateCutscene : State
 
+@export_group("Sound")
+@export var SfxJump : AudioStream
+@export var FootstepGrass : Array[AudioStream]
+
 ##The StateMachine for this Player.
 @onready var state_machine : StateMachine = %StateMachine
 
@@ -55,3 +59,11 @@ func do_throw_anim() -> void:
 	throw = true
 	await %Sprite2D.animation_finished
 	throw = false
+
+func _on_sprite_2d_frame_changed() -> void:
+	match %Sprite2D.animation:
+		"walk":
+			match %Sprite2D.frame:
+				1, 3:
+					SfxMgr.play_sound(FootstepGrass.pick_random(), 0.5, 1.0)
+					print("h")

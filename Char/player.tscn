@@ -3,8 +3,12 @@
 [ext_resource type="Script" uid="uid://wymkusenxd5j" path="res://Char/Scripts/player.gd" id="1_6ln3a"]
 [ext_resource type="Texture2D" uid="uid://dtpwvcx3s3j0h" path="res://Char/Sprites/char_sprites.png" id="2_0x27b"]
 [ext_resource type="Script" uid="uid://clxoe8forvl6k" path="res://Char/Scripts/States/state_machine.gd" id="3_6kqjw"]
+[ext_resource type="AudioStream" uid="uid://dnbqg8oij46c" path="res://Char/Audio/footstep_grass_000.ogg" id="3_r5blc"]
 [ext_resource type="Script" uid="uid://b40eycchqb6lv" path="res://Char/Scripts/States/state_normal.gd" id="4_bu0ex"]
+[ext_resource type="AudioStream" uid="uid://d063smwlab3f3" path="res://Char/Audio/footstep_grass_001.ogg" id="4_i7p6t"]
 [ext_resource type="Script" uid="uid://cyitm42362oec" path="res://Char/Scripts/States/state_transition.gd" id="5_0x27b"]
+[ext_resource type="AudioStream" uid="uid://df0h82b76aor5" path="res://Char/Audio/footstep_grass_002.ogg" id="5_42x74"]
+[ext_resource type="AudioStream" uid="uid://ctlxoya4cwek8" path="res://Char/Audio/jump1.ogg" id="5_kyi06"]
 [ext_resource type="Script" uid="uid://bdylf36gomlsx" path="res://Char/Scripts/States/state_cutscene.gd" id="6_wbaqb"]
 [ext_resource type="Theme" uid="uid://31bd3482r3ix" path="res://UI/Common/Theme/Header.tres" id="6_xey1r"]
 
@@ -331,6 +335,8 @@ GravityScaleJump = 1.8
 StateNormal = NodePath("StateMachine/Normal")
 StateTransition = NodePath("StateMachine/Transition")
 StateCutscene = NodePath("StateMachine/Cutscene")
+SfxJump = ExtResource("5_kyi06")
+FootstepGrass = Array[AudioStream]([ExtResource("3_r5blc"), ExtResource("4_i7p6t"), ExtResource("5_42x74")])
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1422021779]
 unique_name_in_owner = true
@@ -348,8 +354,8 @@ unique_name_in_owner = true
 position = Vector2(0, -44)
 scale = Vector2(0.25, 0.25)
 sprite_frames = SubResource("SpriteFrames_bu0ex")
-animation = &"climb"
-frame_progress = 0.51976854
+animation = &"walk"
+frame_progress = 0.100284934
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1597867867]
 position = Vector2(0, -36)
@@ -406,3 +412,5 @@ horizontal_alignment = 1
 
 [node name="Held_Rock_Position" type="Marker2D" parent="." unique_id=195216703]
 position = Vector2(-8, -48)
+
+[connection signal="frame_changed" from="Sprite2D" to="." method="_on_sprite_2d_frame_changed"]

@@ -17,6 +17,11 @@ class_name Rock extends RigidBody2D
 @export var min_floor_normal_y: float = -0.7 
 @export var switch_label: Label
 
+@export_group("Sound")
+@export var SfxThrow : AudioStream
+@export var SfxGet : AudioStream
+@export var SfxHit : AudioStream
+
 var label_tween: Tween
 var player_in_range: bool = false
 var held: bool = false
@@ -111,6 +116,7 @@ func _pick_up() -> void:
 	collision_mask = 0
 	linear_velocity = Vector2.ZERO
 	angular_velocity = 0.0
+	SfxMgr.play_sound(SfxGet, 0.75, 1.0)
 
 func _physics_process(_delta: float) -> void:
 	if held and is_instance_valid(player_ref):
@@ -167,6 +173,7 @@ func _throw() -> void:
 	Input.start_joy_vibration(0, 0.5, 0.0, 0.15)
 	
 	player_ref.do_throw_anim()
+	SfxMgr.play_sound(SfxThrow, 0.75, 1.0)
 
 func _process(_delta: float) -> void:
 	trajectory.top_level = true

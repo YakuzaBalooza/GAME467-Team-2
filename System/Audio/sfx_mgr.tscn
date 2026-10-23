@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://kfhbj5nlqs0e"]
+
+[ext_resource type="Script" uid="uid://byilfc10611ct" path="res://System/Audio/sfx_mgr.gd" id="1_6j2q0"]
+
+[node name="SfxMgr" type="Node" unique_id=563113785]
+script = ExtResource("1_6j2q0")

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://qgatnu54ek3q"]
 
 [ext_resource type="Script" uid="uid://dqv5ef0wbx0bh" path="res://UI/Dialogue/dialogue_main.gd" id="1_0eqxj"]
+[ext_resource type="AudioStream" uid="uid://bdfwrk21y1qi3" path="res://UI/Common/Audio/bookFlip2.ogg" id="2_20puq"]
 [ext_resource type="Texture2D" uid="uid://baewlncg1alx7" path="res://UI/Common/ui_cmn_chat_big.png" id="2_23li3"]
 [ext_resource type="Theme" uid="uid://ddmgkhxsh4itr" path="res://UI/Common/Theme/BodyText.tres" id="2_ra8k0"]
 [ext_resource type="Texture2D" uid="uid://d13x8n8f61sd7" path="res://UI/Dialogue/Portrait/portrait_leif_test.png" id="4_23li3"]
@@ -99,6 +100,7 @@ _data = {
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=1646595946]
 script = ExtResource("1_0eqxj")
+SfxStart = ExtResource("2_20puq")
 
 [node name="DialogueMain" type="Control" parent="." unique_id=1667465287]
 layout_mode = 3

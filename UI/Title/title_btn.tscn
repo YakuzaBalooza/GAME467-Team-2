@@ -6,6 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://ctq4bgbd3fxa2" path="res://UI/Common/ui_cmn_btn_hover.png" id="3_k55oq"]
 [ext_resource type="Texture2D" uid="uid://4dihh02n0bth" path="res://UI/Common/ui_cmn_btn_disabled.png" id="5_bjdue"]
 [ext_resource type="Script" uid="uid://5wt6dknlpsfw" path="res://UI/Title/title_btn.gd" id="6_ec6sh"]
+[ext_resource type="AudioStream" uid="uid://ckd3vwmn17de0" path="res://UI/Common/Audio/bookFlip3.ogg" id="7_1v2s8"]
+[ext_resource type="Script" uid="uid://dsoc13ul5cdn5" path="res://System/cmn_sfx.gd" id="7_fi0m4"]
+[ext_resource type="AudioStream" uid="uid://bdfwrk21y1qi3" path="res://UI/Common/Audio/bookFlip2.ogg" id="8_qirtj"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_57y6x"]
 atlas = ExtResource("2_76135")
@@ -141,6 +144,8 @@ texture_hover = SubResource("AtlasTexture_bjdue")
 texture_disabled = SubResource("AtlasTexture_ec6sh")
 stretch_mode = 0
 script = ExtResource("6_ec6sh")
+SfxHover = ExtResource("7_1v2s8")
+SfxClick = ExtResource("8_qirtj")
 
 [node name="Label" type="Label" parent="." unique_id=1137955177]
 layout_mode = 1
@@ -155,3 +160,10 @@ vertical_alignment = 1
 
 [node name="Boil" type="AnimationPlayer" parent="." unique_id=980792880]
 libraries/ = SubResource("AnimationLibrary_ec6sh")
+
+[node name="CmnSfx" type="AudioStreamPlayer" parent="." unique_id=789497887]
+script = ExtResource("7_fi0m4")
+metadata/_custom_type_script = "uid://dsoc13ul5cdn5"
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="pressed" from="." to="." method="_on_pressed"]

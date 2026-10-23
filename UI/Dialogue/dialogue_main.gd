@@ -3,6 +3,8 @@ extends CanvasLayer
 signal on_start
 signal on_finished
 
+@export var SfxStart : AudioStream
+
 var cur_res : DialogueData
 var id : int = 0
 
@@ -18,6 +20,7 @@ func start(res: DialogueData) -> void:
 	update()
 	try_loop()
 	on_start.emit()
+	SfxMgr.play_sound(SfxStart, 0.8, 1.0)
 
 var type_tween : Tween
 func update() -> void:

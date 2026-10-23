@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://du0asiicsdod8" path="res://Objects/Jumppad/jump_pad.gd" id="1_ynva4"]
 [ext_resource type="Texture2D" uid="uid://b2s70vxckk6je" path="res://Level/Test/Tileset/tilemap_packed.png" id="2_ynva4"]
+[ext_resource type="AudioStream" uid="uid://d101e05xdpd06" path="res://Objects/Jumppad/Audio/jump2.ogg" id="3_s6ly6"]
+[ext_resource type="Script" uid="uid://dsoc13ul5cdn5" path="res://System/cmn_sfx.gd" id="3_xa374"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_im1eo"]
 size = Vector2(64, 40)
@@ -24,5 +26,12 @@ collision_mask = 3
 [node name="Solid" type="CollisionShape2D" parent="Area2D" unique_id=1639601785]
 position = Vector2(1, -20)
 shape = SubResource("RectangleShape2D_im1eo")
+
+[node name="CmnSfx" type="AudioStreamPlayer" parent="." unique_id=2118667656]
+stream = ExtResource("3_s6ly6")
+volume_db = -16.0
+pitch_scale = 0.9
+script = ExtResource("3_xa374")
+metadata/_custom_type_script = "uid://dsoc13ul5cdn5"
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://bi2320vc315f1"]
 
 [ext_resource type="Script" uid="uid://bkgb1tj3bxca0" path="res://Objects/Rock/Scripts/pick_up_and_throw.gd" id="1_uahat"]
+[ext_resource type="AudioStream" uid="uid://b24enoo1o50n5" path="res://Objects/Rock/Audio/woosh1.ogg" id="2_ctw3a"]
 [ext_resource type="Texture2D" uid="uid://dht674q4t7plk" path="res://Objects/Rock/Sprites/rock_placeholder_image.svg" id="2_rimyn"]
+[ext_resource type="AudioStream" uid="uid://bxnylbgr6whmt" path="res://Objects/Rock/Audio/rockHit2.ogg" id="3_qa32q"]
+[ext_resource type="AudioStream" uid="uid://duvym8ip3jo4j" path="res://Objects/Rock/Audio/impactMining_002.ogg" id="4_20626"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qa2gp"]
 radius = 12.0
@@ -18,6 +21,9 @@ continuous_cd = 2
 angular_damp = 5.0
 script = ExtResource("1_uahat")
 angular_damp_val = 0.0
+SfxThrow = ExtResource("2_ctw3a")
+SfxGet = ExtResource("3_qa32q")
+SfxHit = ExtResource("4_20626")
 
 [node name="Rock_Image" type="Sprite2D" parent="." unique_id=703756339]
 scale = Vector2(0.05, 0.03)

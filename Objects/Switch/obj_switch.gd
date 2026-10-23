@@ -45,9 +45,11 @@ func hit() -> void:
 	
 	#Visuals and sounds for state change.
 	if on:
+		$CmnSfx.pitch_scale = 1.0
 		$CmnSfx.play_sound(SfxOn)
 		$Root.modulate = Color.GREEN_YELLOW
 	else:
+		$CmnSfx.pitch_scale = 0.8
 		$CmnSfx.play_sound(SfxOff)
 		$Root.modulate = Color.AQUA
 	#Dim sprite if Switch should stay On (indicates no interaction).

@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://dxumupcrj4ufk"]
 
 [ext_resource type="Script" uid="uid://bs7qjlrfcokt5" path="res://Objects/Switch/obj_switch.gd" id="1_1wdqh"]
-[ext_resource type="AudioStream" uid="uid://bkcxu22dr3s4d" path="res://Objects/Switch/Audio/obj_switch_hitOn.ogg" id="2_r3u18"]
+[ext_resource type="AudioStream" uid="uid://bfxwlaskwhg1i" path="res://Objects/Switch/Audio/pickup3.ogg" id="2_n8fes"]
 [ext_resource type="Script" uid="uid://dsoc13ul5cdn5" path="res://System/cmn_sfx.gd" id="3_5kslu"]
-[ext_resource type="AudioStream" uid="uid://ct4aq0fg0e5oi" path="res://Objects/Switch/Audio/obj_switch_hitOff.ogg" id="3_n8fes"]
 [ext_resource type="Texture2D" uid="uid://b0gwikrm0b15f" path="res://Objects/Switch/Art/obj_rune_center.png" id="4_n8fes"]
 [ext_resource type="Texture2D" uid="uid://bu3fa6b2ylxwl" path="res://Objects/Switch/Art/obj_rune_ring.png" id="5_n8fes"]
 [ext_resource type="Texture2D" uid="uid://du40kmpc5ji8v" path="res://Objects/Switch/Art/obj_rune_glow.png" id="6_hm5rv"]
@@ -114,8 +113,8 @@ _data = {
 [node name="ObjSwitch" type="Node2D" unique_id=1819367863 groups=["switch"]]
 texture_filter = 1
 script = ExtResource("1_1wdqh")
-SfxOn = ExtResource("2_r3u18")
-SfxOff = ExtResource("3_n8fes")
+SfxOn = ExtResource("2_n8fes")
+SfxOff = ExtResource("2_n8fes")
 
 [node name="Root" type="Node2D" parent="." unique_id=2140363341]
 
@@ -139,6 +138,7 @@ collision_mask = 4
 shape = SubResource("CircleShape2D_r3u18")
 
 [node name="CmnSfx" type="AudioStreamPlayer" parent="." unique_id=1390002483]
+volume_db = -8.0
 script = ExtResource("3_5kslu")
 metadata/_custom_type_script = "uid://dsoc13ul5cdn5"
 

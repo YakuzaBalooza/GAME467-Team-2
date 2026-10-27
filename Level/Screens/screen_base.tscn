@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://bhnsqsgjfcoef"]
 
 [ext_resource type="TileSet" uid="uid://qw5xns3ky5ph" path="res://Level/Test/Tileset/tileset_test.tres" id="1_b5vdv"]
+[ext_resource type="Script" uid="uid://ce7ehwgrk168o" path="res://Level/Screens/screen_base.gd" id="1_pbrbu"]
 [ext_resource type="PackedScene" uid="uid://c38cny6keb0pq" path="res://Objects/Screen/obj_screen.tscn" id="2_pbrbu"]
 
 [node name="ScreenBase" type="Node2D" unique_id=390357545]
+script = ExtResource("1_pbrbu")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1587443274]
 texture_filter = 1

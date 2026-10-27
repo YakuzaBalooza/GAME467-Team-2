@@ -13,9 +13,5 @@ tile_map_data = PackedByteArray("AAAjABMAAQADAAYAAAAjABIAAQADAAYAAAAjABEAAQADAAY
 position = Vector2(192, 544)
 BounceForce = -1200.0
 
-[node name="ObjJumppad2" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="1" unique_id=1587938364 instance=ExtResource("2_ctop2")]
-position = Vector2(472, 400)
-BounceForce = -1000.0
-
-[node name="ObjJumppad3" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="2" unique_id=1207844392 instance=ExtResource("2_ctop2")]
+[node name="ObjJumppad3" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="1" unique_id=1207844392 instance=ExtResource("2_ctop2")]
 position = Vector2(864, 256)

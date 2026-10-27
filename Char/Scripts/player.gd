@@ -66,4 +66,3 @@ func _on_sprite_2d_frame_changed() -> void:
 			match %Sprite2D.frame:
 				1, 3:
 					SfxMgr.play_sound(FootstepGrass.pick_random(), 0.5, 1.0)
-					print("h")

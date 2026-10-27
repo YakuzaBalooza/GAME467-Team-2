@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://hw4app3y3rs3"]
 
 [ext_resource type="Script" uid="uid://cq1mun7cai8ih" path="res://System/Data/Dialogue/dialogue_chat_data.gd" id="1_noxra"]
-[ext_resource type="Texture2D" uid="uid://d13x8n8f61sd7" path="res://UI/Dialogue/Portrait/portrait_leif_test.png" id="2_e3y6v"]
+[ext_resource type="Texture2D" uid="uid://egtetptlovx" path="res://UI/Dialogue/Portrait/ui_chat_lief_00.png" id="2_sbpuj"]
 [ext_resource type="Texture2D" uid="uid://f7ulxoan3qiu" path="res://UI/Dialogue/Portrait/portrait_rock_test.png" id="3_e3y6v"]
 [ext_resource type="Script" uid="uid://daqld867c2jdh" path="res://System/Data/Dialogue/dialogue_data.gd" id="3_sbpuj"]
 
@@ -26,7 +26,7 @@ metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 script = ExtResource("1_noxra")
 Text = "*Looks around.*             
 Wha?! Who’s there?!?"
-Portrait = ExtResource("2_e3y6v")
+Portrait = ExtResource("2_sbpuj")
 TypewriterTime = 2.0
 BoxDuration = 3.5
 TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
@@ -44,7 +44,7 @@ metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 script = ExtResource("1_noxra")
 Text = "*Picks the rock back up and prepares to throw.*               
 I’m warning you!"
-Portrait = ExtResource("2_e3y6v")
+Portrait = ExtResource("2_sbpuj")
 TypewriterTime = 3.0
 BoxDuration = 4.5
 TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
@@ -61,7 +61,7 @@ metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 [sub_resource type="Resource" id="Resource_4g5mf"]
 script = ExtResource("1_noxra")
 Text = "Mind what?! "
-Portrait = ExtResource("2_e3y6v")
+Portrait = ExtResource("2_sbpuj")
 TypewriterTime = 0.5
 TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
@@ -95,7 +95,7 @@ metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 [sub_resource type="Resource" id="Resource_g4epq"]
 script = ExtResource("1_noxra")
 Text = "..."
-Portrait = ExtResource("2_e3y6v")
+Portrait = ExtResource("2_sbpuj")
 TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
@@ -112,7 +112,7 @@ metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 [sub_resource type="Resource" id="Resource_kbfd0"]
 script = ExtResource("1_noxra")
 Text = "Well... I haven't."
-Portrait = ExtResource("2_e3y6v")
+Portrait = ExtResource("2_sbpuj")
 TypewriterTime = 0.5
 TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
@@ -130,7 +130,7 @@ metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 [sub_resource type="Resource" id="Resource_i78c1"]
 script = ExtResource("1_noxra")
 Text = "Why were you sleeping, Mr. Rock?"
-Portrait = ExtResource("2_e3y6v")
+Portrait = ExtResource("2_sbpuj")
 TypewriterTime = 1.5
 BoxDuration = 3.0
 TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
@@ -149,7 +149,7 @@ metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 [sub_resource type="Resource" id="Resource_apbbg"]
 script = ExtResource("1_noxra")
 Text = "Well, what’s your name?"
-Portrait = ExtResource("2_e3y6v")
+Portrait = ExtResource("2_sbpuj")
 BoxDuration = 2.5
 TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
@@ -174,7 +174,7 @@ metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 [sub_resource type="Resource" id="Resource_3ymtc"]
 script = ExtResource("1_noxra")
 Text = "Sounds like a mystery..."
-Portrait = ExtResource("2_e3y6v")
+Portrait = ExtResource("2_sbpuj")
 TypewriterTime = 0.5
 TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
@@ -182,7 +182,7 @@ metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 [sub_resource type="Resource" id="Resource_o836u"]
 script = ExtResource("1_noxra")
 Text = "I love mysteries!! Looks like we’re going to have to find out together! Whatdya say, partner?!"
-Portrait = ExtResource("2_e3y6v")
+Portrait = ExtResource("2_sbpuj")
 TypewriterTime = 3.5
 BoxDuration = 5.0
 TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
@@ -201,7 +201,7 @@ metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 [sub_resource type="Resource" id="Resource_i21pt"]
 script = ExtResource("1_noxra")
 Text = "Nope!"
-Portrait = ExtResource("2_e3y6v")
+Portrait = ExtResource("2_sbpuj")
 TypewriterTime = 0.5
 TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"

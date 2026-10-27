@@ -7,8 +7,8 @@
 script = ExtResource("3_i21pt")
 Text = "Along their journey, the young adventurer decided to take a seat and rest for a moment..."
 Speaker = "Narrator"
-TypewriterTime = 4.0
-BoxDuration = 7.0
+TypewriterTime = 3.0
+BoxDuration = 6.0
 TextColor = Color(0.34190044, 0.23215291, 0.528939, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 

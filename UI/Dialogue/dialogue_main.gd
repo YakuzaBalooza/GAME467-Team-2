@@ -61,6 +61,7 @@ func try_loop() -> void:
 	else:
 		update()
 		try_loop()
+		print(id)
 
 func exit() -> void:
 	$Anim.play("Hide")
@@ -71,6 +72,10 @@ func exit() -> void:
 func reset() -> void:
 	%ChangeDelay.stop()
 	id = 0
+	if type_tween: type_tween.kill()
+	%Speaker.modulate = Color.WHITE
+	%Text.modulate = Color.WHITE
+	%TextCenter.modulate = Color.WHITE
 
 func get_cur_step() -> DialogueStepData:
 	return cur_res.Steps[id]

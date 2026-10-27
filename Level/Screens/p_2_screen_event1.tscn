@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bhnsqsgjfcoef" path="res://Level/Screens/screen_base.tscn" id="1_mct1u"]
 [ext_resource type="PackedScene" uid="uid://ihsmpigx5rdn" path="res://Objects/Interactable/interact_sit_down.tscn" id="2_mct1u"]
+[ext_resource type="PackedScene" uid="uid://d32fdsyigwphv" path="res://Level/Test/Dialogue/dialogue_collider.tscn" id="3_2cs88"]
 
 [node name="p2screen_event1" unique_id=390357545 instance=ExtResource("1_mct1u")]
 clip_children = 1
@@ -11,3 +12,6 @@ tile_map_data = PackedByteArray("AAAjABMAAQADAAYAAAAjABIAAQADAAYAAAAjABEAAQADAAY
 
 [node name="Interact_SitDown" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="0" unique_id=1653561287 instance=ExtResource("2_mct1u")]
 position = Vector2(608, 416)
+
+[node name="Node2D" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="1" unique_id=550144982 instance=ExtResource("3_2cs88")]
+position = Vector2(91, 450)

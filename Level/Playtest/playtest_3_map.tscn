@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://dlvfxn0mfamdv"]
+
+[ext_resource type="PackedScene" uid="uid://cdj2y1txxlwpe" path="res://Char/player.tscn" id="1_iaxaw"]
+[ext_resource type="PackedScene" uid="uid://bi2320vc315f1" path="res://Objects/Rock/rock.tscn" id="2_evu7l"]
+[ext_resource type="PackedScene" uid="uid://bn0512j80cgk" path="res://Objects/Camera/game_camera.tscn" id="3_phvte"]
+[ext_resource type="PackedScene" uid="uid://csynbyriwy5o" path="res://Level/Screens/p_2_screen_start.tscn" id="4_ku1ge"]
+[ext_resource type="PackedScene" uid="uid://cb1pbqnt7wbv0" path="res://Level/Screens/p_2_screen_jump1.tscn" id="5_o6c6k"]
+[ext_resource type="PackedScene" uid="uid://dgpkqqq4b24ux" path="res://Level/Screens/p_2_screen_jump2.tscn" id="6_74tt8"]
+[ext_resource type="PackedScene" uid="uid://6oxgwdk7fmsg" path="res://Level/Screens/p_2_screen_vines.tscn" id="7_hku7x"]
+[ext_resource type="PackedScene" uid="uid://ct1jykk6h0mu1" path="res://Level/Screens/p_2_screen_rock1.tscn" id="8_iuwyi"]
+[ext_resource type="PackedScene" uid="uid://s3qef7j7sboi" path="res://Level/Screens/p_2_screen_rock2.tscn" id="9_8y0i0"]
+[ext_resource type="PackedScene" uid="uid://b3eqkn3y0imp6" path="res://Level/Screens/p_2_screen_swing1.tscn" id="10_pjaa0"]
+[ext_resource type="PackedScene" uid="uid://h20od0np1ict" path="res://Level/Screens/p_2_screen_event1.tscn" id="11_rnq62"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2bo0h"]
+size = Vector2(65, 721)
+
+[node name="Map" type="Node2D" unique_id=868001660]
+metadata/_edit_vertical_guides_ = [-896.0]
+
+[node name="Player" parent="." unique_id=922773309 groups=["player"] instance=ExtResource("1_iaxaw")]
+position = Vector2(384, 504)
+collision_layer = 1
+collision_mask = 2
+
+[node name="Rock" parent="." unique_id=1178682023 instance=ExtResource("2_evu7l")]
+position = Vector2(384, 384)
+
+[node name="Trajectory_Line" type="Line2D" parent="Rock" unique_id=616030590]
+width = 6.0
+default_color = Color(0, 1, 1, 0.5882353)
+
+[node name="GameCamera" parent="." unique_id=1911502346 instance=ExtResource("3_phvte")]
+position = Vector2(640, 360)
+position_smoothing_speed = 8.0
+
+[node name="Screens" type="Node2D" parent="." unique_id=920248588]
+
+[node name="p2screen_start" parent="Screens" unique_id=880842092 instance=ExtResource("4_ku1ge")]
+script = null
+
+[node name="p2screen_jump1" parent="Screens" unique_id=390357545 instance=ExtResource("5_o6c6k")]
+position = Vector2(1280, 0)
+script = null
+
+[node name="p2screen_jump2" parent="Screens" unique_id=1265216370 instance=ExtResource("6_74tt8")]
+position = Vector2(2560, -256)
+script = null
+
+[node name="p2screen_vines" parent="Screens" unique_id=742049035 instance=ExtResource("7_hku7x")]
+position = Vector2(3840, -704)
+script = null
+
+[node name="p2screen_rock1" parent="Screens" unique_id=1955324117 instance=ExtResource("8_iuwyi")]
+position = Vector2(5120, -832)
+script = null
+
+[node name="p2screen_rock2" parent="Screens" unique_id=473841424 instance=ExtResource("9_8y0i0")]
+position = Vector2(6400, -1008)
+script = null
+
+[node name="p2screen_swing1" parent="Screens" unique_id=314639683 instance=ExtResource("10_pjaa0")]
+position = Vector2(7680, -1136)
+script = null
+
+[node name="p2screen_event1" parent="Screens" unique_id=42783044 instance=ExtResource("11_rnq62")]
+position = Vector2(8960, -1392)
+script = null
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=462475303]
+collision_layer = 15
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1514760632]
+position = Vector2(-31.5, 359.5)
+shape = SubResource("RectangleShape2D_2bo0h")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1325532917]
+position = Vector2(10272, -1032)
+shape = SubResource("RectangleShape2D_2bo0h")

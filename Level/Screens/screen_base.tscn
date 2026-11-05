@@ -1,17 +1,30 @@
 [gd_scene format=3 uid="uid://bhnsqsgjfcoef"]
 
-[ext_resource type="TileSet" uid="uid://qw5xns3ky5ph" path="res://Level/Test/Tileset/tileset_test.tres" id="1_b5vdv"]
 [ext_resource type="Script" uid="uid://ce7ehwgrk168o" path="res://Level/Screens/screen_base.gd" id="1_pbrbu"]
+[ext_resource type="Shader" uid="uid://cgixknx6c76g1" path="res://Level/Assets/terrain.gdshader" id="2_43quu"]
+[ext_resource type="TileSet" uid="uid://bejkgttbgc6k" path="res://Level/Assets/lv_tileset_dirt.tres" id="2_jp1ni"]
 [ext_resource type="PackedScene" uid="uid://c38cny6keb0pq" path="res://Objects/Screen/obj_screen.tscn" id="2_pbrbu"]
+[ext_resource type="Texture2D" uid="uid://csy4w124kjwn7" path="res://Level/Assets/Terrain/lv_terrain_dirt.png" id="3_fphqb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0kin7"]
+shader = ExtResource("2_43quu")
+shader_parameter/normal = ExtResource("3_fphqb")
+shader_parameter/uv_scale = Vector2(1, 1)
+shader_parameter/uv_offset = Vector2(0, 0)
 
 [node name="ScreenBase" type="Node2D" unique_id=390357545]
 script = ExtResource("1_pbrbu")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1587443274]
-texture_filter = 1
-tile_set = ExtResource("1_b5vdv")
+material = SubResource("ShaderMaterial_0kin7")
+tile_set = ExtResource("2_jp1ni")
 
 [node name="ObjScreen" parent="." unique_id=2116035090 instance=ExtResource("2_pbrbu")]
 position = Vector2(640, 360)
 
 [node name="Objects" type="Node2D" parent="." unique_id=1616740443]
+
+[node name="Decor_Fore" type="Node2D" parent="." unique_id=1039333771]
+z_index = 1
+
+[node name="Decor_Back" type="Node2D" parent="." unique_id=2127528443]

@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://64uj2hr81csa" path="res://icon.svg" id="2_el8a6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pdq8a"]
-radius = 20.0
+radius = 32.0
 
 [sub_resource type="Animation" id="Animation_kurl4"]
 length = 0.001

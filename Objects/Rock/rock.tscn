@@ -7,8 +7,8 @@
 [ext_resource type="AudioStream" uid="uid://duvym8ip3jo4j" path="res://Objects/Rock/Audio/impactMining_002.ogg" id="4_20626"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qa2gp"]
-radius = 12.0
-height = 50.0
+radius = 16.0
+height = 48.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a51da"]
 height = 222.0

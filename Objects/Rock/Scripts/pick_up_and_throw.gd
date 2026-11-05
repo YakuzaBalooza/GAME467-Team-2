@@ -22,6 +22,25 @@ class_name Rock extends RigidBody2D
 @export var SfxGet : AudioStream
 @export var SfxHit : AudioStream
 
+@export_group("Tether Rope")
+@export var tether_points: int = 24
+@export var tether_gravity: float = 1400.0
+@export var tether_damping: float = 0.92
+#Controls how stretchy vs. rigid the rope feels by setting how many times per frame the code loops through all 24 segments (tether_points) to pull neighboring points back to their target segment_length
+@export var tether_stiffness_iterations: int = 12
+@export var tether_slack_factor: float = 1.18
+@export var tether_min_length: float = 120.0
+@export var tether_width: float = 4.5
+@export var tether_z_index: int = 10
+@export var tether_collide_with_world: bool = true
+@export var tether_collision_margin: float = 14.0
+@export var tether_rock_anchor_offset: Vector2 = Vector2(0, -10)
+@export var tether_surface_friction: float = 0.75
+@export var tether_slack_color: Color = Color(0.98, 0.92, 0.78, 1.0)
+@export var tether_taut_color: Color = Color(1.0, 0.45, 0.35, 1.0)
+@export var tether_shadow_color: Color = Color(0.18, 0.12, 0.08, 0.55)
+@export var tether_shadow_offset: Vector2 = Vector2(2.0, 4.0)
+
 var label_tween: Tween
 var player_in_range: bool = false
 var held: bool = false
@@ -30,6 +49,11 @@ var can_be_picked_up: bool = true
 var player_ref: Player = null
 var last_aim_dir: Vector2 = Vector2.RIGHT
 var is_using_controller: bool = false
+var tether_line: Line2D
+var tether_shadow_line: Line2D
+var rope_pos: PackedVector2Array = []
+var rope_prev_pos: PackedVector2Array = []
+var was_tether_active: bool = false
 
 @onready var orig_layer: int = collision_layer
 @onready var orig_mask: int = collision_mask
@@ -59,6 +83,8 @@ func _ready() -> void:
 			player_ref = get_tree().get_first_node_in_group("player")
 			_pick_up()
 			_flash_switch_label())
+	
+	_setup_tether_line()
 
 func _on_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
@@ -176,6 +202,8 @@ func _throw() -> void:
 	SfxMgr.play_sound(SfxThrow, 0.75, 1.0)
 
 func _process(_delta: float) -> void:
+	_update_tether_line(_delta)
+	
 	trajectory.top_level = true
 	trajectory.global_position = Vector2.ZERO
 	trajectory.clear_points()
@@ -204,3 +232,141 @@ func _flash_switch_label() -> void:
 	label_tween = create_tween()
 	label_tween.tween_interval(0.5)
 	label_tween.tween_property(switch_label, "modulate:a", 0.0, 1.0)
+
+func _setup_tether_line() -> void:
+	if has_node("Tether_Shadow_Line"):
+		tether_shadow_line = $Tether_Shadow_Line
+	else:
+		tether_shadow_line = Line2D.new()
+		tether_shadow_line.name = "Tether_Shadow_Line"
+		add_child(tether_shadow_line)
+		
+	tether_shadow_line.top_level = true
+	tether_shadow_line.global_position = tether_shadow_offset
+	tether_shadow_line.z_index = tether_z_index - 1
+	tether_shadow_line.width = tether_width + 1.5
+	tether_shadow_line.default_color = tether_shadow_color
+	tether_shadow_line.begin_cap_mode = Line2D.LINE_CAP_ROUND
+	tether_shadow_line.end_cap_mode = Line2D.LINE_CAP_ROUND
+	tether_shadow_line.joint_mode = Line2D.LINE_JOINT_ROUND
+
+	if has_node("Tether_Line"):
+		tether_line = $Tether_Line
+	else:
+		tether_line = Line2D.new()
+		tether_line.name = "Tether_Line"
+		add_child(tether_line)
+	
+	tether_line.top_level = true
+	tether_line.global_position = Vector2.ZERO
+	tether_line.z_index = tether_z_index
+	tether_line.width = tether_width
+	tether_line.default_color = tether_slack_color
+	tether_line.begin_cap_mode = Line2D.LINE_CAP_ROUND
+	tether_line.end_cap_mode = Line2D.LINE_CAP_ROUND
+	tether_line.joint_mode = Line2D.LINE_JOINT_ROUND
+
+func _init_rope_nodes(start_pos: Vector2, end_pos: Vector2) -> void:
+	rope_pos.resize(tether_points + 1)
+	rope_prev_pos.resize(tether_points + 1)
+	for i in range(tether_points + 1):
+		var t: float = float(i) / float(tether_points)
+		var p: Vector2 = start_pos.lerp(end_pos, t)
+		rope_pos[i] = p
+		rope_prev_pos[i] = p
+
+func _update_tether_line(delta: float) -> void:
+	if not is_instance_valid(tether_line) or not is_instance_valid(tether_shadow_line):
+		return
+		
+	tether_line.top_level = true
+	tether_line.global_position = Vector2.ZERO
+	tether_line.clear_points()
+	
+	tether_shadow_line.top_level = true
+	tether_shadow_line.global_position = tether_shadow_offset
+	tether_shadow_line.clear_points()
+	
+	if held or not is_instance_valid(player_ref):
+		was_tether_active = false
+		return
+		
+	var start_pos: Vector2 = player_ref.global_position
+	if player_ref.has_node("Held_Rock_Position"):
+		start_pos = player_ref.get_node("Held_Rock_Position").global_position
+	var end_pos: Vector2 = global_position + tether_rock_anchor_offset
+	
+	if not was_tether_active or rope_pos.size() != tether_points + 1:
+		_init_rope_nodes(start_pos, end_pos)
+		was_tether_active = true
+		
+	var dist: float = start_pos.distance_to(end_pos)
+	var tension: float = clampf(dist / max_pickup_distance, 0.0, 1.0)
+	
+	# Give the rope extra slack length when close, and pull it to a 1:1 straight line at whatever max_pickup_distance is set to
+	var slack_multiplier: float = lerpf(tether_slack_factor, 1.0, pow(tension, 1.5))
+	var total_rope_length: float = maxf(dist * slack_multiplier, tether_min_length * (1.0 - tension))
+	var segment_length: float = total_rope_length / float(tether_points)
+	
+	var dt: float = minf(delta, 0.033)
+	var gravity_step: Vector2 = Vector2.DOWN * tether_gravity * dt * dt
+	
+	# Move each point on the rope using Verlet integration by getting velocity from (current - previous position), applying damping, and adding gravity
+	for i in range(1, tether_points):
+		var current: Vector2 = rope_pos[i]
+		var velocity: Vector2 = (current - rope_prev_pos[i]) * tether_damping
+		rope_prev_pos[i] = current
+		rope_pos[i] = current + velocity + gravity_step
+		
+	# Pin endpoints and solve distance constraints between neighboring nodes
+	var space_state: PhysicsDirectSpaceState2D = get_world_2d().direct_space_state
+	var exclude_rids: Array[RID] = [get_rid(), player_ref.get_rid()]
+	
+	for _iter in range(tether_stiffness_iterations):
+		rope_pos[0] = start_pos
+		rope_pos[tether_points] = end_pos
+		
+		for i in range(tether_points):
+			var p1: Vector2 = rope_pos[i]
+			var p2: Vector2 = rope_pos[i + 1]
+			var diff: Vector2 = p2 - p1
+			var d: float = diff.length()
+			
+			if d > segment_length and d > 0.0001:
+				var correction: Vector2 = diff.normalized() * (d - segment_length)
+				if i == 0:
+					rope_pos[i + 1] -= correction
+				elif i + 1 == tether_points:
+					rope_pos[i] += correction
+				else:
+					rope_pos[i] += correction * 0.5
+					rope_pos[i + 1] -= correction * 0.5
+					
+	#world Collision Pass (drapes the rope/chain/whatever it is over ledges and actually allows it to rest on floors)
+	if tether_collide_with_world and orig_mask != 0:
+		for i in range(1, tether_points):
+			var from_pt: Vector2 = rope_prev_pos[i]
+			var to_pt: Vector2 = rope_pos[i]
+			
+			# Also checks slightly downward so that resting nodes actually remain  on floors this time
+			var ray_end: Vector2 = to_pt + Vector2.DOWN * tether_collision_margin
+			if from_pt.is_equal_approx(ray_end):
+				continue
+				
+			var query := PhysicsRayQueryParameters2D.create(from_pt, ray_end, orig_mask, exclude_rids)
+			query.hit_from_inside = false
+			var hit: Dictionary = space_state.intersect_ray(query)
+			
+			if not hit.is_empty():
+				var normal: Vector2 = hit.normal
+				var hit_pos: Vector2 = hit.position + normal * tether_collision_margin
+				
+				# Applies a sense of  friction so that the rope feels like it drags across floors instead of just sliding endlessly
+				var motion: Vector2 = to_pt - from_pt
+				var tangent_motion: Vector2 = motion - normal * motion.dot(normal)
+				rope_pos[i] = hit_pos + tangent_motion * tether_surface_friction
+				rope_prev_pos[i] = hit_pos
+					
+	tether_line.default_color = tether_slack_color.lerp(tether_taut_color, pow(tension, 3.0))
+	tether_line.points = rope_pos
+	tether_shadow_line.points = rope_pos

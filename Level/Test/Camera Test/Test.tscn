@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bk70sr6y00sl5"]
 
 [ext_resource type="PackedScene" uid="uid://cdj2y1txxlwpe" path="res://Char/player.tscn" id="1_x1vd3"]
-[ext_resource type="PackedScene" uid="uid://dteh08nhiyi6q" path="res://Level/Screens/p_3_screen_test.tscn" id="2_h1mmw"]
+[ext_resource type="PackedScene" uid="uid://bi2320vc315f1" path="res://Objects/Rock/rock.tscn" id="2_dxnbp"]
+[ext_resource type="PackedScene" uid="uid://cmipc0mfu7jlt" path="res://Level/Screens/p_3_screen1.tscn" id="3_h1mmw"]
 
 [node name="Node2D" type="Node2D" unique_id=53389671]
 
@@ -10,5 +11,12 @@ position = Vector2(384, 504)
 collision_layer = 1
 collision_mask = 2
 
-[node name="ScreenBase" parent="." unique_id=390357545 instance=ExtResource("2_h1mmw")]
+[node name="Rock" parent="." unique_id=1178682023 instance=ExtResource("2_dxnbp")]
+position = Vector2(384, 384)
+
+[node name="Trajectory_Line" type="Line2D" parent="Rock" unique_id=1895102438]
+width = 6.0
+default_color = Color(0, 1, 1, 0.5882353)
+
+[node name="ScreenBase2" parent="." unique_id=390357545 instance=ExtResource("3_h1mmw")]
 position = Vector2(0, 15)

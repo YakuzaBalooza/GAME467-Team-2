@@ -24,7 +24,7 @@ collision_layer = 1
 collision_mask = 2
 
 [node name="Rock" parent="." unique_id=1178682023 instance=ExtResource("2_evu7l")]
-position = Vector2(384, 384)
+position = Vector2(4440, 104)
 
 [node name="Trajectory_Line" type="Line2D" parent="Rock" unique_id=616030590]
 width = 6.0
@@ -43,16 +43,15 @@ script = null
 position = Vector2(1280, 0)
 script = null
 
-[node name="p2screen_jump2" parent="Screens" unique_id=1265216370 instance=ExtResource("6_74tt8")]
-position = Vector2(2560, -256)
-script = null
+[node name="p2screen_jump2" parent="Screens" unique_id=1699439977 instance=ExtResource("6_74tt8")]
+position = Vector2(5120, -752)
 
 [node name="p2screen_vines" parent="Screens" unique_id=742049035 instance=ExtResource("7_hku7x")]
-position = Vector2(3840, -704)
+position = Vector2(2560, -320)
 script = null
 
 [node name="p2screen_rock1" parent="Screens" unique_id=1955324117 instance=ExtResource("8_iuwyi")]
-position = Vector2(5120, -832)
+position = Vector2(3840, -448)
 script = null
 
 [node name="p2screen_rock2" parent="Screens" unique_id=473841424 instance=ExtResource("9_8y0i0")]
@@ -60,7 +59,7 @@ position = Vector2(6400, -1008)
 script = null
 
 [node name="p2screen_swing1" parent="Screens" unique_id=314639683 instance=ExtResource("10_pjaa0")]
-position = Vector2(7680, -1136)
+position = Vector2(9760, -544)
 script = null
 
 [node name="p2screen_event1" parent="Screens" unique_id=42783044 instance=ExtResource("11_rnq62")]

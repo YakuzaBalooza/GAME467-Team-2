@@ -30,14 +30,14 @@ func process_physics(delta: float) -> State:
 		
 		#Handle jump force, if jumping is allowed.
 		if can_wall_jump():
-			parent.velocity.y = JumpForce
+			parent.velocity.y = parent.get_jump_height()
 			%WallJumpLock.start()
 			if %WallCast1.is_colliding():
 				parent.velocity.x = MaxWalkSpeed * -1 * 1.2
 			else:
 				parent.velocity.x = MaxWalkSpeed * 1.2
 		elif can_jump():
-			parent.velocity.y = JumpForce
+			parent.velocity.y = parent.get_jump_height()
 			SfxMgr.play_sound(parent.SfxJump, 0.5, 1.0)
 		
 		if can_move():

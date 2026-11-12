@@ -13,6 +13,8 @@ class_name Player extends CharacterBody2D
 @export var GravityScaleJump : float = 1.0
 ##The maximum number of jumps the player can perform.
 @export var MaxJumpCount : int = 1
+##Percentage of jump height lost with each stage of Rock's growth.
+@export var JumpRockLoss : float = 0.2
 
 @export_group("States")
 @export var StateNormal : State
@@ -32,6 +34,9 @@ var on_pole : bool = false
 #Animation vars
 var throw : bool = false
 var climb : bool = false
+
+#Rock progression
+var rock_growth : int = 0
 
 func _ready() -> void:
 	Global.player = self
@@ -54,6 +59,12 @@ func _physics_process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	state_machine.process_input(event)
+	if Input.is_action_just_pressed("Grow+"):
+		rock_growth += 1
+	if Input.is_action_just_pressed("Grow-"):
+		rock_growth -= 1
+	if Input.is_action_just_pressed("ResetRoom"):
+		global_position = Global.cur_screen.global_position
 
 func do_throw_anim() -> void:
 	throw = true
@@ -66,3 +77,6 @@ func _on_sprite_2d_frame_changed() -> void:
 			match %Sprite2D.frame:
 				1, 3:
 					SfxMgr.play_sound(FootstepGrass.pick_random(), 0.5, 1.0)
+
+func get_jump_height() -> float:
+	return JumpForce * (1 - (JumpRockLoss * rock_growth))

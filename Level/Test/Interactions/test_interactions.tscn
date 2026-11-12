@@ -26,14 +26,17 @@ position = Vector2(69, 579)
 collision_layer = 1
 collision_mask = 2
 
-[node name="Rock" parent="." unique_id=1178682023 node_paths=PackedStringArray("switch_label") instance=ExtResource("2_r1r02")]
+[node name="Rock" parent="." unique_id=1178682023 instance=ExtResource("2_r1r02")]
 position = Vector2(434, 500)
 mass = 10.0
 gravity_scale = 1.5
 continuous_cd = 1
 max_contacts_reported = 10
 angular_damp_val = 8.0
-switch_label = NodePath("../Switch_Label")
+SfxThrow = null
+SfxGet = null
+SfxHit = null
+tether_points = 40
 
 [node name="Trajectory_Line" type="Line2D" parent="Rock" unique_id=1156168489]
 texture_repeat = 2

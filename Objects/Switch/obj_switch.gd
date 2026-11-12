@@ -19,6 +19,7 @@ func _ready() -> void:
 		on = true
 		if StayOn: $Root.modulate = Color.PINK
 		else: $Root.modulate = Color.GREEN_YELLOW
+		update_obj_state()
 	else:
 		$Root.modulate = Color.AQUA
 
@@ -33,13 +34,7 @@ func hit() -> void:
 	state_changed.emit(on)
 	print(name + ": " + str(on))
 	
-	#Loop through LinkedObjects and handle state change.
-	if LinkedObjects.size() > 0:
-		for obj in LinkedObjects:
-			if obj.has_method("state_change"):
-				obj.state_change(on)
-			else:
-				push_warning(name + ": Object " + obj.name + " has no state_change() method.")
+	update_obj_state()
 	
 	$AnimationPlayer.play("Spin")
 	
@@ -55,6 +50,15 @@ func hit() -> void:
 	#Dim sprite if Switch should stay On (indicates no interaction).
 	if StayOn and on:
 		$Root.modulate = Color.PINK
+
+func update_obj_state() -> void:
+	#Loop through LinkedObjects and handle state change.
+	if LinkedObjects.size() > 0:
+		for obj in LinkedObjects:
+			if obj.has_method("state_change"):
+				obj.state_change(on)
+			else:
+				push_warning(name + ": Object " + obj.name + " has no state_change() method.")
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body is Rock:

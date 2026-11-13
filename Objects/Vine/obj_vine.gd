@@ -27,7 +27,7 @@ func _physics_process(_delta: float) -> void:
 		return
 	
 	if not player_attached:
-		if not Input.is_action_just_pressed("Jump") and not Input.is_action_just_pressed("MoveDown"):
+		if not Input.is_action_pressed("Jump") and not Input.is_action_just_pressed("MoveDown"):
 			return
 	
 		player_attached = true

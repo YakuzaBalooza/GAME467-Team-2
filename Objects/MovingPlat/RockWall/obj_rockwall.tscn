@@ -5,7 +5,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3ivh0"]
 size = Vector2(128, 256)
 
-[node name="StaticBody2D" type="StaticBody2D" unique_id=667202759]
+[node name="ObjRockwall" type="StaticBody2D" unique_id=667202759]
 collision_layer = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=152961285]

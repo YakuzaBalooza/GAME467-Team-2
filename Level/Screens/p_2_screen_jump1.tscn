@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bhnsqsgjfcoef" path="res://Level/Screens/screen_base.tscn" id="1_rxi2x"]
 [ext_resource type="Texture2D" uid="uid://bsfi03jx4xy2n" path="res://Level/Assets/Terrain/lv_terrain_grass_strip0.png" id="2_qkwec"]
 [ext_resource type="Texture2D" uid="uid://cgwl2onqwfm2k" path="res://Level/Assets/Terrain/lv_terrain_grass_strip1.png" id="3_tin0b"]
+[ext_resource type="Texture2D" uid="uid://mg1nio31tueq" path="res://Level/Assets/Terrain/lv_terrain_grass_end0.png" id="4_7qbt3"]
 
 [node name="p2screen_jump1" unique_id=390357545 instance=ExtResource("1_rxi2x")]
 clip_children = 1
@@ -31,3 +32,33 @@ position = Vector2(768, 376)
 rotation = 3.1415927
 scale = Vector2(0.5, -0.5)
 texture = ExtResource("3_tin0b")
+
+[node name="LvTerrainGrassStrip12" type="Sprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="4" unique_id=170653585]
+position = Vector2(256, 520)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_7qbt3")
+
+[node name="LvTerrainGrassStrip13" type="Sprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="5" unique_id=1743694707]
+position = Vector2(264, 456)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_7qbt3")
+
+[node name="LvTerrainGrassStrip14" type="Sprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="6" unique_id=1362178282]
+position = Vector2(512, 448)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_7qbt3")
+
+[node name="LvTerrainGrassStrip15" type="Sprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="7" unique_id=434407398]
+position = Vector2(528, 384)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_7qbt3")
+
+[node name="LvTerrainGrassStrip16" type="Sprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="8" unique_id=1695060716]
+position = Vector2(1016, 376)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_7qbt3")
+
+[node name="LvTerrainGrassStrip17" type="Sprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="9" unique_id=395492648]
+position = Vector2(1040, 328)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_7qbt3")

@@ -38,6 +38,9 @@ var climb : bool = false
 #Rock progression
 var rock_growth : int = 0
 
+#Fix for gravity on jumppads
+var on_jumppad : bool = false
+
 func _ready() -> void:
 	Global.player = self
 	
@@ -56,6 +59,8 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	state_machine.process_physics(delta)
+	if on_jumppad and velocity.y > 0.0:
+		on_jumppad = false
 
 func _unhandled_input(event: InputEvent) -> void:
 	state_machine.process_input(event)

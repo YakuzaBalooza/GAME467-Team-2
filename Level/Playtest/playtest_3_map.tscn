@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://s3qef7j7sboi" path="res://Level/Screens/p_2_screen_rock2.tscn" id="9_8y0i0"]
 [ext_resource type="PackedScene" uid="uid://b3eqkn3y0imp6" path="res://Level/Screens/p_2_screen_swing1.tscn" id="10_pjaa0"]
 [ext_resource type="PackedScene" uid="uid://h20od0np1ict" path="res://Level/Screens/p_2_screen_event1.tscn" id="11_rnq62"]
+[ext_resource type="PackedScene" uid="uid://dgmy6iv13e8vh" path="res://Level/Screens/p_3_screen2.tscn" id="12_57ncc"]
+[ext_resource type="PackedScene" uid="uid://dqqr8iesi0ybx" path="res://Level/Screens/p_3_screen5.tscn" id="13_iaxaw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2bo0h"]
 size = Vector2(65, 721)
@@ -64,12 +66,18 @@ position = Vector2(6400, -1008)
 script = null
 
 [node name="p2screen_swing1" parent="Screens" unique_id=314639683 instance=ExtResource("10_pjaa0")]
-position = Vector2(9760, -544)
+position = Vector2(9040, -2928)
 script = null
 
 [node name="p2screen_event1" parent="Screens" unique_id=42783044 instance=ExtResource("11_rnq62")]
-position = Vector2(8960, -1392)
+position = Vector2(10240, -1600)
 script = null
+
+[node name="ScreenBase" parent="Screens" unique_id=1827930393 instance=ExtResource("12_57ncc")]
+position = Vector2(7680, -1280)
+
+[node name="ScreenBase2" parent="Screens" unique_id=987174255 instance=ExtResource("13_iaxaw")]
+position = Vector2(8960, -1280)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=462475303]
 collision_layer = 15
@@ -79,5 +87,5 @@ position = Vector2(-31.5, 359.5)
 shape = SubResource("RectangleShape2D_2bo0h")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1325532917]
-position = Vector2(10272, -1032)
+position = Vector2(11552, -1240)
 shape = SubResource("RectangleShape2D_2bo0h")

@@ -4,8 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://dxumupcrj4ufk" path="res://Objects/Switch/obj_switch.tscn" id="2_iwfwb"]
 [ext_resource type="PackedScene" uid="uid://2r72d3dooefa" path="res://Objects/MovingPlat/moving_plat.tscn" id="3_q4ha3"]
 [ext_resource type="TileSet" uid="uid://qw5xns3ky5ph" path="res://Level/Test/Tileset/tileset_test.tres" id="4_iwfwb"]
+[ext_resource type="PackedScene" uid="uid://flaib56ypbny" path="res://Objects/MovingPlat/RockWall/obj_rockwall.tscn" id="5_q4ha3"]
 
-[node name="ScreenBase" unique_id=390357545 instance=ExtResource("1_mskk6")]
+[node name="ScreenBase2" unique_id=390357545 instance=ExtResource("1_mskk6")]
 
 [node name="TileMapLayer" parent="." index="0" unique_id=1587443274]
 z_index = 1
@@ -53,19 +54,18 @@ position = Vector2(554, 452)
 position = Vector2(649, 451)
 
 [node name="Plat3" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="8" unique_id=1794136835 node_paths=PackedStringArray("start_marker", "end_marker") instance=ExtResource("3_q4ha3")]
-position = Vector2(660, 374)
+position = Vector2(707, 507)
 start_marker = NodePath("../Plat3s")
 end_marker = NodePath("../Plat3e")
 
-[node name="TileMapLayer" type="TileMapLayer" parent="Objects/Plat3" index="0" unique_id=1091471584]
-tile_map_data = PackedByteArray("AAD//wMAAQATAAUAAFD//wIAAQATAAUAAFD//wEAAQATAAUAAFD/////AQASAAUAAFD//wAAAQATAAUAAFD//wQAAQATAAUAAFA=")
-tile_set = ExtResource("4_iwfwb")
+[node name="ObjRockwall" parent="Objects/Plat3" index="0" unique_id=667202759 instance=ExtResource("5_q4ha3")]
+position = Vector2(-1, 0)
 
 [node name="Plat3e" type="Marker2D" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="9" unique_id=1531457551]
-position = Vector2(654, 225)
+position = Vector2(704, 281)
 
 [node name="Plat3s" type="Marker2D" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="10" unique_id=1452520648]
-position = Vector2(660, 374)
+position = Vector2(707, 508)
 
 [node name="Decor_Fore" parent="." index="3" unique_id=1039333771]
 position = Vector2(28, 68)

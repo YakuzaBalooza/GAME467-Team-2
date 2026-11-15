@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cdj2y1txxlwpe" path="res://Char/player.tscn" id="1_x1vd3"]
 [ext_resource type="PackedScene" uid="uid://bi2320vc315f1" path="res://Objects/Rock/rock.tscn" id="2_dxnbp"]
-[ext_resource type="PackedScene" uid="uid://drk1wd1f86sl2" path="res://Level/Screens/p_3_screen6.tscn" id="3_h1mmw"]
+[ext_resource type="PackedScene" uid="uid://bbomqvt3i63e6" path="res://Level/Screens/p_3_screen10.tscn" id="3_h1mmw"]
 
 [node name="Node2D" type="Node2D" unique_id=53389671]
 

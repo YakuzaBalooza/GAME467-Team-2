@@ -3,6 +3,11 @@
 [ext_resource type="Script" uid="uid://cq1mun7cai8ih" path="res://System/Data/Dialogue/dialogue_chat_data.gd" id="1_gp6v2"]
 [ext_resource type="Script" uid="uid://daqld867c2jdh" path="res://System/Data/Dialogue/dialogue_data.gd" id="2_6q7q8"]
 
+[sub_resource type="Resource" id="Resource_74tt8"]
+script = ExtResource("1_gp6v2")
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
 [resource]
 script = ExtResource("2_6q7q8")
+Steps = Array[ExtResource("1_gp6v2")]([SubResource("Resource_74tt8")])
 metadata/_custom_type_script = "uid://daqld867c2jdh"

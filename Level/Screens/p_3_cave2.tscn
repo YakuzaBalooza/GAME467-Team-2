@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://di00agw07c2fa" path="res://Objects/Jumppad/jump_pad.tscn" id="4_a3omg"]
 [ext_resource type="PackedScene" uid="uid://dxumupcrj4ufk" path="res://Objects/Switch/obj_switch.tscn" id="5_ta5wu"]
 [ext_resource type="PackedScene" uid="uid://2r72d3dooefa" path="res://Objects/MovingPlat/moving_plat.tscn" id="6_ynrqr"]
+[ext_resource type="Texture2D" uid="uid://bg4yhrcy2s3qd" path="res://Level/Assets/Terrain/lv_terrain_grass_end0_dry.png" id="7_4kict"]
+[ext_resource type="Texture2D" uid="uid://boyb5t2qmqlbf" path="res://Level/Assets/Terrain/lv_terrain_grass_strip0_dry.png" id="7_mg4cx"]
 
 [node name="ScreenBase" unique_id=390357545 instance=ExtResource("1_gbwyg")]
 
@@ -30,6 +32,7 @@ position = Vector2(460, 99)
 LinkedObjects = [NodePath("../MovingPlat")]
 
 [node name="MovingPlat" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="4" unique_id=1065032186 node_paths=PackedStringArray("start_marker", "end_marker") instance=ExtResource("6_ynrqr")]
+z_index = -1
 position = Vector2(919, 146)
 start_marker = NodePath("../Marker2D")
 end_marker = NodePath("../Marker2D2")
@@ -47,3 +50,21 @@ position = Vector2(751, 146)
 
 [node name="Marker2D" type="Marker2D" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="6" unique_id=1559688858]
 position = Vector2(919, 146)
+
+[node name="LvTerrainGrassEnd0Dry" type="Sprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="0" unique_id=1506084340]
+z_index = 1
+position = Vector2(488, 360)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_mg4cx")
+
+[node name="LvTerrainGrassEnd0Dry2" type="Sprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="1" unique_id=448848831]
+z_index = 1
+position = Vector2(352, 360)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_4kict")
+
+[node name="LvTerrainGrassEnd0Dry3" type="Sprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="2" unique_id=948225183]
+z_index = 1
+position = Vector2(624, 368)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_4kict")

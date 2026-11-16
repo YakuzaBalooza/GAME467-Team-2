@@ -19,7 +19,15 @@
 [ext_resource type="PackedScene" uid="uid://bsh4oxtvse6ee" path="res://Level/Screens/p_3_screen_event2.tscn" id="14_o6c6k"]
 [ext_resource type="PackedScene" uid="uid://cnmq5o1tmp78k" path="res://Level/Screens/p_3_screen7.tscn" id="15_o6c6k"]
 [ext_resource type="PackedScene" uid="uid://b25h1qh5npt7j" path="res://Level/Screens/p_3_screen8.tscn" id="16_74tt8"]
+[ext_resource type="PackedScene" uid="uid://ceby4522c2y03" path="res://Level/Screens/p_3_screen_event3.tscn" id="20_gi3sy"]
 [ext_resource type="Texture2D" uid="uid://cmiamoie3nsx0" path="res://Level/Assets/lv_back_grad.png" id="20_iuwyi"]
+[ext_resource type="PackedScene" uid="uid://b4lj1kqbtya7d" path="res://Level/Screens/p_3_cave1.tscn" id="21_jty21"]
+[ext_resource type="PackedScene" uid="uid://bbomqvt3i63e6" path="res://Level/Screens/p_3_screen10.tscn" id="21_rthrs"]
+[ext_resource type="PackedScene" uid="uid://dfqsnask1q38a" path="res://Level/Screens/p_3_screen9.tscn" id="22_2wa3f"]
+[ext_resource type="PackedScene" uid="uid://cesaxpss00hrj" path="res://Level/Screens/p_3_cave2.tscn" id="22_gi3sy"]
+[ext_resource type="PackedScene" uid="uid://bvixp0m272gy" path="res://Level/Screens/p_3_cave3.tscn" id="23_33s8t"]
+[ext_resource type="PackedScene" uid="uid://bm2nnxuiyk6m" path="res://Level/Screens/p_3_cave4.tscn" id="24_rthrs"]
+[ext_resource type="PackedScene" uid="uid://c57fupm4xaogp" path="res://Level/Screens/p_3_screen_event4.tscn" id="28_2wa3f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2bo0h"]
 size = Vector2(65, 721)
@@ -36,12 +44,12 @@ offset_bottom = 720.0
 color = Color(0, 0, 0, 1)
 
 [node name="Player" parent="." unique_id=922773309 groups=["player"] instance=ExtResource("1_iaxaw")]
-position = Vector2(384, 504)
+position = Vector2(18376, -3192)
 collision_layer = 1
 collision_mask = 2
 
 [node name="Rock" parent="." unique_id=1178682023 instance=ExtResource("2_evu7l")]
-position = Vector2(4440, 104)
+position = Vector2(18536, -2984)
 angular_damp_val = 8.0
 SfxThrow = null
 SfxGet = null
@@ -101,6 +109,24 @@ position = Vector2(8960, -1280)
 [node name="p2screen_event2" parent="Screens" unique_id=540553301 instance=ExtResource("14_o6c6k")]
 position = Vector2(17920, -2664)
 
+[node name="ScreenBase3" parent="Screens" unique_id=652931481 instance=ExtResource("14_ku1ge")]
+position = Vector2(14080, -1976)
+
+[node name="ScreenBase4" parent="Screens" unique_id=1923526521 instance=ExtResource("15_o6c6k")]
+position = Vector2(15360, -2376)
+
+[node name="ScreenBase5" parent="Screens" unique_id=688848689 instance=ExtResource("16_74tt8")]
+position = Vector2(16640, -2424)
+
+[node name="p2screen_event3" parent="Screens" unique_id=566193413 instance=ExtResource("20_gi3sy")]
+position = Vector2(20528, -5216)
+
+[node name="ScreenBase6" parent="Screens" unique_id=1103235097 instance=ExtResource("21_rthrs")]
+position = Vector2(21808, -5248)
+
+[node name="ScreenBase7" parent="Screens" unique_id=1621839925 instance=ExtResource("22_2wa3f")]
+position = Vector2(23088, -5568)
+
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=462475303]
 collision_layer = 15
 
@@ -111,15 +137,6 @@ shape = SubResource("RectangleShape2D_2bo0h")
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1325532917]
 position = Vector2(10784, -2192)
 shape = SubResource("RectangleShape2D_2bo0h")
-
-[node name="ScreenBase" parent="." unique_id=652931481 instance=ExtResource("14_ku1ge")]
-position = Vector2(14080, -1976)
-
-[node name="ScreenBase2" parent="." unique_id=1923526521 instance=ExtResource("15_o6c6k")]
-position = Vector2(15360, -2376)
-
-[node name="ScreenBase3" parent="." unique_id=688848689 instance=ExtResource("16_74tt8")]
-position = Vector2(16640, -2424)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1482026438]
 layer = -2
@@ -133,3 +150,21 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 texture = ExtResource("20_iuwyi")
+
+[node name="ScreenBase" parent="." unique_id=1673232595 instance=ExtResource("21_jty21")]
+position = Vector2(19200, -2776)
+
+[node name="ScreenBase2" parent="." unique_id=1056281917 instance=ExtResource("22_gi3sy")]
+position = Vector2(19248, -3496)
+
+[node name="ScreenBase3" parent="." unique_id=1268955465 instance=ExtResource("23_33s8t")]
+position = Vector2(19248, -4216)
+
+[node name="ScreenBase4" parent="." unique_id=88228840 instance=ExtResource("24_rthrs")]
+position = Vector2(19248, -4936)
+
+[node name="p2screen_event1" parent="." unique_id=486306625 instance=ExtResource("28_2wa3f")]
+position = Vector2(26112, -6848)
+
+[node name="p2screen_jump1" parent="." unique_id=1205914016 instance=ExtResource("5_o6c6k")]
+position = Vector2(24832, -6664)

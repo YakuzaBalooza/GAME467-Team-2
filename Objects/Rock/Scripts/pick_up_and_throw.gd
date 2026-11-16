@@ -4,6 +4,8 @@ class_name Rock extends RigidBody2D
 @export var throw_speed: float = 900.0
 @export_range(200.0, 3000.0, 50.0) var max_pickup_distance: float = 1000.0 
 
+@export var growth_sub : float = 0.2
+
 @export_group("Physics Tuning")
 @export_range(0.1, 5.0, 0.1) var friction_val: float = 1.0
 @export_range(0.0, 1.0, 0.05) var bounce_val: float = 0.0
@@ -221,7 +223,7 @@ func _throw() -> void:
 	collision_mask = orig_mask
 	
 	var throw_dir: Vector2 = _get_aim_direction()
-	linear_velocity = throw_dir * (throw_speed * (1 - (0.1 * Global.player.rock_growth)))
+	linear_velocity = throw_dir * (throw_speed * (1 - (growth_sub * Global.player.rock_growth)))
 	
 	Input.start_joy_vibration(0, 0.5, 0.0, 0.15)
 	
@@ -239,7 +241,7 @@ func _process(_delta: float) -> void:
 		return
 
 	var pos: Vector2 = global_position
-	var vel: Vector2 = _get_aim_direction(_delta) * (throw_speed * (1 - (0.1 * Global.player.rock_growth)))
+	var vel: Vector2 = _get_aim_direction(_delta) * (throw_speed * (1 - (growth_sub * Global.player.rock_growth)))
 	var gravity: Vector2 = ProjectSettings.get_setting("physics/2d/default_gravity_vector") * ProjectSettings.get_setting("physics/2d/default_gravity") * gravity_scale
 	var dt := 1.0 / 60.0
 

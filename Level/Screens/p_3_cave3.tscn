@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://bhnsqsgjfcoef" path="res://Level/Screens/screen_base.tscn" id="1_5k3qq"]
 [ext_resource type="TileSet" uid="uid://qw5xns3ky5ph" path="res://Level/Test/Tileset/tileset_test.tres" id="2_keckt"]
 [ext_resource type="PackedScene" uid="uid://di00agw07c2fa" path="res://Objects/Jumppad/jump_pad.tscn" id="3_d1qdi"]
+[ext_resource type="Texture2D" uid="uid://boyb5t2qmqlbf" path="res://Level/Assets/Terrain/lv_terrain_grass_strip0_dry.png" id="4_d1qdi"]
+[ext_resource type="Texture2D" uid="uid://bg4yhrcy2s3qd" path="res://Level/Assets/Terrain/lv_terrain_grass_end0_dry.png" id="5_morwq"]
 
 [node name="ScreenBase" unique_id=390357545 instance=ExtResource("1_5k3qq")]
 
@@ -21,7 +23,43 @@ BounceForce = -1200.0
 
 [node name="ObjJumppad2" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="2" unique_id=710159948 instance=ExtResource("3_d1qdi")]
 position = Vector2(737, 379)
-BounceForce = -1100.0
+BounceForce = -1000.0
 
 [node name="ObjJumppad3" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="3" unique_id=537289196 instance=ExtResource("3_d1qdi")]
 position = Vector2(492, 106)
+
+[node name="LvTerrainGrassEnd0Dry" type="Sprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="0" unique_id=1867814110]
+z_index = 1
+position = Vector2(784, 376)
+scale = Vector2(-0.5, 0.5)
+texture = ExtResource("4_d1qdi")
+
+[node name="LvTerrainGrassEnd0Dry2" type="Sprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="1" unique_id=1007844717]
+z_index = 1
+position = Vector2(664, 384)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_morwq")
+
+[node name="LvTerrainGrassEnd0Dry3" type="Sprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="2" unique_id=400234139]
+z_index = 1
+position = Vector2(912, 376)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_morwq")
+
+[node name="LvTerrainGrassEnd0Dry4" type="Sprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="3" unique_id=1539354260]
+z_index = 1
+position = Vector2(456, 104)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_d1qdi")
+
+[node name="LvTerrainGrassEnd0Dry5" type="Sprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="4" unique_id=755088812]
+z_index = 1
+position = Vector2(336, 112)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_morwq")
+
+[node name="LvTerrainGrassEnd0Dry6" type="Sprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="5" unique_id=767971854]
+z_index = 1
+position = Vector2(576, 120)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_morwq")

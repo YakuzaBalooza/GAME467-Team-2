@@ -10,6 +10,8 @@ var id : int = 0
 var active : bool = false
 
 func _ready() -> void:
+	%Arrow.hide()
+	$Arrow.play("Arrow")
 	hide()
 
 func start(res: DialogueData) -> void:
@@ -41,6 +43,7 @@ func update() -> void:
 	%Speaker.modulate = %Text.modulate
 	%Speaker.text = get_cur_step().Speaker
 	%ChangeDelay.wait_time = get_cur_step().BoxDuration
+	%Arrow.hide()
 	
 	#Logic for typewriter effect
 	if type_tween: type_tween.kill()
@@ -51,6 +54,10 @@ func update() -> void:
 		type_tween.tween_property(%TextCenter, "visible_characters", %TextCenter.text.length(), get_cur_step().TypewriterTime)
 	else:
 		type_tween.tween_property(%Text, "visible_characters", %Text.text.length(), get_cur_step().TypewriterTime)
+	await type_tween.finished
+	type_tween.kill()
+	type_tween = null
+	%Arrow.show()
 
 func _input(_event: InputEvent) -> void:
 	if active:
@@ -62,6 +69,7 @@ func _input(_event: InputEvent) -> void:
 					%TextCenter.visible_characters = -1
 				else:
 					%Text.visible_characters = -1
+				%Arrow.show()
 			else:
 				try_loop()
 

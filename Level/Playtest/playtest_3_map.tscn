@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://dlvfxn0mfamdv"]
 
+[ext_resource type="Script" uid="uid://cmchfyo253s31" path="res://Level/Playtest/playtest_3_map.gd" id="1_74tt8"]
 [ext_resource type="PackedScene" uid="uid://cdj2y1txxlwpe" path="res://Char/player.tscn" id="1_iaxaw"]
 [ext_resource type="PackedScene" uid="uid://bi2320vc315f1" path="res://Objects/Rock/rock.tscn" id="2_evu7l"]
+[ext_resource type="Resource" uid="uid://cqun8djv1qnwn" path="res://UI/Dialogue/Data/dialogue_event_intro.tres" id="2_hku7x"]
 [ext_resource type="PackedScene" uid="uid://bn0512j80cgk" path="res://Objects/Camera/game_camera.tscn" id="3_phvte"]
 [ext_resource type="PackedScene" uid="uid://csynbyriwy5o" path="res://Level/Screens/p_2_screen_start.tscn" id="4_ku1ge"]
 [ext_resource type="PackedScene" uid="uid://cb1pbqnt7wbv0" path="res://Level/Screens/p_2_screen_jump1.tscn" id="5_o6c6k"]
@@ -17,12 +19,21 @@
 [ext_resource type="PackedScene" uid="uid://bsh4oxtvse6ee" path="res://Level/Screens/p_3_screen_event2.tscn" id="14_o6c6k"]
 [ext_resource type="PackedScene" uid="uid://cnmq5o1tmp78k" path="res://Level/Screens/p_3_screen7.tscn" id="15_o6c6k"]
 [ext_resource type="PackedScene" uid="uid://b25h1qh5npt7j" path="res://Level/Screens/p_3_screen8.tscn" id="16_74tt8"]
+[ext_resource type="Texture2D" uid="uid://cmiamoie3nsx0" path="res://Level/Assets/lv_back_grad.png" id="20_iuwyi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2bo0h"]
 size = Vector2(65, 721)
 
 [node name="Map" type="Node2D" unique_id=868001660]
+script = ExtResource("1_74tt8")
+data_intro = ExtResource("2_hku7x")
 metadata/_edit_vertical_guides_ = [-896.0]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=6935850]
+z_index = 2
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 1)
 
 [node name="Player" parent="." unique_id=922773309 groups=["player"] instance=ExtResource("1_iaxaw")]
 position = Vector2(384, 504)
@@ -109,3 +120,16 @@ position = Vector2(15360, -2376)
 
 [node name="ScreenBase3" parent="." unique_id=688848689 instance=ExtResource("16_74tt8")]
 position = Vector2(16640, -2424)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1482026438]
+layer = -2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=100865916]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("20_iuwyi")

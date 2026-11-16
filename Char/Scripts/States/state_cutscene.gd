@@ -4,7 +4,9 @@ extends State
 func enter() -> void:
 	pass #Pass to bypass inherit animation logic, since Normal handles multiple states itself.
 
-func process_physics(_delta: float) -> State:
-	parent.velocity = Vector2.ZERO
+func process_physics(delta: float) -> State:
+	if !parent.is_on_floor():
+		var s : float = 2.5
+		parent.velocity += parent.get_gravity() * delta * s
 	parent.move_and_slide()
 	return null

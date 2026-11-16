@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://baewlncg1alx7" path="res://UI/Common/ui_cmn_chat_big.png" id="2_23li3"]
 [ext_resource type="Theme" uid="uid://ddmgkhxsh4itr" path="res://UI/Common/Theme/BodyText.tres" id="2_ra8k0"]
 [ext_resource type="Texture2D" uid="uid://egtetptlovx" path="res://UI/Dialogue/Portrait/ui_chat_lief_00.png" id="5_20puq"]
+[ext_resource type="Texture2D" uid="uid://deycq1uocoejs" path="res://UI/Dialogue/ui_cmn_advance.png" id="6_68lhn"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_23li3"]
 atlas = ExtResource("2_23li3")
@@ -98,6 +99,44 @@ _data = {
 &"RESET": SubResource("Animation_4g5mf")
 }
 
+[sub_resource type="Animation" id="Animation_m75co"]
+resource_name = "Arrow"
+length = 0.5
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DialogueMain/Panel/Arrow:offset_transform_position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 16)]
+}
+
+[sub_resource type="Animation" id="Animation_m0i0f"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DialogueMain/Panel/Arrow:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m0i0f"]
+_data = {
+&"Arrow": SubResource("Animation_m75co"),
+&"RESET": SubResource("Animation_m0i0f")
+}
+
 [node name="CanvasLayer" type="CanvasLayer" unique_id=1646595946]
 script = ExtResource("1_0eqxj")
 SfxStart = ExtResource("2_20puq")
@@ -189,6 +228,25 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
+[node name="Arrow" type="TextureRect" parent="DialogueMain/Panel" unique_id=438455425]
+unique_name_in_owner = true
+modulate = Color(0.95, 0.8233333, 0.57, 1)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -88.0
+offset_top = -32.0
+offset_right = -24.0
+offset_bottom = 32.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.8, 0.6)
+offset_transform_enabled = true
+texture = ExtResource("6_68lhn")
+
 [node name="Anim" type="AnimationPlayer" parent="." unique_id=1034942743]
 root_node = NodePath("../DialogueMain")
 libraries/ = SubResource("AnimationLibrary_23li3")
@@ -200,3 +258,6 @@ one_shot = true
 [node name="Boil" type="AnimationPlayer" parent="." unique_id=385001949]
 root_node = NodePath("../DialogueMain")
 libraries/ = SubResource("AnimationLibrary_4g5mf")
+
+[node name="Arrow" type="AnimationPlayer" parent="." unique_id=2014054715]
+libraries/ = SubResource("AnimationLibrary_m0i0f")

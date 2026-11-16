@@ -24,6 +24,8 @@ angular_damp_val = 0.0
 SfxThrow = ExtResource("2_ctw3a")
 SfxGet = ExtResource("3_qa32q")
 SfxHit = ExtResource("4_20626")
+tether_slack_color = Color(0.52, 0.1872, 0.1872, 1)
+tether_taut_color = Color(0.72, 0, 0.09599991, 1)
 
 [node name="Rock_Image" type="Sprite2D" parent="." unique_id=703756339]
 scale = Vector2(0.05, 0.03)

@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bhnsqsgjfcoef" path="res://Level/Screens/screen_base.tscn" id="1_mct1u"]
 [ext_resource type="PackedScene" uid="uid://ihsmpigx5rdn" path="res://Objects/Interactable/interact_sit_down.tscn" id="2_mct1u"]
 [ext_resource type="PackedScene" uid="uid://d32fdsyigwphv" path="res://Level/Test/Dialogue/dialogue_collider.tscn" id="3_2cs88"]
+[ext_resource type="PackedScene" uid="uid://cw3p6x4f13uwy" path="res://Objects/Growth/obj_growth_trigger.tscn" id="4_8mj8w"]
 [ext_resource type="Texture2D" uid="uid://bsfi03jx4xy2n" path="res://Level/Assets/Terrain/lv_terrain_grass_strip0.png" id="4_n43c6"]
 [ext_resource type="Texture2D" uid="uid://iht371lwk4en" path="res://Level/Assets/Terrain/lv_terrain_grass_strip3.png" id="5_yrkh7"]
 [ext_resource type="Texture2D" uid="uid://mg1nio31tueq" path="res://Level/Assets/Terrain/lv_terrain_grass_end0.png" id="6_f3dk1"]
@@ -22,6 +23,9 @@ position = Vector2(608, 416)
 
 [node name="Node2D" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="1" unique_id=550144982 instance=ExtResource("3_2cs88")]
 position = Vector2(91, 450)
+
+[node name="ObjGrowthTrigger" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="2" unique_id=1609897620 instance=ExtResource("4_8mj8w")]
+growth = 1
 
 [node name="LvTerrainGrassStrip2" type="Sprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="0" unique_id=1431242354]
 position = Vector2(128, 504)

@@ -1,9 +1,61 @@
 [gd_scene format=3 uid="uid://di00agw07c2fa"]
 
 [ext_resource type="Script" uid="uid://du0asiicsdod8" path="res://Objects/Jumppad/jump_pad.gd" id="1_ynva4"]
-[ext_resource type="Texture2D" uid="uid://b2s70vxckk6je" path="res://Level/Test/Tileset/tilemap_packed.png" id="2_ynva4"]
+[ext_resource type="Texture2D" uid="uid://x151kr3o114n" path="res://Objects/Jumppad/Sprites/obj_jumppad.png" id="2_s6ly6"]
 [ext_resource type="AudioStream" uid="uid://d101e05xdpd06" path="res://Objects/Jumppad/Audio/jump2.ogg" id="3_s6ly6"]
 [ext_resource type="Script" uid="uid://dsoc13ul5cdn5" path="res://System/cmn_sfx.gd" id="3_xa374"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2gj8o"]
+atlas = ExtResource("2_s6ly6")
+region = Rect2(0, 0, 56, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ikh2e"]
+atlas = ExtResource("2_s6ly6")
+region = Rect2(57, 0, 56, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_se5je"]
+atlas = ExtResource("2_s6ly6")
+region = Rect2(114, 0, 56, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x40sy"]
+atlas = ExtResource("2_s6ly6")
+region = Rect2(171, 0, 56, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_odr7q"]
+atlas = ExtResource("2_s6ly6")
+region = Rect2(228, 0, 56, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3ivh0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2gj8o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ikh2e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_se5je")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x40sy")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_odr7q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_se5je")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ikh2e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2gj8o")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 30.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_im1eo"]
 size = Vector2(64, 40)
@@ -11,13 +63,11 @@ size = Vector2(64, 40)
 [node name="ObjJumppad" type="Node2D" unique_id=1945361313]
 script = ExtResource("1_ynva4")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=286383019]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1792701223]
 texture_filter = 1
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("2_ynva4")
-offset = Vector2(0, -16)
-region_enabled = true
-region_rect = Rect2(288, 180, 36, 36)
+scale = Vector2(1.2, 1.2)
+sprite_frames = SubResource("SpriteFrames_3ivh0")
+offset = Vector2(0, -32)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=323172022]
 position = Vector2(-1, 0)

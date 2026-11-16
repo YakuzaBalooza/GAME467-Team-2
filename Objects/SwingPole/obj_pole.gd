@@ -7,6 +7,10 @@ var on_pole : bool = false
 ##The desired velocity when jumping off of this pole.
 @export var vel : Vector2 = Vector2(0,0)
 
+func _ready() -> void:
+	%Line2D.hide()
+	%Rope.hide()
+
 func start_hook() -> void:
 	call_deferred("attach")
 
@@ -17,6 +21,8 @@ func attach() -> void:
 	Global.player.global_position = %Point.global_position
 	on_pole = true
 	$AnimationPlayer.play("Swing")
+	%Line2D.show()
+	%Rope.show()
 
 func _physics_process(_delta: float) -> void:
 	if on_pole:
@@ -38,6 +44,8 @@ func leave_rope() -> void:
 	Global.player.reparent(get_tree().current_scene)
 	Global.player.rotation = 0
 	Global.player.velocity = vel * 500
+	%Line2D.hide()
+	%Rope.hide()
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body is Rock:

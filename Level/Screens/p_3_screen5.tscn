@@ -19,7 +19,7 @@ tile_map_data = PackedByteArray("AABPACwAAAACAAIAAABPACsAAAACAAEAAABPACoAAAACAAE
 modulate = Color(0, 0.41666675, 1, 1)
 
 [node name="ObjSwitch" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="0" unique_id=1819367863 node_paths=PackedStringArray("LinkedObjects") instance=ExtResource("2_pfkb8")]
-position = Vector2(284, 512)
+position = Vector2(320, 320)
 LinkedObjects = [NodePath("../MovingPlat")]
 
 [node name="MovingPlat" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="1" unique_id=1065032186 node_paths=PackedStringArray("start_marker", "end_marker") instance=ExtResource("3_lp0c5")]

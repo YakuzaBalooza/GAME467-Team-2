@@ -1,0 +1,114 @@
+[gd_scene format=3 uid="uid://c1xjt64omdfg5"]
+
+[ext_resource type="Texture2D" uid="uid://q0vjeglxnvfo" path="res://Level/Assets/Decor/Butterfly/lv_decor_butterfly.png" id="1_4hiwl"]
+[ext_resource type="Script" uid="uid://d112bi08wjdnl" path="res://Level/Assets/Decor/Butterfly/decor_butterfly.gd" id="1_plb3v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4hiwl"]
+atlas = ExtResource("1_4hiwl")
+region = Rect2(0, 0, 95, 85)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_plb3v"]
+atlas = ExtResource("1_4hiwl")
+region = Rect2(95, 0, 95, 85)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pu8ov"]
+atlas = ExtResource("1_4hiwl")
+region = Rect2(190, 0, 95, 85)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_52tdu"]
+atlas = ExtResource("1_4hiwl")
+region = Rect2(285, 0, 95, 85)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qh7pd"]
+atlas = ExtResource("1_4hiwl")
+region = Rect2(380, 0, 95, 85)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3ivh0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4hiwl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_plb3v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pu8ov")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_52tdu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qh7pd")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="Animation" id="Animation_4hiwl"]
+resource_name = "Float"
+loop_mode = 2
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(0, 0, 0, 0.33333334, 0, 0, -0.33333334, 0, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(8, 0, 0, 0.33333334, 0, -16, -0.33333334, 0, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+
+[sub_resource type="Animation" id="Animation_plb3v"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_plb3v"]
+_data = {
+&"Float": SubResource("Animation_4hiwl"),
+&"RESET": SubResource("Animation_plb3v")
+}
+
+[node name="DecorButterfly" type="Node2D" unique_id=1501988313]
+script = ExtResource("1_plb3v")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=955507180]
+sprite_frames = SubResource("SpriteFrames_3ivh0")
+frame_progress = 0.32535136
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=393356501]
+libraries/ = SubResource("AnimationLibrary_plb3v")

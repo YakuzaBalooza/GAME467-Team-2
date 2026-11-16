@@ -13,6 +13,10 @@
 [ext_resource type="PackedScene" uid="uid://h20od0np1ict" path="res://Level/Screens/p_2_screen_event1.tscn" id="11_rnq62"]
 [ext_resource type="PackedScene" uid="uid://dgmy6iv13e8vh" path="res://Level/Screens/p_3_screen2.tscn" id="12_57ncc"]
 [ext_resource type="PackedScene" uid="uid://dqqr8iesi0ybx" path="res://Level/Screens/p_3_screen5.tscn" id="13_iaxaw"]
+[ext_resource type="PackedScene" uid="uid://drk1wd1f86sl2" path="res://Level/Screens/p_3_screen6.tscn" id="14_ku1ge"]
+[ext_resource type="PackedScene" uid="uid://bsh4oxtvse6ee" path="res://Level/Screens/p_3_screen_event2.tscn" id="14_o6c6k"]
+[ext_resource type="PackedScene" uid="uid://cnmq5o1tmp78k" path="res://Level/Screens/p_3_screen7.tscn" id="15_o6c6k"]
+[ext_resource type="PackedScene" uid="uid://b25h1qh5npt7j" path="res://Level/Screens/p_3_screen8.tscn" id="16_74tt8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2bo0h"]
 size = Vector2(65, 721)
@@ -50,6 +54,10 @@ script = null
 position = Vector2(1280, 0)
 script = null
 
+[node name="p2screen_jump3" parent="Screens" unique_id=1913324871 instance=ExtResource("5_o6c6k")]
+position = Vector2(11520, -1592)
+script = null
+
 [node name="p2screen_jump2" parent="Screens" unique_id=1699439977 instance=ExtResource("6_74tt8")]
 position = Vector2(5120, -752)
 
@@ -66,7 +74,7 @@ position = Vector2(6400, -1008)
 script = null
 
 [node name="p2screen_swing1" parent="Screens" unique_id=314639683 instance=ExtResource("10_pjaa0")]
-position = Vector2(9040, -2928)
+position = Vector2(12800, -1680)
 script = null
 
 [node name="p2screen_event1" parent="Screens" unique_id=42783044 instance=ExtResource("11_rnq62")]
@@ -79,6 +87,9 @@ position = Vector2(7680, -1280)
 [node name="ScreenBase2" parent="Screens" unique_id=987174255 instance=ExtResource("13_iaxaw")]
 position = Vector2(8960, -1280)
 
+[node name="p2screen_event2" parent="Screens" unique_id=540553301 instance=ExtResource("14_o6c6k")]
+position = Vector2(17920, -2664)
+
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=462475303]
 collision_layer = 15
 
@@ -87,5 +98,14 @@ position = Vector2(-31.5, 359.5)
 shape = SubResource("RectangleShape2D_2bo0h")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1325532917]
-position = Vector2(11552, -1240)
+position = Vector2(10784, -2192)
 shape = SubResource("RectangleShape2D_2bo0h")
+
+[node name="ScreenBase" parent="." unique_id=652931481 instance=ExtResource("14_ku1ge")]
+position = Vector2(14080, -1976)
+
+[node name="ScreenBase2" parent="." unique_id=1923526521 instance=ExtResource("15_o6c6k")]
+position = Vector2(15360, -2376)
+
+[node name="ScreenBase3" parent="." unique_id=688848689 instance=ExtResource("16_74tt8")]
+position = Vector2(16640, -2424)

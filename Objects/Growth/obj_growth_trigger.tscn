@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cw3p6x4f13uwy"]
+
+[ext_resource type="Script" uid="uid://dil178dyk2ksk" path="res://Objects/Growth/obj_growth_trigger.gd" id="1_skyfc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ivh0"]
+size = Vector2(1280, 720)
+
+[node name="ObjGrowthTrigger" type="Area2D" unique_id=1609897620]
+script = ExtResource("1_skyfc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1678246765]
+position = Vector2(640, 360)
+shape = SubResource("RectangleShape2D_3ivh0")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

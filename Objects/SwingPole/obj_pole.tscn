@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://5tiha1dp0m8h"]
 
 [ext_resource type="Script" uid="uid://cicfni8q6evdx" path="res://Objects/SwingPole/obj_pole.gd" id="1_pdq8a"]
-[ext_resource type="Texture2D" uid="uid://64uj2hr81csa" path="res://icon.svg" id="2_el8a6"]
+[ext_resource type="Texture2D" uid="uid://cvvgl5t3gtnhn" path="res://Objects/SwingPole/Art/obj_pole_temp.png" id="2_el8a6"]
+[ext_resource type="Texture2D" uid="uid://bbrkl77ehc00v" path="res://Objects/SwingPole/Art/obj_pole_rope_temp.png" id="3_kurl4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pdq8a"]
 radius = 32.0
@@ -53,7 +54,7 @@ tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "handle_modes": PackedInt32Array(2, 2),
-"points": PackedFloat32Array(1.3962634, 0, 0, 0.33333334, 0, -1.3962634, -0.33333334, 0, 0, 0),
+"points": PackedFloat32Array(1.3962634, 0, 0, 0.75, 0, -1.3962634, -0.75, 0, 0, 0),
 "times": PackedFloat32Array(0, 1)
 }
 tracks/1/type = "bezier"
@@ -96,8 +97,13 @@ collision_mask = 4
 shape = SubResource("CircleShape2D_pdq8a")
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1914788277]
-scale = Vector2(0.2, 0.2)
 texture = ExtResource("2_el8a6")
+offset = Vector2(-32, 0)
+
+[node name="Rope" type="Sprite2D" parent="." unique_id=28891554]
+unique_name_in_owner = true
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("3_kurl4")
 
 [node name="SwingRoot" type="Node2D" parent="." unique_id=192828703]
 unique_name_in_owner = true
@@ -111,9 +117,10 @@ unique_name_in_owner = true
 z_index = -1
 points = PackedVector2Array(0, 0, 0, 128)
 width = 6.0
-default_color = Color(0.28, 0.055999998, 0.055999998, 1)
+default_color = Color(0.52, 0.1872, 0.1872, 1)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2133952229]
 libraries/ = SubResource("AnimationLibrary_kurl4")
+speed_scale = 0.75
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

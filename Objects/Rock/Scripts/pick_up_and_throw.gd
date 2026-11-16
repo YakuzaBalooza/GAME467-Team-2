@@ -221,7 +221,7 @@ func _throw() -> void:
 	collision_mask = orig_mask
 	
 	var throw_dir: Vector2 = _get_aim_direction()
-	linear_velocity = throw_dir * throw_speed
+	linear_velocity = throw_dir * (throw_speed * (1 - (0.1 * Global.player.rock_growth)))
 	
 	Input.start_joy_vibration(0, 0.5, 0.0, 0.15)
 	
@@ -239,7 +239,7 @@ func _process(_delta: float) -> void:
 		return
 
 	var pos: Vector2 = global_position
-	var vel: Vector2 = _get_aim_direction(_delta) * throw_speed
+	var vel: Vector2 = _get_aim_direction(_delta) * (throw_speed * (1 - (0.1 * Global.player.rock_growth)))
 	var gravity: Vector2 = ProjectSettings.get_setting("physics/2d/default_gravity_vector") * ProjectSettings.get_setting("physics/2d/default_gravity") * gravity_scale
 	var dt := 1.0 / 60.0
 

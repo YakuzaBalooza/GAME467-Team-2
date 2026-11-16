@@ -2,17 +2,17 @@
 
 [ext_resource type="PackedScene" uid="uid://cdj2y1txxlwpe" path="res://Char/player.tscn" id="1_x1vd3"]
 [ext_resource type="PackedScene" uid="uid://bi2320vc315f1" path="res://Objects/Rock/rock.tscn" id="2_dxnbp"]
-[ext_resource type="PackedScene" uid="uid://bbomqvt3i63e6" path="res://Level/Screens/p_3_screen10.tscn" id="3_h1mmw"]
+[ext_resource type="PackedScene" uid="uid://bm2nnxuiyk6m" path="res://Level/Screens/p_3_cave4.tscn" id="3_h1mmw"]
 
 [node name="Node2D" type="Node2D" unique_id=53389671]
 
 [node name="Player" parent="." unique_id=922773309 groups=["player"] instance=ExtResource("1_x1vd3")]
-position = Vector2(204, 254)
+position = Vector2(636, 694)
 collision_layer = 1
 collision_mask = 2
 
 [node name="Rock" parent="." unique_id=1178682023 instance=ExtResource("2_dxnbp")]
-position = Vector2(202, 146)
+position = Vector2(634, 586)
 
 [node name="Trajectory_Line" type="Line2D" parent="Rock" unique_id=1895102438]
 width = 6.0

@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dvpegw6ej48bh" path="res://Objects/Interactable/interactable.tscn" id="1_8fixi"]
 [ext_resource type="Script" uid="uid://b524mfh5gg6sd" path="res://Objects/Interactable/interact_sit_down.gd" id="2_p0bse"]
-[ext_resource type="Resource" uid="uid://hw4app3y3rs3" path="res://UI/Dialogue/Data/dialogue_event1.tres" id="3_4gq0y"]
+[ext_resource type="Resource" uid="uid://hw4app3y3rs3" path="res://UI/Dialogue/Data/dialogue_event_talk.tres" id="3_4gq0y"]
 
 [node name="Interact_SitDown" unique_id=1653561287 instance=ExtResource("1_8fixi")]
 script = ExtResource("2_p0bse")

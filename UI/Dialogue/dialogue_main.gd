@@ -7,6 +7,7 @@ signal on_finished
 
 var cur_res : DialogueData
 var id : int = 0
+var active : bool = false
 
 func _ready() -> void:
 	hide()
@@ -18,9 +19,9 @@ func start(res: DialogueData) -> void:
 	$Anim.play("Show")
 	$Boil.play("Boil")
 	update()
-	try_loop()
 	on_start.emit()
 	SfxMgr.play_sound(SfxStart, 0.8, 1.0)
+	active = true
 
 var type_tween : Tween
 func update() -> void:
@@ -51,19 +52,29 @@ func update() -> void:
 	else:
 		type_tween.tween_property(%Text, "visible_characters", %Text.text.length(), get_cur_step().TypewriterTime)
 
+func _input(_event: InputEvent) -> void:
+	if active:
+		if Input.is_action_just_pressed("Jump"):
+			if type_tween:
+				type_tween.kill()
+				type_tween = null
+				if %TextCenter.visible:
+					%TextCenter.visible_characters = -1
+				else:
+					%Text.visible_characters = -1
+			else:
+				try_loop()
+
 func try_loop() -> void:
-	%ChangeDelay.stop()
-	%ChangeDelay.start()
-	await %ChangeDelay.timeout
 	id += 1
 	if id >= cur_res.Steps.size():
 		exit()
 	else:
 		update()
-		try_loop()
 		print(id)
 
 func exit() -> void:
+	active = false
 	$Anim.play("Hide")
 	await $Anim.animation_finished
 	hide()

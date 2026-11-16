@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://cqun8djv1qnwn"]
+
+[ext_resource type="Script" uid="uid://cq1mun7cai8ih" path="res://System/Data/Dialogue/dialogue_chat_data.gd" id="1_6blqq"]
+[ext_resource type="Script" uid="uid://daqld867c2jdh" path="res://System/Data/Dialogue/dialogue_data.gd" id="2_lj3qk"]
+
+[resource]
+script = ExtResource("2_lj3qk")
+metadata/_custom_type_script = "uid://daqld867c2jdh"

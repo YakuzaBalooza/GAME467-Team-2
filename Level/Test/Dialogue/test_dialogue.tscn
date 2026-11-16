@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cdj2y1txxlwpe" path="res://Char/player.tscn" id="1_vyhko"]
 [ext_resource type="TileSet" uid="uid://qw5xns3ky5ph" path="res://Level/Test/Tileset/tileset_test.tres" id="2_a4qby"]
 [ext_resource type="PackedScene" uid="uid://d32fdsyigwphv" path="res://Level/Test/Dialogue/dialogue_collider.tscn" id="3_hqjxo"]
-[ext_resource type="Resource" uid="uid://hw4app3y3rs3" path="res://UI/Dialogue/Data/dialogue_event1.tres" id="4_a4qby"]
+[ext_resource type="Resource" uid="uid://hw4app3y3rs3" path="res://UI/Dialogue/Data/dialogue_event_talk.tres" id="4_a4qby"]
 
 [node name="Test" type="Node2D" unique_id=1797935304]
 

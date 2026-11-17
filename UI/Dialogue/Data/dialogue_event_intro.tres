@@ -5,6 +5,10 @@
 
 [sub_resource type="Resource" id="Resource_74tt8"]
 script = ExtResource("1_6blqq")
+Text = "Once upon a time, a young adventurerer decided to make the fabled climb up the magical Mount Mythia. Even knowing the perilous journey they were about to begin, the young Leif couldn't have imagined how this story would unfold..."
+Speaker = "Narrator"
+TypewriterTime = 9.0
+TextColor = Color(0.6427982, 0.4493971, 0.974343, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
 [resource]

@@ -5,9 +5,31 @@
 
 [sub_resource type="Resource" id="Resource_74tt8"]
 script = ExtResource("1_gp6v2")
+Text = "Finally, the two adventurers made it to the top. A fairy-like entity emerged from the trees, and congradulated Leif for the successful climb. Impressed by their dedication and stregnth, the fairy offered a reward: one wish."
+Speaker = "Narrator"
+TypewriterTime = 10.0
+TextColor = Color(0.6427982, 0.4493971, 0.974343, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_8jmes"]
+script = ExtResource("1_gp6v2")
+Text = "Without a second thought, Leif wished to turn Corin back into a person. With a flash of light, it disappeared, and Leif turned to see Corin standing beside him as a human. "
+Speaker = "Narrator"
+TypewriterTime = 8.0
+TextColor = Color(0.6427982, 0.4493971, 0.974343, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_xg2ck"]
+script = ExtResource("1_gp6v2")
+Text = "THE END
+
+(detailed ending coming soon)"
+Speaker = "Narrator"
+TypewriterTime = 2.0
+TextColor = Color(0.6427982, 0.4493971, 0.974343, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
 [resource]
 script = ExtResource("2_6q7q8")
-Steps = Array[ExtResource("1_gp6v2")]([SubResource("Resource_74tt8")])
+Steps = Array[ExtResource("1_gp6v2")]([SubResource("Resource_74tt8"), SubResource("Resource_8jmes"), SubResource("Resource_xg2ck")])
 metadata/_custom_type_script = "uid://daqld867c2jdh"

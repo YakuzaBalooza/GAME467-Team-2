@@ -1,13 +1,43 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://c8ahxxoebd4nh"]
 
 [ext_resource type="Script" uid="uid://cq1mun7cai8ih" path="res://System/Data/Dialogue/dialogue_chat_data.gd" id="1_rlg51"]
+[ext_resource type="Texture2D" uid="uid://ciy4v7exac4la" path="res://UI/Dialogue/Portrait/ui_chat_lief_05.png" id="2_susjq"]
+[ext_resource type="Texture2D" uid="uid://dsk3rnrddbc3y" path="res://UI/Dialogue/Portrait/ui_chat_lief_02.png" id="3_mdhii"]
 [ext_resource type="Script" uid="uid://daqld867c2jdh" path="res://System/Data/Dialogue/dialogue_data.gd" id="4_jll02"]
+[ext_resource type="Texture2D" uid="uid://cm1y3dan03raa" path="res://UI/Dialogue/Portrait/ui_chat_lief_06.png" id="4_mf0jg"]
 
 [sub_resource type="Resource" id="Resource_74tt8"]
 script = ExtResource("1_rlg51")
+Text = "As their journey continues, Leif comes to a stop as something catches their eye..."
+Speaker = "Narrator"
+TypewriterTime = 3.0
+TextColor = Color(0.6427982, 0.4493971, 0.974343, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_48ctg"]
+script = ExtResource("1_rlg51")
+Text = "Hmmm, what's this?"
+Portrait = ExtResource("2_susjq")
+TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_s86ss"]
+script = ExtResource("1_rlg51")
+Text = "It's so shiny… I’m not sure if it's useful, but it looks pretty cool!"
+Portrait = ExtResource("3_mdhii")
+TypewriterTime = 2.0
+TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_trj2p"]
+script = ExtResource("1_rlg51")
+Text = "I'm gonna keep you. Let’s go on an adventure Mr. Rock!"
+Portrait = ExtResource("4_mf0jg")
+TypewriterTime = 2.0
+TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
 [resource]
 script = ExtResource("4_jll02")
-Steps = Array[ExtResource("1_rlg51")]([SubResource("Resource_74tt8")])
+Steps = Array[ExtResource("1_rlg51")]([SubResource("Resource_74tt8"), SubResource("Resource_48ctg"), SubResource("Resource_s86ss"), SubResource("Resource_trj2p")])
 metadata/_custom_type_script = "uid://daqld867c2jdh"

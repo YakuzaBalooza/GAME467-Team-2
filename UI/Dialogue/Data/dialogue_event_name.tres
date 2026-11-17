@@ -1,13 +1,168 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://cw34wlwa46v2f"]
 
 [ext_resource type="Script" uid="uid://cq1mun7cai8ih" path="res://System/Data/Dialogue/dialogue_chat_data.gd" id="1_crr7u"]
+[ext_resource type="Texture2D" uid="uid://cm1y3dan03raa" path="res://UI/Dialogue/Portrait/ui_chat_lief_06.png" id="2_i0b7e"]
 [ext_resource type="Script" uid="uid://daqld867c2jdh" path="res://System/Data/Dialogue/dialogue_data.gd" id="2_xak8x"]
+[ext_resource type="Texture2D" uid="uid://dsk3rnrddbc3y" path="res://UI/Dialogue/Portrait/ui_chat_lief_02.png" id="3_wokge"]
+[ext_resource type="Texture2D" uid="uid://b5f63vq20sqrp" path="res://UI/Dialogue/Portrait/ui_chat_lief_01.png" id="4_2pvkg"]
+[ext_resource type="Texture2D" uid="uid://egtetptlovx" path="res://UI/Dialogue/Portrait/ui_chat_lief_00.png" id="5_vj430"]
+[ext_resource type="Texture2D" uid="uid://b0ihwyp3voq2l" path="res://UI/Dialogue/Portrait/ui_chat_lief_04.png" id="6_s6t77"]
 
 [sub_resource type="Resource" id="Resource_74tt8"]
 script = ExtResource("1_crr7u")
+Text = "Once again, Leif paused their journey to investigate somethimg that caught their eye..."
+Speaker = "Narrator"
+TypewriterTime = 3.0
+TextColor = Color(0.6427982, 0.4493971, 0.974343, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_8gssn"]
+script = ExtResource("1_crr7u")
+Text = "Look at this, Mr. Rock!"
+Portrait = ExtResource("2_i0b7e")
+TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_rwpwt"]
+script = ExtResource("1_crr7u")
+Text = "I can't see..."
+Speaker = "Rock"
+TypewriterTime = 0.75
+TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_bn0pv"]
+script = ExtResource("1_crr7u")
+Text = "Oh... Someone dropped a waterbottle here. Look, it even has an engraving!"
+Portrait = ExtResource("2_i0b7e")
+TypewriterTime = 3.0
+TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_1j30v"]
+script = ExtResource("1_crr7u")
+Text = "\"Corin,\" huh? I wonder who that is-"
+Portrait = ExtResource("3_wokge")
+TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_ypwts"]
+script = ExtResource("1_crr7u")
+Text = "WAIT! "
+Speaker = "Rock"
+TypewriterTime = 0.5
+TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_2romb"]
+script = ExtResource("1_crr7u")
+Text = "Huh?"
+Portrait = ExtResource("4_2pvkg")
+TypewriterTime = 0.5
+TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_jl7pk"]
+script = ExtResource("1_crr7u")
+Text = "That name... I think it was mine!"
+Speaker = "Rock"
+TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_yyrrh"]
+script = ExtResource("1_crr7u")
+Text = "Woahhh... So you were a human? How long have you been on this mountain?"
+Portrait = ExtResource("5_vj430")
+TypewriterTime = 2.5
+TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_ansqg"]
+script = ExtResource("1_crr7u")
+Text = "Couldn’t tell ya."
+Speaker = "Rock"
+TypewriterTime = 0.75
+TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_lft02"]
+script = ExtResource("1_crr7u")
+Text = "Why not?"
+Portrait = ExtResource("6_s6t77")
+TypewriterTime = 0.5
+TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_1im1c"]
+script = ExtResource("1_crr7u")
+Text = "Because I don’t remember! I am not sure what happened to me... the only thing I can really remember is the top of the mountain."
+Speaker = "Rock"
+TypewriterTime = 5.0
+TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_v2eb6"]
+script = ExtResource("1_crr7u")
+Text = "Well then, we’ve got to get to the top!"
+Portrait = ExtResource("2_i0b7e")
+TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_qnpx4"]
+script = ExtResource("1_crr7u")
+Text = "Oh, yeah? Why is that?"
+Speaker = "Rock"
+TypewriterTime = 0.75
+TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_nhpmy"]
+script = ExtResource("1_crr7u")
+Text = "Maybe it will help you remember where you came from!"
+Portrait = ExtResource("5_vj430")
+TypewriterTime = 1.5
+TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_0tdvm"]
+script = ExtResource("1_crr7u")
+Text = "I’m not sure..."
+Speaker = "Rock"
+TypewriterTime = 0.5
+TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_7srmy"]
+script = ExtResource("1_crr7u")
+Text = "It doesn’t hurt to try! Plus, I am enjoying having a friend on the journey with me."
+Portrait = ExtResource("3_wokge")
+TypewriterTime = 3.0
+TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_iq6pr"]
+script = ExtResource("1_crr7u")
+Text = "I never said we were firends."
+Speaker = "Rock"
+TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_w48u5"]
+script = ExtResource("1_crr7u")
+Text = "Sure we are! Come on, let's get moving!"
+Portrait = ExtResource("3_wokge")
+TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_7iuiu"]
+script = ExtResource("1_crr7u")
+Text = "Ugh..."
+Speaker = "Rock"
+TypewriterTime = 0.5
+TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
 [resource]
 script = ExtResource("2_xak8x")
-Steps = Array[ExtResource("1_crr7u")]([SubResource("Resource_74tt8")])
+Steps = Array[ExtResource("1_crr7u")]([SubResource("Resource_74tt8"), SubResource("Resource_8gssn"), SubResource("Resource_rwpwt"), SubResource("Resource_bn0pv"), SubResource("Resource_1j30v"), SubResource("Resource_ypwts"), SubResource("Resource_2romb"), SubResource("Resource_jl7pk"), SubResource("Resource_yyrrh"), SubResource("Resource_ansqg"), SubResource("Resource_lft02"), SubResource("Resource_1im1c"), SubResource("Resource_v2eb6"), SubResource("Resource_qnpx4"), SubResource("Resource_nhpmy"), SubResource("Resource_0tdvm"), SubResource("Resource_7srmy"), SubResource("Resource_iq6pr"), SubResource("Resource_w48u5"), SubResource("Resource_7iuiu")])
 metadata/_custom_type_script = "uid://daqld867c2jdh"

@@ -36,7 +36,10 @@ var throw : bool = false
 var climb : bool = false
 
 #Rock progression
-var rock_growth : int = 0
+var rock_growth : int = 0 : set = growth_set
+func growth_set(i: int) -> void:
+	rock_growth = i
+	$"../Rock".change_scale()
 
 #Fix for gravity on jumppads
 var on_jumppad : bool = false

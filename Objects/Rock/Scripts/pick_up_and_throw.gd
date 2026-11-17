@@ -64,6 +64,9 @@ var is_recalling: bool = false
 @onready var orig_mask: int = collision_mask
 @onready var trajectory: Line2D = $Trajectory_Line
 
+func change_scale() -> void:
+	scale = Vector2(1,1) * (1 + (growth_sub * 0.5 * Global.player.rock_growth))
+
 func _ready() -> void:
 	contact_monitor = true
 	max_contacts_reported = 4
@@ -250,8 +253,6 @@ func _process(_delta: float) -> void:
 		vel += gravity * dt
 		vel *= clampf(1.0 - linear_damp * dt, 0.0, 1.0)
 		pos += vel * dt
-	
-	scale = scale * (1 + (growth_sub * 0.5 * Global.player.rock_growth))
 
 func _flash_switch_label() -> void:
 	if not switch_label:

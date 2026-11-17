@@ -50,6 +50,11 @@
 [ext_resource type="Texture2D" uid="uid://o3v3r8laqsg7" path="res://Level/Assets/Decor/Mushroom/mush_0_6.png" id="46_iro46"]
 [ext_resource type="Texture2D" uid="uid://bmkfn6t1m02se" path="res://Level/Assets/Decor/Mushroom/mush_0_7.png" id="47_x2y1f"]
 [ext_resource type="Texture2D" uid="uid://duusfre5f1dnh" path="res://Level/Assets/Decor/Mushroom/mush_0_4.png" id="49_wpqk5"]
+[ext_resource type="PackedScene" uid="uid://c6xglw06yxwsn" path="res://Objects/TextPrompt/text_prompt.tscn" id="51_cdjx8"]
+[ext_resource type="PackedScene" uid="uid://bqsbu5loymi7c" path="res://Objects/TextPrompt/input_prompt.tscn" id="52_4f7jr"]
+[ext_resource type="Texture2D" uid="uid://bqqyc8ky0nw0q" path="res://UI/Common/Input/keyboard_w.png" id="53_4f7jr"]
+[ext_resource type="Texture2D" uid="uid://b7kmgdx1o36ea" path="res://UI/Common/Input/mouse_move.png" id="54_noxqe"]
+[ext_resource type="Texture2D" uid="uid://do846ewlf21pu" path="res://UI/Common/Input/mouse_left.png" id="55_komxd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2bo0h"]
 size = Vector2(65, 721)
@@ -61,7 +66,7 @@ shader_parameter/uv_scale = Vector2(1, 1)
 shader_parameter/uv_offset = Vector2(0, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3ivh0"]
-size = Vector2(64, 368)
+size = Vector2(32, 368)
 
 [node name="Map" type="Node2D" unique_id=868001660]
 script = ExtResource("1_74tt8")
@@ -73,18 +78,19 @@ stream = ExtResource("3_xgxj4")
 volume_db = -16.0
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=6935850]
+visible = false
 z_index = 2
 offset_right = 1280.0
 offset_bottom = 720.0
 color = Color(0, 0, 0, 1)
 
 [node name="Player" parent="." unique_id=922773309 groups=["player"] instance=ExtResource("1_iaxaw")]
-position = Vector2(384, 504)
+position = Vector2(384, 512)
 collision_layer = 1
 collision_mask = 2
 
 [node name="Rock" parent="." unique_id=1178682023 instance=ExtResource("2_evu7l")]
-position = Vector2(5248, -960)
+position = Vector2(6520, -616)
 angular_damp_val = 8.0
 tether_points = 40
 
@@ -492,5 +498,108 @@ texture = ExtResource("44_dpg4g")
 position = Vector2(26616, -5416)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("49_wpqk5")
+
+[node name="Prompts" type="Node2D" parent="." unique_id=1731685600]
+
+[node name="TextPrompt" parent="Prompts" unique_id=437155660 node_paths=PackedStringArray("InputPrompts") instance=ExtResource("51_cdjx8")]
+position = Vector2(1792, 400)
+scale = Vector2(5, 3)
+InputPrompts = [NodePath("../InputPrompt")]
+
+[node name="InputPrompt" parent="Prompts" unique_id=1274841668 instance=ExtResource("52_4f7jr")]
+offset_left = 1807.9999
+offset_top = 512.0
+offset_right = 1999.9999
+offset_bottom = 576.0
+Title = ""
+Action = "Jump"
+
+[node name="TextPrompt2" parent="Prompts" unique_id=1499484806 node_paths=PackedStringArray("InputPrompts") instance=ExtResource("51_cdjx8")]
+position = Vector2(384, 448)
+scale = Vector2(2, 2)
+InputPrompts = [NodePath("../InputPrompt2")]
+
+[node name="InputPrompt2" parent="Prompts" unique_id=336433187 instance=ExtResource("52_4f7jr")]
+offset_left = 512.0
+offset_top = 576.0
+offset_right = 704.0
+offset_bottom = 640.0
+Title = "WASD, Arrow Keys"
+Action = "Move"
+Icon_kbm = null
+Icon_pad = null
+
+[node name="TextPrompt3" parent="Prompts" unique_id=1689086666 node_paths=PackedStringArray("InputPrompts") instance=ExtResource("51_cdjx8")]
+position = Vector2(2864, 16)
+scale = Vector2(3, 6)
+InputPrompts = [NodePath("../InputPrompt3")]
+
+[node name="InputPrompt3" parent="Prompts" unique_id=353406669 instance=ExtResource("52_4f7jr")]
+offset_left = 2944.0
+offset_top = 128.0
+offset_right = 3136.0
+offset_bottom = 192.0
+Title = "Near Vines"
+Action = "Climb"
+Icon_kbm = ExtResource("53_4f7jr")
+
+[node name="TextPrompt4" parent="Prompts" unique_id=64879207 node_paths=PackedStringArray("InputPrompts") instance=ExtResource("51_cdjx8")]
+position = Vector2(5824, -496)
+scale = Vector2(5, 4)
+InputPrompts = [NodePath("../InputPrompt4"), NodePath("../InputPrompt6")]
+
+[node name="InputPrompt4" parent="Prompts" unique_id=128495627 instance=ExtResource("52_4f7jr")]
+offset_left = 5440.0
+offset_top = -192.0
+offset_right = 5632.0
+offset_bottom = -128.0
+Title = ""
+Action = "Aim"
+Icon_kbm = ExtResource("54_noxqe")
+
+[node name="InputPrompt6" parent="Prompts" unique_id=321091641 instance=ExtResource("52_4f7jr")]
+offset_left = 5632.0
+offset_top = -192.0
+offset_right = 5824.0
+offset_bottom = -128.0
+Title = "Hold -> Release"
+Action = "Throw"
+Icon_kbm = ExtResource("55_komxd")
+
+[node name="TextPrompt5" parent="Prompts" unique_id=476972543 node_paths=PackedStringArray("InputPrompts") instance=ExtResource("51_cdjx8")]
+position = Vector2(13384, -1328)
+scale = Vector2(5, 4)
+InputPrompts = [NodePath("../InputPrompt5"), NodePath("../InputPrompt7")]
+
+[node name="InputPrompt5" parent="Prompts" unique_id=2113663740 instance=ExtResource("52_4f7jr")]
+offset_left = 12872.0
+offset_top = -1216.0
+offset_right = 13064.0
+offset_bottom = -1152.0
+Title = ""
+Action = "Aim"
+Icon_kbm = ExtResource("54_noxqe")
+
+[node name="InputPrompt7" parent="Prompts" unique_id=1350265420 instance=ExtResource("52_4f7jr")]
+offset_left = 12872.0
+offset_top = -1152.0
+offset_right = 13064.0
+offset_bottom = -1088.0
+Title = "Hold -> Release"
+Action = "Throw"
+Icon_kbm = ExtResource("55_komxd")
+
+[node name="TextPrompt6" parent="Prompts" unique_id=417765420 node_paths=PackedStringArray("InputPrompts") instance=ExtResource("51_cdjx8")]
+position = Vector2(13408, -1312)
+scale = Vector2(2.5, 2)
+InputPrompts = [NodePath("../InputPrompt8")]
+
+[node name="InputPrompt8" parent="Prompts" unique_id=1075313360 instance=ExtResource("52_4f7jr")]
+offset_left = 13760.0
+offset_top = -1280.0
+offset_right = 13952.0
+offset_bottom = -1216.0
+Title = "@ Swing Apex"
+Action = "Jump Off"
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

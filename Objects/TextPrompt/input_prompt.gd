@@ -13,7 +13,7 @@ func _ready() -> void:
 	setup()
 
 func setup() -> void:
-	$VBox.offset_transform_scale = Vector2(1,0)
+	$Root.offset_transform_scale = Vector2(1,0)
 	%Title.text = Title
 	%Action.text = Action
 	
@@ -22,8 +22,12 @@ func setup() -> void:
 		%Icon.offset_transform_scale = Vector2(1,1)
 
 func _process(_delta: float) -> void:
-	if Global.usingPad: %Icon.texture = Icon_pad
-	else: %Icon.texture = Icon_kbm
+	if Global.usingPad:
+		if Icon_pad: %Icon.texture = Icon_pad
+		else: %Icon.hide()
+	else:
+		if Icon_kbm: %Icon.texture = Icon_kbm
+		else: %Icon.hide()
 
 var tween : Tween
 func set_state(b: bool) -> void:
@@ -33,6 +37,6 @@ func set_state(b: bool) -> void:
 	tween.set_trans(Tween.TRANS_QUART)
 	tween.set_ease(Tween.EASE_OUT)
 	if b:
-		tween.tween_property($VBox, "offset_transform_scale", Vector2(1,1), 0.5)
+		tween.tween_property($Root, "offset_transform_scale", Vector2(1,1), 0.5)
 	else:
-		tween.tween_property($VBox, "offset_transform_scale", Vector2(1,0), 0.5)
+		tween.tween_property($Root, "offset_transform_scale", Vector2(1,0), 0.5)

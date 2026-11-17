@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://bsfi03jx4xy2n" path="res://Level/Assets/Terrain/lv_terrain_grass_strip0.png" id="4_ut6c3"]
 [ext_resource type="Texture2D" uid="uid://iht371lwk4en" path="res://Level/Assets/Terrain/lv_terrain_grass_strip3.png" id="5_o4ln5"]
 [ext_resource type="Texture2D" uid="uid://mg1nio31tueq" path="res://Level/Assets/Terrain/lv_terrain_grass_end0.png" id="6_xvirt"]
+[ext_resource type="Texture2D" uid="uid://cvksbe6gpwsww" path="res://Level/Assets/Sky/lv_sky_screen2.png" id="9_ut6c3"]
 
 [node name="p2screen_event1" unique_id=390357545 instance=ExtResource("1_l1m3u")]
 clip_children = 1
@@ -22,6 +23,7 @@ modulate = Color(0, 0.41666675, 1, 1)
 [node name="Interact_SitDown" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="0" unique_id=1653561287 instance=ExtResource("2_23rq3")]
 position = Vector2(608, 416)
 data = ExtResource("3_ut6c3")
+go_to_title = false
 
 [node name="Node2D" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="1" unique_id=550144982 instance=ExtResource("3_n88u2")]
 position = Vector2(91, 450)
@@ -103,3 +105,6 @@ texture = ExtResource("6_xvirt")
 position = Vector2(384, 448)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("6_xvirt")
+
+[node name="LvSkyScreen0" parent="Decor_Back" parent_id_path=PackedInt32Array(2127528443) index="0" unique_id=1889887687]
+texture = ExtResource("9_ut6c3")

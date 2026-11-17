@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://mg1nio31tueq" path="res://Level/Assets/Terrain/lv_terrain_grass_end0.png" id="7_ld53v"]
 [ext_resource type="Texture2D" uid="uid://dhfshw1e2d3du" path="res://Level/Assets/Terrain/lv_terrain_grass_strip2.png" id="8_ag73w"]
 [ext_resource type="Texture2D" uid="uid://cgwl2onqwfm2k" path="res://Level/Assets/Terrain/lv_terrain_grass_strip1.png" id="9_ld53v"]
+[ext_resource type="Texture2D" uid="uid://m8edi6j1ioor" path="res://Level/Assets/Sky/lv_sky_screen1.png" id="11_gegfc"]
 
 [node name="ScreenBase" unique_id=390357545 instance=ExtResource("1_srqv0")]
 
@@ -140,3 +141,6 @@ texture = ExtResource("8_ag73w")
 position = Vector2(1040, 264)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("9_ld53v")
+
+[node name="LvSkyScreen0" parent="Decor_Back" parent_id_path=PackedInt32Array(2127528443) index="0" unique_id=1889887687]
+texture = ExtResource("11_gegfc")

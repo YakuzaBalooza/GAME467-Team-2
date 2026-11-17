@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://di00agw07c2fa" path="res://Objects/Jumppad/jump_pad.tscn" id="3_d1qdi"]
 [ext_resource type="Texture2D" uid="uid://boyb5t2qmqlbf" path="res://Level/Assets/Terrain/lv_terrain_grass_strip0_dry.png" id="4_d1qdi"]
 [ext_resource type="Texture2D" uid="uid://bg4yhrcy2s3qd" path="res://Level/Assets/Terrain/lv_terrain_grass_end0_dry.png" id="5_morwq"]
+[ext_resource type="Texture2D" uid="uid://bkch0sieh2p7m" path="res://Level/Assets/Sky/lv_sky_rock.png" id="6_morwq"]
 
 [node name="ScreenBase" unique_id=390357545 instance=ExtResource("1_5k3qq")]
 
@@ -64,3 +65,6 @@ z_index = 1
 position = Vector2(576, 120)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("5_morwq")
+
+[node name="LvSkyScreen0" parent="Decor_Back" parent_id_path=PackedInt32Array(2127528443) index="0" unique_id=1889887687]
+texture = ExtResource("6_morwq")

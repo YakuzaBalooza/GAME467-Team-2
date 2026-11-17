@@ -16,15 +16,15 @@ func exit() -> void:
 
 ##Logic for each in-game frame when in this State.
 ##Return a State reference to automatically change States, else return null.
-func process_frame(delta: float) -> State:
+func process_frame(_delta: float) -> State:
 	return null
 
 ##Logic for each physics frame when in this State. Physics frames occur a fixed number of times every second.
 ##Return a State reference to automatically change States, else return null.
-func process_physics(delta: float) -> State:
+func process_physics(_delta: float) -> State:
 	return null
 
 ##Logic for input events when in this State. You can use "Input.[such and such]" if desired here.
 ##Return a State reference to automatically change States, else return null.
-func process_input(event: InputEvent) -> State:
+func process_input(_event: InputEvent) -> State:
 	return null

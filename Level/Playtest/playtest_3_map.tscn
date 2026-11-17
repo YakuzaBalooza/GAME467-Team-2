@@ -234,56 +234,24 @@ texture = ExtResource("35_oky3u")
 position = Vector2(25616, -5648)
 texture = ExtResource("35_oky3u")
 
-[node name="LvTerrainRockwallBg3" type="Sprite2D" parent="RockBg" unique_id=2110486831]
-position = Vector2(25832, -5640)
-texture = ExtResource("35_oky3u")
-
-[node name="LvTerrainRockwallBg4" type="Sprite2D" parent="RockBg" unique_id=23654278]
-position = Vector2(26064, -5752)
-texture = ExtResource("35_oky3u")
-
-[node name="LvTerrainRockwallBg5" type="Sprite2D" parent="RockBg" unique_id=385097414]
-position = Vector2(26272, -5720)
-texture = ExtResource("35_oky3u")
-
-[node name="LvTerrainRockwallBg6" type="Sprite2D" parent="RockBg" unique_id=1182289854]
-position = Vector2(26504, -5752)
-texture = ExtResource("35_oky3u")
-
-[node name="LvTerrainRockwallBg7" type="Sprite2D" parent="RockBg" unique_id=1404021380]
-position = Vector2(26720, -5720)
-texture = ExtResource("35_oky3u")
-
-[node name="LvTerrainRockwallBg8" type="Sprite2D" parent="RockBg" unique_id=169480611]
-position = Vector2(26672, -5560)
-texture = ExtResource("35_oky3u")
-
-[node name="LvTerrainRockwallBg9" type="Sprite2D" parent="RockBg" unique_id=1893854841]
-position = Vector2(26464, -5528)
-texture = ExtResource("35_oky3u")
-
-[node name="LvTerrainRockwallBg10" type="Sprite2D" parent="RockBg" unique_id=2003342628]
-position = Vector2(26240, -5504)
-texture = ExtResource("35_oky3u")
-
-[node name="LvTerrainRockwallBg11" type="Sprite2D" parent="RockBg" unique_id=1606362923]
-position = Vector2(26016, -5536)
-texture = ExtResource("35_oky3u")
-
 [node name="LvTerrainRockwallBg12" type="Sprite2D" parent="RockBg" unique_id=1231295564]
-position = Vector2(20336, -4800)
+position = Vector2(20296, -4800)
 texture = ExtResource("35_oky3u")
 
 [node name="LvTerrainRockwallBg13" type="Sprite2D" parent="RockBg" unique_id=504591168]
-position = Vector2(20104, -2344)
+position = Vector2(20176, -2336)
 texture = ExtResource("35_oky3u")
 
 [node name="LvTerrainRockwallBg14" type="Sprite2D" parent="RockBg" unique_id=917478030]
 position = Vector2(19872, -2328)
 texture = ExtResource("35_oky3u")
 
+[node name="LvTerrainRockwallBg33" type="Sprite2D" parent="RockBg" unique_id=1501024471]
+position = Vector2(20008, -2352)
+texture = ExtResource("35_oky3u")
+
 [node name="LvTerrainRockwallBg15" type="Sprite2D" parent="RockBg" unique_id=1234221728]
-position = Vector2(19408, -2352)
+position = Vector2(19448, -2344)
 texture = ExtResource("35_oky3u")
 
 [node name="LvTerrainRockwallBg16" type="Sprite2D" parent="RockBg" unique_id=1140969194]
@@ -291,63 +259,43 @@ position = Vector2(19648, -2336)
 texture = ExtResource("35_oky3u")
 
 [node name="LvTerrainRockwallBg17" type="Sprite2D" parent="RockBg" unique_id=2045167919]
-position = Vector2(20096, -2792)
+position = Vector2(20176, -2792)
 texture = ExtResource("35_oky3u")
 
 [node name="LvTerrainRockwallBg18" type="Sprite2D" parent="RockBg" unique_id=1455680016]
-position = Vector2(19864, -2776)
+position = Vector2(19968, -2784)
 texture = ExtResource("35_oky3u")
 
 [node name="LvTerrainRockwallBg19" type="Sprite2D" parent="RockBg" unique_id=1834117160]
-position = Vector2(19640, -2784)
+position = Vector2(19752, -2784)
 texture = ExtResource("35_oky3u")
 
-[node name="LvTerrainRockwallBg20" type="Sprite2D" parent="RockBg" unique_id=1899447443]
-position = Vector2(20104, -3248)
-texture = ExtResource("35_oky3u")
-
-[node name="LvTerrainRockwallBg21" type="Sprite2D" parent="RockBg" unique_id=762051014]
-position = Vector2(19872, -3232)
-texture = ExtResource("35_oky3u")
-
-[node name="LvTerrainRockwallBg22" type="Sprite2D" parent="RockBg" unique_id=1592791159]
-position = Vector2(19648, -3240)
-texture = ExtResource("35_oky3u")
-
-[node name="LvTerrainRockwallBg23" type="Sprite2D" parent="RockBg" unique_id=2138881130]
-position = Vector2(20112, -3720)
-texture = ExtResource("35_oky3u")
-
-[node name="LvTerrainRockwallBg24" type="Sprite2D" parent="RockBg" unique_id=239373109]
-position = Vector2(19880, -3704)
-texture = ExtResource("35_oky3u")
-
-[node name="LvTerrainRockwallBg25" type="Sprite2D" parent="RockBg" unique_id=554856969]
-position = Vector2(19656, -3712)
-texture = ExtResource("35_oky3u")
-
-[node name="LvTerrainRockwallBg26" type="Sprite2D" parent="RockBg" unique_id=1168329989]
-position = Vector2(20104, -4208)
-texture = ExtResource("35_oky3u")
-
-[node name="LvTerrainRockwallBg27" type="Sprite2D" parent="RockBg" unique_id=237448791]
-position = Vector2(19872, -4192)
-texture = ExtResource("35_oky3u")
-
-[node name="LvTerrainRockwallBg28" type="Sprite2D" parent="RockBg" unique_id=1763568586]
-position = Vector2(19648, -4200)
+[node name="LvTerrainRockwallBg32" type="Sprite2D" parent="RockBg" unique_id=1780913363]
+position = Vector2(19568, -2784)
 texture = ExtResource("35_oky3u")
 
 [node name="LvTerrainRockwallBg29" type="Sprite2D" parent="RockBg" unique_id=495682167]
-position = Vector2(20120, -4696)
+position = Vector2(20088, -4832)
 texture = ExtResource("35_oky3u")
 
 [node name="LvTerrainRockwallBg30" type="Sprite2D" parent="RockBg" unique_id=709322087]
-position = Vector2(19888, -4680)
+position = Vector2(19888, -4816)
 texture = ExtResource("35_oky3u")
 
 [node name="LvTerrainRockwallBg31" type="Sprite2D" parent="RockBg" unique_id=2084698722]
-position = Vector2(19664, -4688)
+position = Vector2(19664, -4824)
+texture = ExtResource("35_oky3u")
+
+[node name="LvTerrainRockwallBg28" type="Sprite2D" parent="RockBg" unique_id=1763568586]
+position = Vector2(19648, -4336)
+texture = ExtResource("35_oky3u")
+
+[node name="LvTerrainRockwallBg27" type="Sprite2D" parent="RockBg" unique_id=237448791]
+position = Vector2(19872, -4328)
+texture = ExtResource("35_oky3u")
+
+[node name="LvTerrainRockwallBg26" type="Sprite2D" parent="RockBg" unique_id=1168329989]
+position = Vector2(20104, -4344)
 texture = ExtResource("35_oky3u")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=311193007 node_paths=PackedStringArray("rock")]

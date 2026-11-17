@@ -19,7 +19,6 @@ config/icon="res://icon.svg"
 
 Global="*uid://c77vubtcgqqyj"
 DialogueMain="*uid://qgatnu54ek3q"
-Events="*uid://de86fwql0yib8"
 Transition="*uid://3nmfeyt83rpm"
 SfxMgr="*uid://kfhbj5nlqs0e"
 

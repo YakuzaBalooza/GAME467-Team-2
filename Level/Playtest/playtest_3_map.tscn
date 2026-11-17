@@ -78,7 +78,6 @@ stream = ExtResource("3_xgxj4")
 volume_db = -16.0
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=6935850]
-visible = false
 z_index = 2
 offset_right = 1280.0
 offset_bottom = 720.0

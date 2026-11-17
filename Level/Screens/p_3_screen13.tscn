@@ -18,6 +18,11 @@ position = Vector2(608, 512)
 tile_map_data = PackedByteArray("AAD//wAAAQASAAUAAAAAAAAAAQATAAUAAAABAAAAAQATAAUAAAACAAAAAQATAAUAAAADAAAAAQATAAUAAAAEAAAAAQATAAUAAAAFAAAAAQATAAUAAAAGAAAAAQATAAUAAAAHAAAAAQATAAUAAAAIAAAAAQATAAUAAAA=")
 tile_set = ExtResource("2_qd7rw")
 
+[node name="TileMapLayer2" type="TileMapLayer" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="1" unique_id=1621177560]
+position = Vector2(608, 640)
+tile_map_data = PackedByteArray("AAD//wAAAQASAAUAAAAAAAAAAQATAAUAAAABAAAAAQATAAUAAAACAAAAAQATAAUAAAADAAAAAQATAAUAAAAEAAAAAQATAAUAAAAFAAAAAQATAAUAAAAGAAAAAQATAAUAAAAHAAAAAQATAAUAAAAIAAAAAQATAAUAAAA=")
+tile_set = ExtResource("2_qd7rw")
+
 [node name="LvTerrainGrassStrip3" type="Sprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="0" unique_id=662982468]
 position = Vector2(960, 440)
 scale = Vector2(0.5, 0.5)

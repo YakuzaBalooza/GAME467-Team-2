@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://egtetptlovx" path="res://UI/Dialogue/Portrait/ui_chat_lief_00.png" id="2_arv8v"]
 [ext_resource type="Texture2D" uid="uid://ciy4v7exac4la" path="res://UI/Dialogue/Portrait/ui_chat_lief_05.png" id="2_kl1l8"]
 [ext_resource type="Texture2D" uid="uid://b0ihwyp3voq2l" path="res://UI/Dialogue/Portrait/ui_chat_lief_04.png" id="3_kvj53"]
+[ext_resource type="Texture2D" uid="uid://c5wwhavw8ldfs" path="res://UI/Dialogue/Portrait/ui_chat_rock_00.png" id="4_kvj53"]
 [ext_resource type="Texture2D" uid="uid://b5f63vq20sqrp" path="res://UI/Dialogue/Portrait/ui_chat_lief_01.png" id="4_sidbo"]
 [ext_resource type="Script" uid="uid://daqld867c2jdh" path="res://System/Data/Dialogue/dialogue_data.gd" id="4_stymu"]
 [ext_resource type="Texture2D" uid="uid://cm1y3dan03raa" path="res://UI/Dialogue/Portrait/ui_chat_lief_06.png" id="6_ujybe"]
@@ -87,6 +88,7 @@ metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 script = ExtResource("1_ku82s")
 Text = "That was rude."
 Speaker = "Rock"
+Portrait = ExtResource("4_kvj53")
 TypewriterTime = 0.75
 TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
@@ -103,6 +105,7 @@ metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 script = ExtResource("1_ku82s")
 Text = "Quit acting as if you’ve never seen a talking rock before."
 Speaker = "Rock"
+Portrait = ExtResource("4_kvj53")
 TypewriterTime = 2.0
 TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
@@ -118,6 +121,7 @@ metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 script = ExtResource("1_ku82s")
 Text = "Well, enough jabbering and leave me here. I was enjoying my nap."
 Speaker = "Rock"
+Portrait = ExtResource("4_kvj53")
 TypewriterTime = 2.5
 TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
@@ -133,6 +137,7 @@ metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 script = ExtResource("1_ku82s")
 Text = "Not my name. And I don’t know, kid, just scram."
 Speaker = "Rock"
+Portrait = ExtResource("4_kvj53")
 TypewriterTime = 1.5
 TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
@@ -148,6 +153,7 @@ metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 script = ExtResource("1_ku82s")
 Text = "..."
 Speaker = "Rock"
+Portrait = ExtResource("4_kvj53")
 TypewriterTime = 0.5
 TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
@@ -156,6 +162,7 @@ metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 script = ExtResource("1_ku82s")
 Text = "Great question... don’t know either."
 Speaker = "Rock"
+Portrait = ExtResource("4_kvj53")
 TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
@@ -178,6 +185,7 @@ metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 script = ExtResource("1_ku82s")
 Text = "Ugh, you’re not going to leave me be, are you, kid? "
 Speaker = "Rock"
+Portrait = ExtResource("4_kvj53")
 TypewriterTime = 2.0
 TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"

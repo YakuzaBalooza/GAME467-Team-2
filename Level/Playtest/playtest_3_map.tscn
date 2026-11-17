@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bi2320vc315f1" path="res://Objects/Rock/rock.tscn" id="2_evu7l"]
 [ext_resource type="Resource" uid="uid://cqun8djv1qnwn" path="res://UI/Dialogue/Data/dialogue_event_intro.tres" id="2_hku7x"]
 [ext_resource type="PackedScene" uid="uid://bn0512j80cgk" path="res://Objects/Camera/game_camera.tscn" id="3_phvte"]
+[ext_resource type="AudioStream" uid="uid://cpk0gy48l1rbn" path="res://Level/Assets/mw.ogg" id="3_xgxj4"]
 [ext_resource type="PackedScene" uid="uid://csynbyriwy5o" path="res://Level/Screens/p_2_screen_start.tscn" id="4_ku1ge"]
 [ext_resource type="PackedScene" uid="uid://cb1pbqnt7wbv0" path="res://Level/Screens/p_2_screen_jump1.tscn" id="5_o6c6k"]
 [ext_resource type="PackedScene" uid="uid://dgpkqqq4b24ux" path="res://Level/Screens/p_2_screen_jump2.tscn" id="6_74tt8"]
@@ -67,8 +68,11 @@ script = ExtResource("1_74tt8")
 data_intro = ExtResource("2_hku7x")
 metadata/_edit_vertical_guides_ = [-896.0]
 
+[node name="Mw" type="AudioStreamPlayer" parent="." unique_id=1129143823]
+stream = ExtResource("3_xgxj4")
+volume_db = -16.0
+
 [node name="ColorRect" type="ColorRect" parent="." unique_id=6935850]
-visible = false
 z_index = 2
 offset_right = 1280.0
 offset_bottom = 720.0

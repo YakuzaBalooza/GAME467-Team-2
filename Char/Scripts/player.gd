@@ -57,10 +57,17 @@ func _process(delta: float) -> void:
 	else:
 		%Sprite2D.speed_scale = 1.0
 
+var do_sound : bool = false
 func _physics_process(delta: float) -> void:
 	state_machine.process_physics(delta)
 	if on_jumppad and velocity.y > 0.0:
 		on_jumppad = false
+	
+	if is_on_floor() and do_sound:
+		SfxMgr.play_sound(FootstepGrass.pick_random(), 0.5, 1.0)
+		do_sound = false
+	elif !is_on_floor() and !do_sound:
+		do_sound = true
 
 func _unhandled_input(event: InputEvent) -> void:
 	state_machine.process_input(event)

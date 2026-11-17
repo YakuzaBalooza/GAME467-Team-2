@@ -9,5 +9,12 @@ func _ready() -> void:
 	await DialogueMain.on_finished
 	var tween := create_tween()
 	tween.tween_property($ColorRect, "modulate", Color(1.0, 1.0, 1.0, 0.0), 0.5)
+	fade_music_in()
 	await tween.finished
 	$Player.state_machine.change_state($Player.StateNormal)
+
+func fade_music_in() -> void:
+	var music := create_tween()
+	$Mw.volume_linear = 0.0
+	music.tween_property($Mw, "volume_linear", 0.2, 1.0)
+	$Mw.play()

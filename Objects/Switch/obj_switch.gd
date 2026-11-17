@@ -22,6 +22,7 @@ func _ready() -> void:
 		update_obj_state()
 	else:
 		$Root.modulate = Color.AQUA
+	$Float.play("Float")
 
 var hit_squish : Tween
 func hit() -> void:

@@ -40,6 +40,15 @@
 [ext_resource type="TileSet" uid="uid://bejkgttbgc6k" path="res://Level/Assets/lv_tileset_dirt.tres" id="37_k1d1f"]
 [ext_resource type="Script" uid="uid://ehyj1cdqvp35" path="res://Level/Playtest/area_2d.gd" id="39_3i1ue"]
 [ext_resource type="Resource" uid="uid://c8ahxxoebd4nh" path="res://UI/Dialogue/Data/dialogue_event_get.tres" id="40_k1d1f"]
+[ext_resource type="Texture2D" uid="uid://mfe0bjvejh0o" path="res://Level/Assets/Decor/Tree/tree_0_1.png" id="41_vrdnq"]
+[ext_resource type="Texture2D" uid="uid://by3ukacq8c3fk" path="res://Level/Assets/Decor/Tree/tree_0_2.png" id="42_mdyoc"]
+[ext_resource type="Texture2D" uid="uid://bjrnh5ahvv1p5" path="res://Level/Assets/Decor/Tree/tree_0_0.png" id="42_r6tqg"]
+[ext_resource type="Texture2D" uid="uid://di02wd0d88rab" path="res://Level/Assets/Decor/Mushroom/mush_0_1.png" id="44_dpg4g"]
+[ext_resource type="Texture2D" uid="uid://28cvt6vya3s0" path="res://Level/Assets/Decor/Mushroom/mush_0_0.png" id="44_mdyoc"]
+[ext_resource type="Texture2D" uid="uid://bhl34ypadcoor" path="res://Level/Assets/Decor/Mushroom/mush_0_5.png" id="45_x2y1f"]
+[ext_resource type="Texture2D" uid="uid://o3v3r8laqsg7" path="res://Level/Assets/Decor/Mushroom/mush_0_6.png" id="46_iro46"]
+[ext_resource type="Texture2D" uid="uid://bmkfn6t1m02se" path="res://Level/Assets/Decor/Mushroom/mush_0_7.png" id="47_x2y1f"]
+[ext_resource type="Texture2D" uid="uid://duusfre5f1dnh" path="res://Level/Assets/Decor/Mushroom/mush_0_4.png" id="49_wpqk5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2bo0h"]
 size = Vector2(65, 721)
@@ -59,6 +68,7 @@ data_intro = ExtResource("2_hku7x")
 metadata/_edit_vertical_guides_ = [-896.0]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=6935850]
+visible = false
 z_index = 2
 offset_right = 1280.0
 offset_bottom = 720.0
@@ -307,5 +317,176 @@ data = ExtResource("40_k1d1f")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1037254320]
 position = Vector2(0, -136)
 shape = SubResource("RectangleShape2D_3ivh0")
+
+[node name="Decor" type="Node2D" parent="." unique_id=1202940719]
+z_index = -4
+
+[node name="Tree00" type="Sprite2D" parent="Decor" unique_id=1219804714]
+position = Vector2(224, 328)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("41_vrdnq")
+
+[node name="Tree03" type="Sprite2D" parent="Decor" unique_id=859531647]
+position = Vector2(1744.0001, 264)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("41_vrdnq")
+
+[node name="Tree04" type="Sprite2D" parent="Decor" unique_id=1270271229]
+position = Vector2(2120, 216.00002)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("41_vrdnq")
+flip_h = true
+
+[node name="Tree05" type="Sprite2D" parent="Decor" unique_id=1358922825]
+position = Vector2(3088, -136.00002)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("42_mdyoc")
+
+[node name="Tree06" type="Sprite2D" parent="Decor" unique_id=941429417]
+position = Vector2(4152, -415.99997)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("42_r6tqg")
+flip_h = true
+
+[node name="Tree07" type="Sprite2D" parent="Decor" unique_id=1573859564]
+position = Vector2(4736, -448.00003)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("41_vrdnq")
+
+[node name="Tree08" type="Sprite2D" parent="Decor" unique_id=1449626723]
+position = Vector2(5904, -472.00003)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("41_vrdnq")
+
+[node name="Tree09" type="Sprite2D" parent="Decor" unique_id=515928891]
+position = Vector2(5440.0005, -480.00006)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("41_vrdnq")
+
+[node name="Tree10" type="Sprite2D" parent="Decor" unique_id=344363690]
+position = Vector2(7072, -680)
+texture = ExtResource("42_r6tqg")
+
+[node name="Tree11" type="Sprite2D" parent="Decor" unique_id=1685198668]
+position = Vector2(8712, -976)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("42_r6tqg")
+flip_h = true
+
+[node name="Tree13" type="Sprite2D" parent="Decor" unique_id=2050894111]
+position = Vector2(9184, -976)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("41_vrdnq")
+
+[node name="Tree14" type="Sprite2D" parent="Decor" unique_id=278012147]
+position = Vector2(10480, -1320)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("41_vrdnq")
+
+[node name="Tree16" type="Sprite2D" parent="Decor" unique_id=680988527]
+position = Vector2(12248, -1400)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("42_mdyoc")
+flip_h = true
+
+[node name="Tree17" type="Sprite2D" parent="Decor" unique_id=880638329]
+position = Vector2(14448, -1704)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("42_r6tqg")
+flip_h = true
+
+[node name="Tree18" type="Sprite2D" parent="Decor" unique_id=777441489]
+position = Vector2(16048, -2008)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("41_vrdnq")
+flip_h = true
+
+[node name="Tree19" type="Sprite2D" parent="Decor" unique_id=1181155701]
+position = Vector2(18904, -2352)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("41_vrdnq")
+flip_h = true
+
+[node name="Tree02" type="Sprite2D" parent="Decor" unique_id=154670718]
+position = Vector2(1016, 288)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("41_vrdnq")
+
+[node name="Tree01" type="Sprite2D" parent="Decor" unique_id=326906901]
+position = Vector2(616, 272)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("42_r6tqg")
+
+[node name="Mush00" type="Sprite2D" parent="Decor" unique_id=573079818]
+position = Vector2(18272, -2352)
+texture = ExtResource("44_dpg4g")
+
+[node name="Mush01" type="Sprite2D" parent="Decor" unique_id=1842262050]
+position = Vector2(17080, -1872)
+texture = ExtResource("45_x2y1f")
+
+[node name="Mush02" type="Sprite2D" parent="Decor" unique_id=647107397]
+position = Vector2(15496, -2056)
+texture = ExtResource("46_iro46")
+
+[node name="Mush03" type="Sprite2D" parent="Decor" unique_id=674246769]
+position = Vector2(13344, -1344)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("47_x2y1f")
+
+[node name="Mush04" type="Sprite2D" parent="Decor" unique_id=579483969]
+position = Vector2(21632, -4776)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("44_dpg4g")
+
+[node name="Mush05" type="Sprite2D" parent="Decor" unique_id=1396362911]
+position = Vector2(20760, -4784)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("44_mdyoc")
+
+[node name="Mush06" type="Sprite2D" parent="Decor" unique_id=1170270870]
+position = Vector2(22712, -5040)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("49_wpqk5")
+
+[node name="Mush07" type="Sprite2D" parent="Decor" unique_id=1405814827]
+position = Vector2(24552, -5512)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("44_dpg4g")
+
+[node name="Mush08" type="Sprite2D" parent="Decor" unique_id=1338178829]
+position = Vector2(25224, -5624)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("44_mdyoc")
+
+[node name="Mush09" type="Sprite2D" parent="Decor" unique_id=638342167]
+position = Vector2(25880, -5488)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("44_mdyoc")
+
+[node name="Mush10" type="Sprite2D" parent="Decor" unique_id=1803417781]
+position = Vector2(26056, -5424)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("44_dpg4g")
+
+[node name="Mush11" type="Sprite2D" parent="Decor" unique_id=844808796]
+position = Vector2(26184, -5416)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("46_iro46")
+
+[node name="Mush12" type="Sprite2D" parent="Decor" unique_id=1710054433]
+position = Vector2(26328, -5424)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("44_mdyoc")
+
+[node name="Mush13" type="Sprite2D" parent="Decor" unique_id=2105815782]
+position = Vector2(26472, -5400)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("44_dpg4g")
+
+[node name="Mush14" type="Sprite2D" parent="Decor" unique_id=519907605]
+position = Vector2(26616, -5416)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("49_wpqk5")
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

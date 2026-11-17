@@ -39,8 +39,8 @@ start_marker = NodePath("../Marker2D")
 end_marker = NodePath("../Marker2D2")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Objects/MovingPlat" index="0" unique_id=2145644882]
-position = Vector2(-2, -1)
-tile_map_data = PackedByteArray("AAD//wAAAQASAAUAAAAAAAAAAQATAAUAAAABAAAAAQATAAUAAAACAAAAAQATAAUAAAADAAAAAQATAAUAAAA=")
+position = Vector2(22, -1)
+tile_map_data = PackedByteArray("AAAAAAAAAQATAAUAAAABAAAAAQATAAUAAAACAAAAAQATAAUAAAADAAAAAQATAAUAAAD//wAAAQASAAUAAAA=")
 tile_set = ExtResource("5_1k1gb")
 
 [node name="Marker2D2" type="Marker2D" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="4" unique_id=28354439]
@@ -56,7 +56,7 @@ start_marker = NodePath("../Marker2D3")
 end_marker = NodePath("../Marker2D4")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Objects/MovingPlat2" index="0" unique_id=1099936354]
-position = Vector2(0, -3)
+position = Vector2(24, -11)
 tile_map_data = PackedByteArray("AAD//wAAAQASAAUAAAAAAAAAAQATAAUAAAABAAAAAQATAAUAAAACAAAAAQATAAUAAAADAAAAAQATAAUAAAA=")
 tile_set = ExtResource("5_1k1gb")
 

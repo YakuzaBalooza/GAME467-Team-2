@@ -36,23 +36,19 @@ position = Vector2(1082, 384)
 start_marker = NodePath("../Plat2s")
 end_marker = NodePath("../Plat2e")
 
-[node name="TileMapLayer" type="TileMapLayer" parent="Objects/Plat2" index="0" unique_id=674594487]
-tile_map_data = PackedByteArray("AAD//wAAAQASAAUAAAAAAAAAAQATAAUAAAABAAAAAQATAAUAAAACAAAAAQATAAUAAAADAAAAAQATAAUAAAAEAAAAAQATAAUAAAA=")
-tile_set = ExtResource("4_8lbdm")
-
-[node name="Plat3" parent="Objects/Plat2" index="1" unique_id=2018436639 node_paths=PackedStringArray("start_marker", "end_marker") instance=ExtResource("3_knrxg")]
+[node name="Plat3" parent="Objects/Plat2" index="0" unique_id=2018436639 node_paths=PackedStringArray("start_marker", "end_marker") instance=ExtResource("3_knrxg")]
 z_index = -1
 start_marker = NodePath("../Plat3s")
 end_marker = NodePath("../Plat3e")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Objects/Plat2/Plat3" index="0" unique_id=1863967649]
 z_index = -1
-tile_map_data = PackedByteArray("AAD//wAAAQASAAUAAAAAAAAAAQATAAUAAAABAAAAAQATAAUAAAACAAAAAQATAAUAAAADAAAAAQATAAUAAAAEAAAAAQATAAUAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAQASAAUAAAABAAAAAQATAAUAAAACAAAAAQATAAUAAAADAAAAAQATAAUAAAAEAAAAAQATAAUAAAAFAAAAAQATAAUAAAAGAAAAAQATAAUAAAAHAAAAAQATAAUAAAAIAAAAAQATAAUAAAAJAAAAAQATAAUAAAAKAAAAAQATAAUAAAA=")
 tile_set = ExtResource("4_8lbdm")
 
-[node name="Plat3s" type="Marker2D" parent="Objects/Plat2" index="2" unique_id=1181831064]
+[node name="Plat3s" type="Marker2D" parent="Objects/Plat2" index="1" unique_id=1181831064]
 
-[node name="Plat3e" type="Marker2D" parent="Objects/Plat2" index="3" unique_id=1029367295]
+[node name="Plat3e" type="Marker2D" parent="Objects/Plat2" index="2" unique_id=1029367295]
 position = Vector2(-176, 0)
 
 [node name="Plat2s" type="Marker2D" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="3" unique_id=425566614]

@@ -31,7 +31,7 @@ start_marker = NodePath("../Plat1s")
 end_marker = NodePath("../Plat1e")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Objects/Plat1" index="0" unique_id=489004580]
-tile_map_data = PackedByteArray("AAD//wAAAQASAAUAAAAAAAAAAQATAAUAAAABAAAAAQATAAUAAAACAAAAAQATAAUAAAADAAAAAQATAAUAAAAEAAAAAQATAAUAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAQASAAUAAAABAAAAAQATAAUAAAACAAAAAQATAAUAAAADAAAAAQATAAUAAAAEAAAAAQATAAUAAAA=")
 tile_set = ExtResource("2_csp8e")
 
 [node name="Plat1s" type="Marker2D" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="2" unique_id=204017646]

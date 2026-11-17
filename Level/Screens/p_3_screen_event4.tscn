@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bhnsqsgjfcoef" path="res://Level/Screens/screen_base.tscn" id="1_31nm1"]
 [ext_resource type="PackedScene" uid="uid://ihsmpigx5rdn" path="res://Objects/Interactable/interact_sit_down.tscn" id="2_15768"]
-[ext_resource type="Resource" uid="uid://c288myf7g588y" path="res://UI/Dialogue/Data/dialogue_event_argue.tres" id="3_lgjhr"]
+[ext_resource type="Resource" uid="uid://dilw6hlr7t28l" path="res://UI/Dialogue/Data/dialogue_event_end.tres" id="3_31nm1"]
 [ext_resource type="PackedScene" uid="uid://d32fdsyigwphv" path="res://Level/Test/Dialogue/dialogue_collider.tscn" id="4_yp2dq"]
 [ext_resource type="PackedScene" uid="uid://cw3p6x4f13uwy" path="res://Objects/Growth/obj_growth_trigger.tscn" id="5_u25sr"]
 [ext_resource type="Texture2D" uid="uid://bsfi03jx4xy2n" path="res://Level/Assets/Terrain/lv_terrain_grass_strip0.png" id="6_uytg8"]
@@ -21,7 +21,7 @@ modulate = Color(0, 0.41666675, 1, 1)
 
 [node name="Interact_SitDown" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="0" unique_id=1653561287 instance=ExtResource("2_15768")]
 position = Vector2(608, 416)
-data = ExtResource("3_lgjhr")
+data = ExtResource("3_31nm1")
 
 [node name="Node2D" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="1" unique_id=550144982 instance=ExtResource("4_yp2dq")]
 position = Vector2(91, 450)

@@ -239,17 +239,19 @@ func _process(_delta: float) -> void:
 	
 	if not held or not is_aiming:
 		return
-
+	
 	var pos: Vector2 = global_position
 	var vel: Vector2 = _get_aim_direction(_delta) * (throw_speed * (1 - (growth_sub * Global.player.rock_growth)))
 	var gravity: Vector2 = ProjectSettings.get_setting("physics/2d/default_gravity_vector") * ProjectSettings.get_setting("physics/2d/default_gravity") * gravity_scale
 	var dt := 1.0 / 60.0
-
+	
 	for i in 60:
 		trajectory.add_point(pos)
 		vel += gravity * dt
 		vel *= clampf(1.0 - linear_damp * dt, 0.0, 1.0)
 		pos += vel * dt
+	
+	scale = scale * (1 + (growth_sub * 0.5 * Global.player.rock_growth))
 
 func _flash_switch_label() -> void:
 	if not switch_label:

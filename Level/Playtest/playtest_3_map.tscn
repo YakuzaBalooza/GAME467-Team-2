@@ -55,6 +55,7 @@
 [ext_resource type="Texture2D" uid="uid://bqqyc8ky0nw0q" path="res://UI/Common/Input/keyboard_w.png" id="53_4f7jr"]
 [ext_resource type="Texture2D" uid="uid://b7kmgdx1o36ea" path="res://UI/Common/Input/mouse_move.png" id="54_noxqe"]
 [ext_resource type="Texture2D" uid="uid://do846ewlf21pu" path="res://UI/Common/Input/mouse_left.png" id="55_komxd"]
+[ext_resource type="Texture2D" uid="uid://bjmodjdn0escx" path="res://UI/Common/Input/keyboard_q.png" id="56_komxd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2bo0h"]
 size = Vector2(65, 721)
@@ -564,6 +565,15 @@ offset_bottom = -128.0
 Title = "Hold -> Release"
 Action = "Throw"
 Icon_kbm = ExtResource("55_komxd")
+
+[node name="InputPrompt9" parent="Prompts" unique_id=645152017 instance=ExtResource("52_4f7jr")]
+offset_left = 5824.0
+offset_top = -192.0
+offset_right = 6016.0
+offset_bottom = -128.0
+Title = ""
+Action = "Recall Rock"
+Icon_kbm = ExtResource("56_komxd")
 
 [node name="TextPrompt5" parent="Prompts" unique_id=476972543 node_paths=PackedStringArray("InputPrompts") instance=ExtResource("51_cdjx8")]
 position = Vector2(13384, -1328)

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cba3s4y4dssmo"
-path="res://.godot/imported/pngaaa.com-4720884.png-06a20d62a2e454007c3d3b847ed416ed.ctex"
+uid="uid://bjmodjdn0escx"
+path="res://.godot/imported/keyboard_q.png-b56ba6acdeda82f8ea41e61bbc9120cf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://UI/Controller button prompts/pngaaa.com-4720884.png"
-dest_files=["res://.godot/imported/pngaaa.com-4720884.png-06a20d62a2e454007c3d3b847ed416ed.ctex"]
+source_file="res://UI/Common/Input/keyboard_q.png"
+dest_files=["res://.godot/imported/keyboard_q.png-b56ba6acdeda82f8ea41e61bbc9120cf.ctex"]
 
 [params]
 

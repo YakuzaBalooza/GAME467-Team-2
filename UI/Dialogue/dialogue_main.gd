@@ -39,8 +39,9 @@ func update() -> void:
 	%Text.text = get_cur_step().Text
 	%TextCenter.text = %Text.text
 	%Text.modulate = get_cur_step().TextColor
+	%Text.modulate.v += 0.5
 	%TextCenter.modulate = %Text.modulate
-	%Speaker.modulate = %Text.modulate
+	%Speaker.modulate = get_cur_step().TextColor
 	%Speaker.text = get_cur_step().Speaker
 	%ChangeDelay.wait_time = get_cur_step().BoxDuration
 	%Arrow.hide()
@@ -61,7 +62,7 @@ func update() -> void:
 
 func _input(_event: InputEvent) -> void:
 	if active:
-		if Input.is_action_just_pressed("Jump"):
+		if Input.is_action_just_pressed("Jump") or Input.is_action_just_pressed("Throw"):
 			if type_tween:
 				type_tween.kill()
 				type_tween = null

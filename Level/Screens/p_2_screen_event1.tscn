@@ -20,6 +20,7 @@ modulate = Color(0, 0.41666675, 1, 1)
 
 [node name="Interact_SitDown" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="0" unique_id=1653561287 instance=ExtResource("2_mct1u")]
 position = Vector2(608, 416)
+go_to_title = false
 
 [node name="Node2D" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="1" unique_id=550144982 instance=ExtResource("3_2cs88")]
 position = Vector2(91, 450)

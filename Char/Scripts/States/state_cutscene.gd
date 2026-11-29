@@ -2,7 +2,7 @@ extends State
 ##The Cutscene state is for any time the player should not do anything, like during dialogue.
 
 func enter() -> void:
-	pass #Pass to bypass inherit animation logic, since Normal handles multiple states itself.
+	parent.velocity = Vector2.ZERO
 
 func process_physics(delta: float) -> State:
 	if !parent.is_on_floor():

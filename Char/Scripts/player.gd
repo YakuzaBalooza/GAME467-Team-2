@@ -74,12 +74,12 @@ func _physics_process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	state_machine.process_input(event)
-	if Input.is_action_just_pressed("Grow+"):
-		rock_growth += 1
-	if Input.is_action_just_pressed("Grow-"):
-		rock_growth -= 1
-	if Input.is_action_just_pressed("ResetRoom"):
-		global_position = Global.cur_screen.global_position
+	#if Input.is_action_just_pressed("Grow+"):
+		#rock_growth += 1
+	#if Input.is_action_just_pressed("Grow-"):
+		#rock_growth -= 1
+	#if Input.is_action_just_pressed("ResetRoom"):
+		#global_position = Global.cur_screen.global_position
 
 func do_throw_anim() -> void:
 	throw = true

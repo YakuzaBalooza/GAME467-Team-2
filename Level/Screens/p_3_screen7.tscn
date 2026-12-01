@@ -21,20 +21,21 @@ modulate = Color(1, 0, 0.4833336, 1)
 
 [node name="ObjJumppad" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="0" unique_id=1945361313 instance=ExtResource("2_qkeae")]
 position = Vector2(216, 584)
+BounceForce = -900.0
 
 [node name="ObjJumppad2" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="1" unique_id=1361769776 instance=ExtResource("2_qkeae")]
 position = Vector2(687, 641)
-BounceForce = -1200.0
+BounceForce = -1100.0
 
 [node name="ObjSwitch" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="2" unique_id=1819367863 node_paths=PackedStringArray("LinkedObjects") instance=ExtResource("3_pvoah")]
-position = Vector2(416, 240)
+position = Vector2(448, 264)
 StartOn = true
 StayOn = false
 LinkedObjects = [NodePath("../MovingPlat"), NodePath("../MovingPlat2")]
 
 [node name="MovingPlat" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="3" unique_id=1065032186 node_paths=PackedStringArray("start_marker", "end_marker") instance=ExtResource("4_gms18")]
 z_index = -1
-position = Vector2(922, 345)
+position = Vector2(933, 361)
 start_marker = NodePath("../Marker2D")
 end_marker = NodePath("../Marker2D2")
 
@@ -44,14 +45,14 @@ tile_map_data = PackedByteArray("AAAAAAAAAQATAAUAAAABAAAAAQATAAUAAAACAAAAAQATAAU
 tile_set = ExtResource("5_1k1gb")
 
 [node name="Marker2D2" type="Marker2D" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="4" unique_id=28354439]
-position = Vector2(786, 345)
+position = Vector2(795, 361)
 
 [node name="Marker2D" type="Marker2D" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="5" unique_id=327025869]
-position = Vector2(922, 345)
+position = Vector2(933, 361)
 
 [node name="MovingPlat2" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="6" unique_id=409609344 node_paths=PackedStringArray("start_marker", "end_marker") instance=ExtResource("4_gms18")]
 z_index = -1
-position = Vector2(744, 595)
+position = Vector2(744, 604)
 start_marker = NodePath("../Marker2D3")
 end_marker = NodePath("../Marker2D4")
 
@@ -61,10 +62,10 @@ tile_map_data = PackedByteArray("AAD//wAAAQASAAUAAAAAAAAAAQATAAUAAAABAAAAAQATAAU
 tile_set = ExtResource("5_1k1gb")
 
 [node name="Marker2D4" type="Marker2D" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="7" unique_id=2058543815]
-position = Vector2(632, 595)
+position = Vector2(632, 604)
 
 [node name="Marker2D3" type="Marker2D" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="8" unique_id=38570452]
-position = Vector2(744, 595)
+position = Vector2(744, 604)
 
 [node name="LvTerrainGrassStrip20" type="Sprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="0" unique_id=631897877]
 position = Vector2(256, 576)
@@ -87,7 +88,7 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("7_gms18")
 
 [node name="LvTerrainGrassStrip25" type="Sprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="4" unique_id=1397389700]
-position = Vector2(1072, 248)
+position = Vector2(1072, 240)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("8_1k1gb")
 

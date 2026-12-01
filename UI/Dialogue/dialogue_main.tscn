@@ -259,7 +259,6 @@ theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 0
 theme_override_constants/outline_size = 4
 text = "This text shows when Speaker or Portrait are not assigned."
-horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="Arrow" type="TextureRect" parent="DialogueMain/Panel" unique_id=438455425]

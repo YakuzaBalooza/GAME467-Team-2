@@ -7,6 +7,29 @@
 [ext_resource type="Texture2D" uid="uid://bsfi03jx4xy2n" path="res://Level/Assets/Terrain/lv_terrain_grass_strip0.png" id="4_n43c6"]
 [ext_resource type="Texture2D" uid="uid://iht371lwk4en" path="res://Level/Assets/Terrain/lv_terrain_grass_strip3.png" id="5_yrkh7"]
 [ext_resource type="Texture2D" uid="uid://mg1nio31tueq" path="res://Level/Assets/Terrain/lv_terrain_grass_end0.png" id="6_f3dk1"]
+[ext_resource type="Texture2D" uid="uid://drxiu0etbtclb" path="res://Level/Assets/Decor/Campfire/lv_decor_campfire.png" id="8_m07xj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m07xj"]
+atlas = ExtResource("8_m07xj")
+region = Rect2(0, 0, 136, 186)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jp06"]
+atlas = ExtResource("8_m07xj")
+region = Rect2(136, 0, 136, 186)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8mj8w"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m07xj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jp06")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="p2screen_event1" unique_id=390357545 instance=ExtResource("1_mct1u")]
 clip_children = 1
@@ -102,3 +125,10 @@ texture = ExtResource("6_f3dk1")
 position = Vector2(384, 448)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("6_f3dk1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="15" unique_id=1690203650]
+z_index = -1
+position = Vector2(568, 392)
+scale = Vector2(0.6, 0.6)
+sprite_frames = SubResource("SpriteFrames_8mj8w")
+frame_progress = 0.29777545

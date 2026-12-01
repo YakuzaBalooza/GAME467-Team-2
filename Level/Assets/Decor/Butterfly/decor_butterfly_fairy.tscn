@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dbdyy8boofc83"]
+
+[ext_resource type="PackedScene" uid="uid://c1xjt64omdfg5" path="res://Level/Assets/Decor/Butterfly/decor_butterfly.tscn" id="1_jp6pj"]
+[ext_resource type="Texture2D" uid="uid://du40kmpc5ji8v" path="res://Objects/Switch/Art/obj_rune_glow.png" id="2_s07ie"]
+
+[node name="DecorButterfly" unique_id=1501988313 instance=ExtResource("1_jp6pj")]
+
+[node name="Sprite2D" type="Sprite2D" parent="AnimatedSprite2D" parent_id_path=PackedInt32Array(955507180) index="0" unique_id=556241212]
+self_modulate = Color(0.98039216, 0.78431374, 0.39215687, 1)
+texture = ExtResource("2_s07ie")
+
+[node name="AnimationPlayer" parent="." index="1" unique_id=393356501]
+speed_scale = 0.5

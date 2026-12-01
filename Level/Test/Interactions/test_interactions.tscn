@@ -32,11 +32,8 @@ mass = 10.0
 gravity_scale = 1.5
 continuous_cd = 1
 max_contacts_reported = 10
-angular_damp_val = 8.0
-SfxThrow = null
-SfxGet = null
-SfxHit = null
-tether_points = 40
+increase_throw_distance_with_mouse = true
+max_aim_distance = 650.0
 
 [node name="Trajectory_Line" type="Line2D" parent="Rock" unique_id=1156168489]
 texture_repeat = 2

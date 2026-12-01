@@ -1,7 +1,7 @@
 class_name Rock extends RigidBody2D
 
 @export var item_name: String = "Rock"
-@export var throw_speed: float = 900.0
+@export var throw_speed: float = 1300.0
 @export_range(200.0, 3000.0, 50.0) var max_pickup_distance: float = 1000.0 
 
 @export var growth_sub : float = 0.2
@@ -12,6 +12,14 @@ class_name Rock extends RigidBody2D
 @export_range(1.0, 30.0, 1.0) var angular_damp_val: float = 8.0
 @export_range(0.0, 10.0, 0.1) var linear_damp_val: float = 1.0
 @export_range(1.0, 50.0, 1.0) var controller_aim_smoothing: float = 15.0
+@export_range(0.5, 5.0, 0.1) var gravity_scale_val: float = 2.2
+@export_range(1.0, 5.0, 0.1) var fall_gravity_multiplier: float = 1.8
+@export_range(0.0, 1.0, 0.05) var initial_gravity_mult: float = 0.25
+@export_range(0.0, 1.0, 0.05) var gravity_ramp_time: float = 0.35
+@export var increase_throw_distance_with_mouse: bool = false
+@export_range(100.0, 1000.0, 25.0) var max_aim_distance: float = 400.0
+@export_range(0.1, 1.0, 0.05) var min_throw_power_mult: float = 0.3
+@export_range(1.0, 2.5, 0.05) var max_throw_power_mult: float = 1.5
 
 @export_group("Settlement Thresholds")
 @export_range(1.0, 20.0, 0.5) var max_settled_linear_speed: float = 5.0
@@ -59,6 +67,7 @@ var rope_prev_pos: PackedVector2Array = []
 var was_tether_active: bool = false
 var has_been_collected: bool = false
 var is_recalling: bool = false
+var flight_timer: float = 0.0
 
 @onready var orig_layer: int = collision_layer
 @onready var orig_mask: int = collision_mask
@@ -75,6 +84,7 @@ func _ready() -> void:
 	
 	angular_damp = angular_damp_val
 	linear_damp = linear_damp_val
+	gravity_scale = gravity_scale_val
 	
 	player_ref = get_tree().get_first_node_in_group("player")
 	
@@ -87,6 +97,8 @@ func _ready() -> void:
 	$Rock_Interactable_Area.body_exited.connect(_on_area_body_exited)
 	
 	body_entered.connect(func(body):
+		gravity_scale = gravity_scale_val
+		flight_timer = gravity_ramp_time
 		if body.name == "Switch":
 			player_ref = get_tree().get_first_node_in_group("player")
 			_pick_up()
@@ -118,6 +130,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		is_using_controller = true
 	elif event is InputEventMouseMotion or event is InputEventMouseButton or event is InputEventKey:
 		is_using_controller = false
+
+	if event.is_action_pressed("Hide cursor"):
+		if Input.mouse_mode == Input.MOUSE_MODE_HIDDEN:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		else:
+			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
 	if held:
 		if event.is_action_pressed("Cancel throw"):
@@ -156,17 +174,26 @@ func _pick_up() -> void:
 	
 	collision_layer = 0
 	collision_mask = 0
+	gravity_scale = gravity_scale_val
 	linear_velocity = Vector2.ZERO
 	angular_velocity = 0.0
 	SfxMgr.play_sound(SfxGet, 0.75, 1.0)
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if held and is_instance_valid(player_ref):
 		if player_ref.has_node("Held_Rock_Position"):
 			global_position = player_ref.get_node("Held_Rock_Position").global_position
 		else:
 			global_position = player_ref.global_position + Vector2(0, -50)
 	elif not held and is_instance_valid(player_ref):
+		if not is_recalling:
+			flight_timer += delta
+			var ramp_t: float = clampf(flight_timer / maxf(gravity_ramp_time, 0.001), 0.0, 1.0)
+			gravity_scale = gravity_scale_val * lerpf(initial_gravity_mult, 1.0, ramp_t * ramp_t)
+			if linear_velocity.y > 0.0:
+				var gravity: Vector2 = ProjectSettings.get_setting("physics/2d/default_gravity_vector") * ProjectSettings.get_setting("physics/2d/default_gravity") * gravity_scale
+				linear_velocity += gravity * (fall_gravity_multiplier - 1.0) * delta
+
 		var dist: float = global_position.distance_to(player_ref.global_position)
 		
 		#Only starts checking max_pickup_distance after the first pickup so the rock can sit in the level ahead of time without auto-recalling to the player
@@ -212,10 +239,19 @@ func _get_aim_direction(delta: float = 0.016) -> Vector2:
 			last_aim_dir = Vector2.from_angle(lerp_angle(last_aim_dir.angle(), target_angle, controller_aim_smoothing * delta))
 		return last_aim_dir
 	else:
-		var mouse_dir = (get_global_mouse_position() - global_position).normalized()
+		var mouse_dir: Vector2 = (get_global_mouse_position() - global_position).normalized()
 		if mouse_dir.length() > 0:
 			last_aim_dir = mouse_dir
 		return last_aim_dir
+
+func _get_throw_speed() -> float:
+	var base_speed: float = throw_speed * (1 - (growth_sub * Global.player.rock_growth))
+	if increase_throw_distance_with_mouse and not is_using_controller:
+		var mouse_dist: float = global_position.distance_to(get_global_mouse_position())
+		var clamped_dist: float = minf(mouse_dist, max_aim_distance)
+		var t: float = clamped_dist / 1000.0
+		return base_speed * lerpf(min_throw_power_mult, max_throw_power_mult, t)
+	return base_speed
 
 func _throw() -> void:
 	held = false
@@ -225,8 +261,11 @@ func _throw() -> void:
 	collision_layer = orig_layer
 	collision_mask = orig_mask
 	
+	flight_timer = 0.0
+	gravity_scale = gravity_scale_val * initial_gravity_mult
+	
 	var throw_dir: Vector2 = _get_aim_direction()
-	linear_velocity = throw_dir * (throw_speed * (1 - (growth_sub * Global.player.rock_growth)))
+	linear_velocity = throw_dir * _get_throw_speed()
 	
 	Input.start_joy_vibration(0, 0.5, 0.0, 0.15)
 	
@@ -244,13 +283,17 @@ func _process(_delta: float) -> void:
 		return
 	
 	var pos: Vector2 = global_position
-	var vel: Vector2 = _get_aim_direction(_delta) * (throw_speed * (1 - (growth_sub * Global.player.rock_growth)))
-	var gravity: Vector2 = ProjectSettings.get_setting("physics/2d/default_gravity_vector") * ProjectSettings.get_setting("physics/2d/default_gravity") * gravity_scale
+	var vel: Vector2 = _get_aim_direction(_delta) * _get_throw_speed()
+	var base_gravity: Vector2 = ProjectSettings.get_setting("physics/2d/default_gravity_vector") * ProjectSettings.get_setting("physics/2d/default_gravity") * gravity_scale_val
 	var dt := 1.0 / 60.0
 	
 	for i in 60:
 		trajectory.add_point(pos)
-		vel += gravity * dt
+		var sim_time: float = float(i) * dt
+		var ramp_t: float = clampf(sim_time / maxf(gravity_ramp_time, 0.001), 0.0, 1.0)
+		var current_gravity: Vector2 = base_gravity * lerpf(initial_gravity_mult, 1.0, ramp_t * ramp_t)
+		var step_gravity: Vector2 = current_gravity * fall_gravity_multiplier if vel.y > 0.0 else current_gravity
+		vel += step_gravity * dt
 		vel *= clampf(1.0 - linear_damp * dt, 0.0, 1.0)
 		pos += vel * dt
 

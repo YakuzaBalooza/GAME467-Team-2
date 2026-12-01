@@ -411,6 +411,6 @@ text = "Text"
 horizontal_alignment = 1
 
 [node name="Held_Rock_Position" type="Marker2D" parent="." unique_id=195216703]
-position = Vector2(-8, -48)
+position = Vector2(-8, -60)
 
 [connection signal="frame_changed" from="Sprite2D" to="." method="_on_sprite_2d_frame_changed"]

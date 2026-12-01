@@ -8,6 +8,29 @@
 [ext_resource type="Texture2D" uid="uid://bsfi03jx4xy2n" path="res://Level/Assets/Terrain/lv_terrain_grass_strip0.png" id="6_nw37s"]
 [ext_resource type="Texture2D" uid="uid://iht371lwk4en" path="res://Level/Assets/Terrain/lv_terrain_grass_strip3.png" id="7_2mrrn"]
 [ext_resource type="Texture2D" uid="uid://mg1nio31tueq" path="res://Level/Assets/Terrain/lv_terrain_grass_end0.png" id="8_krjhv"]
+[ext_resource type="Texture2D" uid="uid://drxiu0etbtclb" path="res://Level/Assets/Decor/Campfire/lv_decor_campfire.png" id="9_6kory"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m07xj"]
+atlas = ExtResource("9_6kory")
+region = Rect2(0, 0, 136, 186)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jp06"]
+atlas = ExtResource("9_6kory")
+region = Rect2(136, 0, 136, 186)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jx3q6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m07xj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jp06")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="p2screen_event1" unique_id=390357545 instance=ExtResource("1_dtpd0")]
 clip_children = 1
@@ -22,6 +45,7 @@ modulate = Color(0, 0.41666675, 1, 1)
 [node name="Interact_SitDown" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="0" unique_id=1653561287 instance=ExtResource("2_6kory")]
 position = Vector2(608, 416)
 data = ExtResource("3_dtpd0")
+go_to_title = false
 
 [node name="Node2D" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="1" unique_id=550144982 instance=ExtResource("4_4ch4y")]
 position = Vector2(91, 450)
@@ -102,3 +126,9 @@ texture = ExtResource("8_krjhv")
 position = Vector2(384, 448)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("8_krjhv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="15" unique_id=330276561]
+z_index = -1
+position = Vector2(568, 392)
+scale = Vector2(0.6, 0.6)
+sprite_frames = SubResource("SpriteFrames_jx3q6")

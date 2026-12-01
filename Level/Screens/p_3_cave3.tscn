@@ -19,7 +19,7 @@ BounceForce = -1200.0
 
 [node name="ObjJumppad2" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="1" unique_id=710159948 instance=ExtResource("3_d1qdi")]
 position = Vector2(737, 379)
-BounceForce = -1000.0
+BounceForce = -1100.0
 
 [node name="ObjJumppad3" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="2" unique_id=537289196 instance=ExtResource("3_d1qdi")]
 position = Vector2(492, 106)

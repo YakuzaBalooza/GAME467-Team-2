@@ -27,7 +27,7 @@ func _physics_process(_delta: float) -> void:
 		return
 	
 	if not player_attached:
-		if not Input.is_action_pressed("Jump") and not Input.is_action_just_pressed("MoveDown"):
+		if not Input.is_action_pressed("MoveUp") and not Input.is_action_just_pressed("MoveDown"):
 			return
 	
 		player_attached = true
@@ -45,7 +45,7 @@ func _physics_process(_delta: float) -> void:
 	player_in_vine.global_position.x = to_global(Vector2.ZERO).x
 	player_in_vine.velocity.x = 0.0
 	var vertical_speed := 0.0
-	if Input.is_action_pressed("Jump"):
+	if Input.is_action_pressed("MoveUp"):
 		vertical_speed = -360.0
 	elif Input.is_action_pressed("MoveDown"):
 		vertical_speed = 360.0

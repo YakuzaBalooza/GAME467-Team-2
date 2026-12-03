@@ -1,17 +1,20 @@
 [gd_scene format=3 uid="uid://bhnsqsgjfcoef"]
 
 [ext_resource type="Script" uid="uid://ce7ehwgrk168o" path="res://Level/Screens/screen_base.gd" id="1_pbrbu"]
-[ext_resource type="Shader" uid="uid://cgixknx6c76g1" path="res://Level/Assets/terrain.gdshader" id="2_43quu"]
 [ext_resource type="TileSet" uid="uid://bejkgttbgc6k" path="res://Level/Assets/lv_tileset_dirt.tres" id="2_jp1ni"]
+[ext_resource type="Shader" uid="uid://cgf7fdu1fwcre" path="res://Level/Assets/terrain_v2.gdshader" id="2_m00xh"]
 [ext_resource type="PackedScene" uid="uid://c38cny6keb0pq" path="res://Objects/Screen/obj_screen.tscn" id="2_pbrbu"]
-[ext_resource type="Texture2D" uid="uid://csy4w124kjwn7" path="res://Level/Assets/Terrain/lv_terrain_dirt.png" id="3_fphqb"]
+[ext_resource type="Texture2D" uid="uid://bo7m6gwl7te7t" path="res://Level/Assets/Terrain/lv_terrain_dirt_3.png" id="3_psuqj"]
 [ext_resource type="Texture2D" uid="uid://cq603bsdm8eyi" path="res://Level/Assets/Sky/lv_sky_screen0.png" id="6_fphqb"]
+[ext_resource type="Texture2D" uid="uid://depg1ede3w0i7" path="res://Level/Assets/Sky/lv_sky_chunk_0.png" id="7_psuqj"]
+[ext_resource type="Texture2D" uid="uid://b3orswacj5ag2" path="res://Level/Assets/Sky/lv_sky_chunk_4.png" id="8_8lbd6"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0kin7"]
-shader = ExtResource("2_43quu")
-shader_parameter/normal = ExtResource("3_fphqb")
-shader_parameter/uv_scale = Vector2(1, 1)
-shader_parameter/uv_offset = Vector2(0, 0)
+shader = ExtResource("2_m00xh")
+shader_parameter/tex = ExtResource("3_psuqj")
+shader_parameter/tiling = 1.5
+shader_parameter/ratio = 1.0
+shader_parameter/tex_size = Vector2(893, 893)
 
 [node name="ScreenBase" type="Node2D" unique_id=390357545]
 script = ExtResource("1_pbrbu")
@@ -35,3 +38,86 @@ z_as_relative = false
 [node name="LvSkyScreen0" type="Sprite2D" parent="Decor_Back" unique_id=1889887687]
 position = Vector2(640, 360)
 texture = ExtResource("6_fphqb")
+
+[node name="SkyPatchBg" type="Node2D" parent="." unique_id=171543040]
+z_index = -6
+
+[node name="LvSkyChunk0" type="Sprite2D" parent="SkyPatchBg" unique_id=1407675179]
+position = Vector2(96, 64)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_psuqj")
+
+[node name="LvSkyChunk1" type="Sprite2D" parent="SkyPatchBg" unique_id=424221951]
+position = Vector2(392, 40)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_8lbd6")
+
+[node name="LvSkyChunk2" type="Sprite2D" parent="SkyPatchBg" unique_id=1367743909]
+position = Vector2(688, 56)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_psuqj")
+
+[node name="LvSkyChunk3" type="Sprite2D" parent="SkyPatchBg" unique_id=1196223539]
+position = Vector2(1008, 40)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_psuqj")
+
+[node name="LvSkyChunk4" type="Sprite2D" parent="SkyPatchBg" unique_id=1884258512]
+position = Vector2(1152, 64)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_psuqj")
+
+[node name="LvSkyChunk5" type="Sprite2D" parent="SkyPatchBg" unique_id=3211581]
+position = Vector2(120, 672)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_psuqj")
+
+[node name="LvSkyChunk6" type="Sprite2D" parent="SkyPatchBg" unique_id=2065098607]
+position = Vector2(384, 648)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_psuqj")
+
+[node name="LvSkyChunk7" type="Sprite2D" parent="SkyPatchBg" unique_id=1894824853]
+position = Vector2(672, 688)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_psuqj")
+
+[node name="LvSkyChunk8" type="Sprite2D" parent="SkyPatchBg" unique_id=1509849414]
+position = Vector2(912, 648)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_psuqj")
+
+[node name="LvSkyChunk9" type="Sprite2D" parent="SkyPatchBg" unique_id=2087862172]
+position = Vector2(1160, 688)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_8lbd6")
+
+[node name="LvSkyChunk10" type="Sprite2D" parent="SkyPatchBg" unique_id=1260599856]
+position = Vector2(1272, 576)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_psuqj")
+
+[node name="LvSkyChunk11" type="Sprite2D" parent="SkyPatchBg" unique_id=652981820]
+position = Vector2(1240, 376)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_psuqj")
+
+[node name="LvSkyChunk12" type="Sprite2D" parent="SkyPatchBg" unique_id=994148361]
+position = Vector2(1280, 224)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_8lbd6")
+
+[node name="LvSkyChunk13" type="Sprite2D" parent="SkyPatchBg" unique_id=717085765]
+position = Vector2(64, 232)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_8lbd6")
+
+[node name="LvSkyChunk14" type="Sprite2D" parent="SkyPatchBg" unique_id=1859211660]
+position = Vector2(120, 416)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_psuqj")
+
+[node name="LvSkyChunk15" type="Sprite2D" parent="SkyPatchBg" unique_id=1048671879]
+position = Vector2(80, 576)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_psuqj")

@@ -1,7 +1,6 @@
 [gd_scene format=4 uid="uid://c57fupm4xaogp"]
 
 [ext_resource type="PackedScene" uid="uid://bhnsqsgjfcoef" path="res://Level/Screens/screen_base.tscn" id="1_31nm1"]
-[ext_resource type="PackedScene" uid="uid://ihsmpigx5rdn" path="res://Objects/Interactable/interact_sit_down.tscn" id="2_15768"]
 [ext_resource type="Resource" uid="uid://dilw6hlr7t28l" path="res://UI/Dialogue/Data/dialogue_event_end.tres" id="3_31nm1"]
 [ext_resource type="PackedScene" uid="uid://d32fdsyigwphv" path="res://Level/Test/Dialogue/dialogue_collider.tscn" id="4_yp2dq"]
 [ext_resource type="PackedScene" uid="uid://cw3p6x4f13uwy" path="res://Objects/Growth/obj_growth_trigger.tscn" id="5_u25sr"]
@@ -19,15 +18,15 @@ tile_map_data = PackedByteArray("AAALACwAAAABAAIAAAALACsAAAABAAEAAAALACoAAAABAAE
 [node name="ObjScreen" parent="." index="1" unique_id=2116035090]
 modulate = Color(0, 0.41666675, 1, 1)
 
-[node name="Interact_SitDown" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="0" unique_id=1653561287 instance=ExtResource("2_15768")]
-position = Vector2(608, 416)
-data = ExtResource("3_31nm1")
-go_to_title = true
-
-[node name="Node2D" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="1" unique_id=550144982 instance=ExtResource("4_yp2dq")]
+[node name="Node2D" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="0" unique_id=550144982 instance=ExtResource("4_yp2dq")]
 position = Vector2(91, 450)
 
-[node name="ObjGrowthTrigger" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="2" unique_id=1609897620 instance=ExtResource("5_u25sr")]
+[node name="ObjGrowthTrigger" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="1" unique_id=1609897620 instance=ExtResource("5_u25sr")]
+
+[node name="Node2D2" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="2" unique_id=113577511 instance=ExtResource("4_yp2dq")]
+position = Vector2(656, 224)
+scale = Vector2(1, 4)
+res = ExtResource("3_31nm1")
 
 [node name="LvTerrainGrassStrip2" type="Sprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="0" unique_id=1431242354]
 position = Vector2(128, 504)

@@ -24,7 +24,7 @@ func process_physics(delta: float) -> State:
 		#Handle gravity force.
 		if !parent.is_on_floor():
 			var s : float = GravityScale
-			if Input.is_action_pressed("Jump") and !parent.on_jumppad: s = GravityScaleJump
+			if (Input.is_action_pressed("Jump") or Input.is_action_pressed("MoveUp")) and !parent.on_jumppad: s = GravityScaleJump
 			if Input.is_action_pressed("MoveDown"): s *= 1.5
 			parent.velocity += parent.get_gravity() * delta * s
 		

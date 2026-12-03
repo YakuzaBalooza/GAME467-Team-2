@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cpldeopcab2fh"]
+
+[ext_resource type="Script" uid="uid://byvytwrgvepx1" path="res://System/final_mgr.gd" id="1_x85ps"]
+
+[node name="FinalMgr" type="Node2D" unique_id=355552686]
+script = ExtResource("1_x85ps")

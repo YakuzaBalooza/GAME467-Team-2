@@ -18,11 +18,11 @@ position = Vector2(490, 712)
 BounceForce = -1200.0
 
 [node name="ObjJumppad2" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="1" unique_id=710159948 instance=ExtResource("3_d1qdi")]
-position = Vector2(737, 379)
+position = Vector2(737, 373)
 BounceForce = -1100.0
 
 [node name="ObjJumppad3" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="2" unique_id=537289196 instance=ExtResource("3_d1qdi")]
-position = Vector2(492, 106)
+position = Vector2(492, 100)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="3" unique_id=10134850]
 z_index = -1

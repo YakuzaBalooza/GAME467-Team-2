@@ -2,24 +2,20 @@
 
 [ext_resource type="PackedScene" uid="uid://cdj2y1txxlwpe" path="res://Char/player.tscn" id="1_x1vd3"]
 [ext_resource type="PackedScene" uid="uid://bi2320vc315f1" path="res://Objects/Rock/rock.tscn" id="2_dxnbp"]
-[ext_resource type="PackedScene" uid="uid://b2jy16y7pfxvs" path="res://Level/Screens/p_3_screen11.tscn" id="3_dxnbp"]
-[ext_resource type="PackedScene" uid="uid://badciddqw2sgp" path="res://Level/Screens/p_3_screen13.tscn" id="4_6qvk3"]
+[ext_resource type="PackedScene" uid="uid://bvixp0m272gy" path="res://Level/Screens/p_3_cave3.tscn" id="3_h1mmw"]
 
 [node name="Node2D" type="Node2D" unique_id=53389671]
 
 [node name="Player" parent="." unique_id=922773309 groups=["player"] instance=ExtResource("1_x1vd3")]
-position = Vector2(236, 310)
+position = Vector2(420, 614)
 collision_layer = 1
 collision_mask = 2
 
 [node name="Rock" parent="." unique_id=1178682023 instance=ExtResource("2_dxnbp")]
-position = Vector2(234, 202)
+position = Vector2(418, 506)
 
 [node name="Trajectory_Line" type="Line2D" parent="Rock" unique_id=1895102438]
 width = 6.0
 default_color = Color(0, 1, 1, 0.5882353)
 
-[node name="ScreenBase" parent="." unique_id=390357545 instance=ExtResource("3_dxnbp")]
-
-[node name="ScreenBase" parent="ScreenBase" unique_id=1540840733 instance=ExtResource("4_6qvk3")]
-position = Vector2(0, -720)
+[node name="ScreenBase" parent="." unique_id=390357545 instance=ExtResource("3_h1mmw")]

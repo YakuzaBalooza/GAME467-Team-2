@@ -34,6 +34,8 @@ continuous_cd = 1
 max_contacts_reported = 10
 increase_throw_distance_with_mouse = true
 max_aim_distance = 650.0
+aim_line_color = Color(0.42856407, 0.15010154, 0.6032334, 1)
+recall_speed = 1600.0
 
 [node name="Trajectory_Line" type="Line2D" parent="Rock" unique_id=1156168489]
 texture_repeat = 2

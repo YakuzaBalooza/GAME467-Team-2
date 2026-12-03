@@ -17,9 +17,11 @@ class_name Rock extends RigidBody2D
 @export_range(0.0, 1.0, 0.05) var initial_gravity_mult: float = 0.25
 @export_range(0.0, 1.0, 0.05) var gravity_ramp_time: float = 0.35
 @export var increase_throw_distance_with_mouse: bool = false
-@export_range(100.0, 1000.0, 25.0) var max_aim_distance: float = 400.0
+@export_range(0.0, 1000.0, 25.0) var min_aim_distance: float = 400.0
+@export_range(100.0, 1000.0, 25.0) var max_aim_distance: float = 500.0
 @export_range(0.1, 1.0, 0.05) var min_throw_power_mult: float = 0.3
 @export_range(1.0, 2.5, 0.05) var max_throw_power_mult: float = 1.5
+@export var aim_line_color: Color = Color(1.0, 1.0, 1.0, 1.0)
 
 @export_group("Settlement Thresholds")
 @export_range(1.0, 20.0, 0.5) var max_settled_linear_speed: float = 5.0
@@ -50,7 +52,7 @@ class_name Rock extends RigidBody2D
 @export var tether_taut_color: Color = Color(1.0, 0.45, 0.35, 1.0)
 @export var tether_shadow_color: Color = Color(0.18, 0.12, 0.08, 0.55)
 @export var tether_shadow_offset: Vector2 = Vector2(2.0, 4.0)
-@export_range(400.0, 5000.0, 100.0) var recall_speed: float = 1200.0
+@export_range(400.0, 5000.0, 100.0) var recall_speed: float = 1600.0
 
 var label_tween: Tween
 var player_in_range: bool = false
@@ -246,12 +248,13 @@ func _get_aim_direction(delta: float = 0.016) -> Vector2:
 
 func _get_throw_speed() -> float:
 	var base_speed: float = throw_speed * (1 - (growth_sub * Global.player.rock_growth))
+	var min_dist: float = minf(min_aim_distance, max_aim_distance)
+	var clamped_dist: float = min_dist
 	if increase_throw_distance_with_mouse and not is_using_controller:
 		var mouse_dist: float = global_position.distance_to(get_global_mouse_position())
-		var clamped_dist: float = minf(mouse_dist, max_aim_distance)
-		var t: float = clamped_dist / 1000.0
-		return base_speed * lerpf(min_throw_power_mult, max_throw_power_mult, t)
-	return base_speed
+		clamped_dist = clampf(mouse_dist, min_dist, max_aim_distance)
+	var t: float = clamped_dist / 1000.0
+	return base_speed * lerpf(min_throw_power_mult, max_throw_power_mult, t)
 
 func _throw() -> void:
 	held = false
@@ -277,6 +280,7 @@ func _process(_delta: float) -> void:
 	
 	trajectory.top_level = true
 	trajectory.global_position = Vector2.ZERO
+	trajectory.default_color = aim_line_color
 	trajectory.clear_points()
 	
 	if not held or not is_aiming:
@@ -285,16 +289,19 @@ func _process(_delta: float) -> void:
 	var pos: Vector2 = global_position
 	var vel: Vector2 = _get_aim_direction(_delta) * _get_throw_speed()
 	var base_gravity: Vector2 = ProjectSettings.get_setting("physics/2d/default_gravity_vector") * ProjectSettings.get_setting("physics/2d/default_gravity") * gravity_scale_val
-	var dt := 1.0 / 60.0
+	var dt: float = 1.0 / float(Engine.physics_ticks_per_second)
+	var total_damp: float = linear_damp
+	if linear_damp_mode == RigidBody2D.DAMP_MODE_COMBINE:
+		total_damp += ProjectSettings.get_setting("physics/2d/default_linear_damp")
 	
 	for i in 60:
 		trajectory.add_point(pos)
-		var sim_time: float = float(i) * dt
+		var sim_time: float = float(i + 1) * dt
 		var ramp_t: float = clampf(sim_time / maxf(gravity_ramp_time, 0.001), 0.0, 1.0)
 		var current_gravity: Vector2 = base_gravity * lerpf(initial_gravity_mult, 1.0, ramp_t * ramp_t)
 		var step_gravity: Vector2 = current_gravity * fall_gravity_multiplier if vel.y > 0.0 else current_gravity
 		vel += step_gravity * dt
-		vel *= clampf(1.0 - linear_damp * dt, 0.0, 1.0)
+		vel *= clampf(1.0 - total_damp * dt, 0.0, 1.0)
 		pos += vel * dt
 
 func _flash_switch_label() -> void:

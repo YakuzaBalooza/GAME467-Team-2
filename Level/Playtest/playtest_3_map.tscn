@@ -92,6 +92,8 @@ collision_mask = 2
 
 [node name="Rock" parent="." unique_id=1178682023 instance=ExtResource("2_evu7l")]
 position = Vector2(6520, -616)
+increase_throw_distance_with_mouse = true
+aim_line_color = Color(1, 0.22352941, 0.75686276, 1)
 
 [node name="Trajectory_Line" type="Line2D" parent="Rock" unique_id=616030590]
 width = 6.0

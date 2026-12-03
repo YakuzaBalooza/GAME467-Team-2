@@ -20,7 +20,7 @@ tile_map_data = PackedByteArray("AABPACwAAAACAAIAAABPACsAAAACAAEAAABPACoAAAACAAE
 modulate = Color(1, 0, 0.4833336, 1)
 
 [node name="ObjJumppad" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="0" unique_id=1945361313 instance=ExtResource("2_qkeae")]
-position = Vector2(216, 584)
+position = Vector2(216, 576)
 BounceForce = -900.0
 
 [node name="ObjJumppad2" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="1" unique_id=1361769776 instance=ExtResource("2_qkeae")]

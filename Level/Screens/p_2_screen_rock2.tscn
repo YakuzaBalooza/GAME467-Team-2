@@ -58,8 +58,8 @@ position = Vector2(1082, 384)
 position = Vector2(906, 384)
 
 [node name="ObjJumppad" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="5" unique_id=1945361313 instance=ExtResource("5_knrxg")]
-position = Vector2(576, 632)
-BounceForce = -1000.0
+position = Vector2(576, 625)
+BounceForce = -1100.0
 
 [node name="LvTerrainGrassStrip1" type="Sprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="0" unique_id=2053281760]
 position = Vector2(64, 440)

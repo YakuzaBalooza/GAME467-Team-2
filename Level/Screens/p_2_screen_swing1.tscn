@@ -19,7 +19,7 @@ tile_map_data = PackedByteArray("AAAHACwAAAABAAIAAAAHACsAAAABAAEAAAAHACoAAAABAAE
 modulate = Color(1, 0, 0.4833336, 1)
 
 [node name="ObjPole" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="0" unique_id=1464481155 instance=ExtResource("2_hgojd")]
-position = Vector2(608, 288)
+position = Vector2(640, 264)
 
 [node name="LvTerrainGrassStrip1" type="Sprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="0" unique_id=1746948287]
 position = Vector2(64, 408)

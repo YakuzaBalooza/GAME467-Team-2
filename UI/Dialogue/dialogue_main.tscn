@@ -2,15 +2,17 @@
 
 [ext_resource type="Script" uid="uid://dqv5ef0wbx0bh" path="res://UI/Dialogue/dialogue_main.gd" id="1_0eqxj"]
 [ext_resource type="AudioStream" uid="uid://bdfwrk21y1qi3" path="res://UI/Common/Audio/bookFlip2.ogg" id="2_20puq"]
-[ext_resource type="Texture2D" uid="uid://baewlncg1alx7" path="res://UI/Common/ui_cmn_chat_big.png" id="2_23li3"]
 [ext_resource type="Theme" uid="uid://ddmgkhxsh4itr" path="res://UI/Common/Theme/BodyText.tres" id="2_ra8k0"]
 [ext_resource type="Texture2D" uid="uid://egtetptlovx" path="res://UI/Dialogue/Portrait/ui_chat_lief_00.png" id="5_20puq"]
 [ext_resource type="Texture2D" uid="uid://deycq1uocoejs" path="res://UI/Dialogue/ui_cmn_advance.png" id="6_68lhn"]
 [ext_resource type="Texture2D" uid="uid://do846ewlf21pu" path="res://UI/Common/Input/mouse_left.png" id="7_4g5mf"]
 [ext_resource type="Texture2D" uid="uid://du40kmpc5ji8v" path="res://Objects/Switch/Art/obj_rune_glow.png" id="7_m75co"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_23li3"]
-atlas = ExtResource("2_23li3")
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_6214r"]
+load_path = "res://.godot/imported/ui_cmn_chat_big.png-844c58b9cc423588ffe35da9dc5fce28.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4g5mf"]
+atlas = SubResource("CompressedTexture2D_6214r")
 region = Rect2(1, 2, 432, 153)
 
 [sub_resource type="Animation" id="Animation_20puq"]
@@ -185,7 +187,7 @@ offset_right = -314.0
 offset_bottom = 212.0
 grow_horizontal = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
-texture = SubResource("AtlasTexture_23li3")
+texture = SubResource("AtlasTexture_4g5mf")
 expand_mode = 1
 
 [node name="Speaker" type="Label" parent="DialogueMain/Panel" unique_id=2048452901]
@@ -220,10 +222,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 136.0
-offset_top = 16.0
-offset_right = -46.0
-offset_bottom = -20.0
+offset_left = 144.0
+offset_top = 24.0
+offset_right = -38.0
+offset_bottom = -28.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 6
@@ -246,9 +248,9 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 40.0
-offset_top = 16.0
-offset_right = -30.0
-offset_bottom = -20.0
+offset_top = 24.0
+offset_right = -38.0
+offset_bottom = -28.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 6

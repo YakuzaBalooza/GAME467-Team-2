@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://cuu8ybj2gjsn1"]
+
+[ext_resource type="Texture2D" uid="uid://cbqsupftq3l8k" path="res://UI/Common/ui_cmn_chat_bubble.png" id="1_7lef2"]
+[ext_resource type="Script" uid="uid://bdcfur36sxjld" path="res://UI/Bark/bark.gd" id="1_6214r"]
+[ext_resource type="Theme" uid="uid://ddmgkhxsh4itr" path="res://UI/Common/Theme/BodyText.tres" id="3_sm8k8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_23li3"]
+atlas = ExtResource("1_7lef2")
+region = Rect2(1, 2, 238, 161)
+
+[sub_resource type="Animation" id="Animation_7lef2"]
+resource_name = "Boil"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture:region")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Rect2(1, 2, 238, 161), Rect2(1, 161, 238, 161)]
+}
+
+[sub_resource type="Animation" id="Animation_sm8k8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture:region")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(1, 2, 238, 161)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sm8k8"]
+_data = {
+&"Boil": SubResource("Animation_7lef2"),
+&"RESET": SubResource("Animation_sm8k8")
+}
+
+[sub_resource type="Animation" id="Animation_xlurr"]
+resource_name = "Hide"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_jnadu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ufl01"]
+resource_name = "Show"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jnadu"]
+_data = {
+&"Hide": SubResource("Animation_xlurr"),
+&"RESET": SubResource("Animation_jnadu"),
+&"Show": SubResource("Animation_ufl01")
+}
+
+[node name="Bark" type="TextureRect" unique_id=1506102868]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1042.0
+offset_bottom = -559.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_23li3")
+script = ExtResource("1_6214r")
+
+[node name="Label" type="Label" parent="." unique_id=57724462]
+self_modulate = Color(1, 0.6333333, 0.6, 1)
+custom_minimum_size = Vector2(1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 64.00001
+offset_top = 8.000001
+offset_right = -6.0
+offset_bottom = -33.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.2617994
+theme = ExtResource("3_sm8k8")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.39215687)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 28
+text = "Man, how heavy are you?"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Boil" type="AnimationPlayer" parent="." unique_id=1167308758]
+libraries/ = SubResource("AnimationLibrary_sm8k8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=182686761]
+libraries/ = SubResource("AnimationLibrary_jnadu")
+
+[node name="Timer" type="Timer" parent="." unique_id=750690536]
+one_shot = true

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dlth53nctewih"]
+
+[ext_resource type="Script" uid="uid://3x74avgyoyky" path="res://UI/Bark/bark_trigger.gd" id="1_ejlrn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ivh0"]
+size = Vector2(32, 32)
+
+[node name="BarkTrigger" type="Area2D" unique_id=667282331]
+script = ExtResource("1_ejlrn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=381416829]
+shape = SubResource("RectangleShape2D_3ivh0")
+debug_color = Color(0.7, 0.6766667, 0, 0.7019608)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

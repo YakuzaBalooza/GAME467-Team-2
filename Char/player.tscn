@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://ctlxoya4cwek8" path="res://Char/Audio/jump1.ogg" id="5_kyi06"]
 [ext_resource type="Script" uid="uid://bdylf36gomlsx" path="res://Char/Scripts/States/state_cutscene.gd" id="6_wbaqb"]
 [ext_resource type="Theme" uid="uid://31bd3482r3ix" path="res://UI/Common/Theme/Header.tres" id="6_xey1r"]
+[ext_resource type="PackedScene" uid="uid://cuu8ybj2gjsn1" path="res://UI/Bark/bark.tscn" id="12_i7p6t"]
 
 [sub_resource type="Animation" id="Animation_xey1r"]
 length = 0.001
@@ -411,6 +412,16 @@ text = "Text"
 horizontal_alignment = 1
 
 [node name="Held_Rock_Position" type="Marker2D" parent="." unique_id=195216703]
-position = Vector2(-8, -60)
+position = Vector2(-8, -48)
+
+[node name="Bark" parent="." unique_id=1506102868 instance=ExtResource("12_i7p6t")]
+z_index = 2
+z_as_relative = false
+offset_left = 8.000002
+offset_top = -128.0
+offset_right = 246.0
+offset_bottom = 33.0
+rotation = -0.2617994
+scale = Vector2(0.6, 0.6)
 
 [connection signal="frame_changed" from="Sprite2D" to="." method="_on_sprite_2d_frame_changed"]

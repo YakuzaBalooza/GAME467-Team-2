@@ -95,3 +95,6 @@ func _on_sprite_2d_frame_changed() -> void:
 
 func get_jump_height() -> float:
 	return JumpForce * (1 - (JumpRockLoss * rock_growth))
+
+func do_bark(s: String, t: float) -> void:
+	$Bark.do_bark(s, t)

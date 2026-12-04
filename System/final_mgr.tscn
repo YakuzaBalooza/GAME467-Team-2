@@ -1,6 +1,23 @@
 [gd_scene format=3 uid="uid://cpldeopcab2fh"]
 
 [ext_resource type="Script" uid="uid://byvytwrgvepx1" path="res://System/final_mgr.gd" id="1_x85ps"]
+[ext_resource type="Script" uid="uid://daqld867c2jdh" path="res://System/Data/Dialogue/dialogue_data.gd" id="2_dbpvy"]
+[ext_resource type="Resource" uid="uid://dbnwc7ydtlnf3" path="res://UI/Dialogue/Data/Ending/dialogue_event_end0.tres" id="3_5ve4r"]
+[ext_resource type="Resource" uid="uid://dc0h40gqx3ox8" path="res://UI/Dialogue/Data/Ending/dialogue_event_end1.tres" id="4_sl17d"]
+[ext_resource type="Resource" uid="uid://bc572n3ge82uy" path="res://UI/Dialogue/Data/Ending/dialogue_event_end2.tres" id="5_1v8cc"]
+[ext_resource type="Resource" uid="uid://cbyqj6hcg8dpb" path="res://UI/Dialogue/Data/Ending/dialogue_event_end3.tres" id="6_f1vmw"]
+[ext_resource type="Resource" uid="uid://diact6vpys0s5" path="res://UI/Dialogue/Data/Ending/dialogue_event_end4.tres" id="7_ayebt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dbpvy"]
+size = Vector2(64, 64)
 
 [node name="FinalMgr" type="Node2D" unique_id=355552686]
 script = ExtResource("1_x85ps")
+data = Array[ExtResource("2_dbpvy")]([ExtResource("3_5ve4r"), ExtResource("4_sl17d"), ExtResource("5_1v8cc"), ExtResource("6_f1vmw"), ExtResource("7_ayebt")])
+
+[node name="Area2D" type="Area2D" parent="." unique_id=302014385]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=810330571]
+shape = SubResource("RectangleShape2D_dbpvy")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

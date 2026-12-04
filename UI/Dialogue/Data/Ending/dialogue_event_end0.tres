@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://dbnwc7ydtlnf3"]
+
+[ext_resource type="Script" uid="uid://cq1mun7cai8ih" path="res://System/Data/Dialogue/dialogue_chat_data.gd" id="1_7cmun"]
+[ext_resource type="Script" uid="uid://daqld867c2jdh" path="res://System/Data/Dialogue/dialogue_data.gd" id="2_ccoln"]
+
+[sub_resource type="Resource" id="Resource_o0ubs"]
+script = ExtResource("1_7cmun")
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[resource]
+script = ExtResource("2_ccoln")
+Steps = Array[ExtResource("1_7cmun")]([SubResource("Resource_o0ubs")])
+metadata/_custom_type_script = "uid://daqld867c2jdh"

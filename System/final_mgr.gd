@@ -4,8 +4,8 @@ class_name FinalMgr extends Node2D
 #References to nodes in scene for animations
 var player : Player
 var rock : Rock
-@export var deity : Node2D
-@export var corin : CharacterBody2D
+@export var deity : Deity
+@export var corin : Corin
 
 #Dialogue data for each "step" of final cutscene, array index = step index
 @export var data : Array[DialogueData]
@@ -20,7 +20,7 @@ func the_entire_ending() -> void:
 	#Set up player and do first scene step
 	player = Global.player
 	rock = Global.rock
-	player.change_state(player.StateCutscene)
+	player.state_machine.change_state(player.StateCutscene)
 	DialogueMain.start(data[0])
 	await DialogueMain.on_finished
 	
@@ -45,15 +45,15 @@ func the_entire_ending() -> void:
 	await DialogueMain.on_finished
 	
 	#Leif and Corin walk off
-	#TODO: Leif cutscene walking logic
-	#TODO: Corin cutscene walking logic
+	player.start_final_walk()
+	corin.start_final_walk()
 	
 	#Wait until trigger hit before starting elaborate fade out sequence
 	await trigger.body_entered
 	var tween_fade := create_tween()
 	tween_fade.set_parallel()
 	tween_fade.tween_property(rect, "modulate", Color(0.0, 0.0, 0.0, 1.0), 0.5)
-	tween_fade.tween_property(%Mw, "volume_linear", 0.0, 0.5)
+	tween_fade.tween_property($"../../../../Mw", "volume_linear", 0.0, 0.5)
 	await tween_fade.finished
 	
 	#Before switch to "The End" scene, have last dialogue exchange
@@ -63,3 +63,7 @@ func the_entire_ending() -> void:
 	
 	#Finally, switch to "The End" scene
 	#TODO: "The End" scene
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body is Player:
+		the_entire_ending()

@@ -86,7 +86,7 @@ offset_bottom = 720.0
 color = Color(0, 0, 0, 1)
 
 [node name="Player" parent="." unique_id=922773309 groups=["player"] instance=ExtResource("1_iaxaw")]
-position = Vector2(384, 512)
+position = Vector2(27128, -7456)
 collision_layer = 1
 collision_mask = 2
 
@@ -202,7 +202,7 @@ position = Vector2(-31.5, 359.5)
 shape = SubResource("RectangleShape2D_2bo0h")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1325532917]
-position = Vector2(28240, -6680)
+position = Vector2(28448, -6680)
 shape = SubResource("RectangleShape2D_2bo0h")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1482026438]

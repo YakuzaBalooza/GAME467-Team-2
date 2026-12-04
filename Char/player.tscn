@@ -355,8 +355,7 @@ unique_name_in_owner = true
 position = Vector2(0, -44)
 scale = Vector2(0.25, 0.25)
 sprite_frames = SubResource("SpriteFrames_bu0ex")
-animation = &"walk"
-frame_progress = 0.100284934
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1597867867]
 position = Vector2(0, -36)

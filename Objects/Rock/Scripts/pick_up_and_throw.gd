@@ -79,6 +79,9 @@ func change_scale() -> void:
 	scale = Vector2(1,1) * (1 + (growth_sub * 0.5 * Global.player.rock_growth))
 
 func _ready() -> void:
+	#Save reference to self to Global reference
+	Global.rock = self
+	
 	contact_monitor = true
 	max_contacts_reported = 4
 	

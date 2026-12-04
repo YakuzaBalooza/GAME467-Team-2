@@ -98,3 +98,7 @@ func get_jump_height() -> float:
 
 func do_bark(s: String, t: float) -> void:
 	$Bark.do_bark(s, t)
+
+func start_final_walk() -> void:
+	if state_machine.state_cur == StateCutscene:
+		state_machine.state_cur.final_walk = true

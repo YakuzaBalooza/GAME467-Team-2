@@ -1,13 +1,35 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://dbnwc7ydtlnf3"]
 
 [ext_resource type="Script" uid="uid://cq1mun7cai8ih" path="res://System/Data/Dialogue/dialogue_chat_data.gd" id="1_7cmun"]
+[ext_resource type="Texture2D" uid="uid://cm1y3dan03raa" path="res://UI/Dialogue/Portrait/ui_chat_lief_06.png" id="2_7cubh"]
 [ext_resource type="Script" uid="uid://daqld867c2jdh" path="res://System/Data/Dialogue/dialogue_data.gd" id="2_ccoln"]
+[ext_resource type="Texture2D" uid="uid://c5wwhavw8ldfs" path="res://UI/Dialogue/Portrait/ui_chat_rock_00.png" id="3_5uh1r"]
+[ext_resource type="Texture2D" uid="uid://ciy4v7exac4la" path="res://UI/Dialogue/Portrait/ui_chat_lief_05.png" id="4_swmp4"]
 
 [sub_resource type="Resource" id="Resource_o0ubs"]
 script = ExtResource("1_7cmun")
+Text = "Wow, I can't believe we made it..."
+Portrait = ExtResource("2_7cubh")
+TextColor = Color(0.9, 0.59999996, 0.54, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_u32jv"]
+script = ExtResource("1_7cmun")
+Text = "Yeah..."
+Speaker = "Rock"
+Portrait = ExtResource("3_5uh1r")
+TypewriterTime = 0.75
+TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_t34na"]
+script = ExtResource("1_7cmun")
+Text = "Wait, what's that?"
+Portrait = ExtResource("4_swmp4")
+TextColor = Color(0.9, 0.59999996, 0.54, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
 [resource]
 script = ExtResource("2_ccoln")
-Steps = Array[ExtResource("1_7cmun")]([SubResource("Resource_o0ubs")])
+Steps = Array[ExtResource("1_7cmun")]([SubResource("Resource_o0ubs"), SubResource("Resource_u32jv"), SubResource("Resource_t34na")])
 metadata/_custom_type_script = "uid://daqld867c2jdh"

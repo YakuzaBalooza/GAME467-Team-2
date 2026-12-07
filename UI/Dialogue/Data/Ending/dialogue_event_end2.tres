@@ -2,12 +2,123 @@
 
 [ext_resource type="Script" uid="uid://cq1mun7cai8ih" path="res://System/Data/Dialogue/dialogue_chat_data.gd" id="1_78x0w"]
 [ext_resource type="Script" uid="uid://daqld867c2jdh" path="res://System/Data/Dialogue/dialogue_data.gd" id="2_btg8f"]
+[ext_resource type="Texture2D" uid="uid://ciy4v7exac4la" path="res://UI/Dialogue/Portrait/ui_chat_lief_05.png" id="2_gpa5o"]
+[ext_resource type="Texture2D" uid="uid://cf6lw0qtfmfgr" path="res://UI/Dialogue/Portrait/ui_chat_corin_00.png" id="3_r352j"]
+[ext_resource type="Texture2D" uid="uid://3bbf203s1i8j" path="res://UI/Dialogue/Portrait/ui_chat_corin_01.png" id="4_wl1su"]
+[ext_resource type="Texture2D" uid="uid://dsk3rnrddbc3y" path="res://UI/Dialogue/Portrait/ui_chat_lief_02.png" id="5_r352j"]
+[ext_resource type="Texture2D" uid="uid://ctt6pttw1v2tv" path="res://UI/Dialogue/Portrait/ui_chat_corin_02.png" id="6_wl1su"]
+[ext_resource type="Texture2D" uid="uid://duvt4ussqi3w5" path="res://UI/Dialogue/Portrait/ui_chat_deity_00.png" id="7_e32wo"]
 
 [sub_resource type="Resource" id="Resource_o0ubs"]
 script = ExtResource("1_78x0w")
+Text = "Whoa... Corin?"
+Portrait = ExtResource("2_gpa5o")
+TextColor = Color(0.9, 0.59999996, 0.54, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_gp23f"]
+script = ExtResource("1_78x0w")
+Text = "... Leif?"
+Speaker = "Corin"
+Portrait = ExtResource("3_r352j")
+TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_f0n60"]
+script = ExtResource("1_78x0w")
+Text = "I'm... I'm human again!"
+Speaker = "Corin"
+Portrait = ExtResource("4_wl1su")
+TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_e32wo"]
+script = ExtResource("1_78x0w")
+Text = "Whoa, you're taller than I thought you'd be."
+Portrait = ExtResource("5_r352j")
+TextColor = Color(0.9, 0.59999996, 0.54, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_wl1su"]
+script = ExtResource("1_78x0w")
+Text = "What's that supposed to mean?"
+Speaker = "Corin"
+Portrait = ExtResource("6_wl1su")
+TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_1obc4"]
+script = ExtResource("1_78x0w")
+Text = "Joking! But still, I can't believe it!"
+Portrait = ExtResource("5_r352j")
+TextColor = Color(0.9, 0.59999996, 0.54, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_e2oje"]
+script = ExtResource("1_78x0w")
+Text = "I know. Thank you so much!"
+Speaker = "Corin"
+Portrait = ExtResource("4_wl1su")
+TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_r352j"]
+script = ExtResource("1_78x0w")
+Text = "You're the bestest friend I could ask for!"
+Speaker = "Corin"
+Portrait = ExtResource("4_wl1su")
+TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_hyckq"]
+script = ExtResource("1_78x0w")
+Text = "I am pleased to see you two so delighted!"
+Speaker = "Mythia"
+Portrait = ExtResource("7_e32wo")
+TextColor = Color(0.672, 0.9, 0.54, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_nic5w"]
+script = ExtResource("1_78x0w")
+Text = "It was an honour to observe your teamwork, Leif and Corin."
+Speaker = "Mythia"
+Portrait = ExtResource("7_e32wo")
+TypewriterTime = 1.5
+TextColor = Color(0.672, 0.9, 0.54, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_hfdd1"]
+script = ExtResource("1_78x0w")
+Text = "It was an honour to meet you, Mythia!"
+Speaker = "Corin"
+Portrait = ExtResource("6_wl1su")
+TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_qr1xn"]
+script = ExtResource("1_78x0w")
+Text = "Yeah! Thank you so much!"
+Portrait = ExtResource("5_r352j")
+TextColor = Color(0.9, 0.59999996, 0.54, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_x80dl"]
+script = ExtResource("1_78x0w")
+Text = "And with this, I shall depart."
+Speaker = "Mythia"
+Portrait = ExtResource("7_e32wo")
+TextColor = Color(0.672, 0.9, 0.54, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_w6g10"]
+script = ExtResource("1_78x0w")
+Text = "Until we meet again, my child..."
+Speaker = "Mythia"
+Portrait = ExtResource("7_e32wo")
+TextColor = Color(0.672, 0.9, 0.54, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
 [resource]
 script = ExtResource("2_btg8f")
-Steps = Array[ExtResource("1_78x0w")]([SubResource("Resource_o0ubs")])
+Steps = Array[ExtResource("1_78x0w")]([SubResource("Resource_o0ubs"), SubResource("Resource_gp23f"), SubResource("Resource_f0n60"), SubResource("Resource_e32wo"), SubResource("Resource_wl1su"), SubResource("Resource_1obc4"), SubResource("Resource_e2oje"), SubResource("Resource_r352j"), SubResource("Resource_hyckq"), SubResource("Resource_nic5w"), SubResource("Resource_hfdd1"), SubResource("Resource_qr1xn"), SubResource("Resource_x80dl"), SubResource("Resource_w6g10")])
 metadata/_custom_type_script = "uid://daqld867c2jdh"

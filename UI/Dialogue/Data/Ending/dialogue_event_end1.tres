@@ -2,12 +2,236 @@
 
 [ext_resource type="Script" uid="uid://cq1mun7cai8ih" path="res://System/Data/Dialogue/dialogue_chat_data.gd" id="1_y2gwp"]
 [ext_resource type="Script" uid="uid://daqld867c2jdh" path="res://System/Data/Dialogue/dialogue_data.gd" id="2_5dspf"]
+[ext_resource type="Texture2D" uid="uid://cnjffjycoybxl" path="res://UI/Dialogue/Portrait/ui_chat_rock_01.png" id="2_c1vo1"]
+[ext_resource type="Texture2D" uid="uid://duvt4ussqi3w5" path="res://UI/Dialogue/Portrait/ui_chat_deity_00.png" id="2_nu6qa"]
+[ext_resource type="Texture2D" uid="uid://ciy4v7exac4la" path="res://UI/Dialogue/Portrait/ui_chat_lief_05.png" id="3_c1vo1"]
+[ext_resource type="Texture2D" uid="uid://b5f63vq20sqrp" path="res://UI/Dialogue/Portrait/ui_chat_lief_01.png" id="4_60ojr"]
+[ext_resource type="Texture2D" uid="uid://cm1y3dan03raa" path="res://UI/Dialogue/Portrait/ui_chat_lief_06.png" id="5_tq140"]
+[ext_resource type="Texture2D" uid="uid://egtetptlovx" path="res://UI/Dialogue/Portrait/ui_chat_lief_00.png" id="6_k0hvf"]
+[ext_resource type="Texture2D" uid="uid://bgh1cj08mieku" path="res://UI/Dialogue/Portrait/ui_chat_rock_02.png" id="7_md6w6"]
+[ext_resource type="Texture2D" uid="uid://d06i107kepdwd" path="res://UI/Dialogue/Portrait/ui_chat_rock_03.png" id="9_gp23f"]
+[ext_resource type="Texture2D" uid="uid://c5wwhavw8ldfs" path="res://UI/Dialogue/Portrait/ui_chat_rock_00.png" id="10_md6w6"]
+[ext_resource type="Texture2D" uid="uid://dsk3rnrddbc3y" path="res://UI/Dialogue/Portrait/ui_chat_lief_02.png" id="11_gp23f"]
 
 [sub_resource type="Resource" id="Resource_o0ubs"]
 script = ExtResource("1_y2gwp")
+Text = "Welcome, my child!"
+Speaker = "???"
+Portrait = ExtResource("2_nu6qa")
+TextColor = Color(0.672, 0.9, 0.54, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_hqvmf"]
+script = ExtResource("1_y2gwp")
+Text = "HOLY COW!"
+Portrait = ExtResource("5_tq140")
+TypewriterTime = 0.5
+TextColor = Color(0.9, 0.59999996, 0.54, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_pqrbr"]
+script = ExtResource("1_y2gwp")
+Text = "Haha, I am no cow!"
+Speaker = "???"
+Portrait = ExtResource("2_nu6qa")
+TextColor = Color(0.672, 0.9, 0.54, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_yr8tc"]
+script = ExtResource("1_y2gwp")
+Text = "I am Mythia, and I am the spirit who resides over this mountain."
+Speaker = "Mythia"
+Portrait = ExtResource("2_nu6qa")
+TypewriterTime = 1.25
+TextColor = Color(0.672, 0.9, 0.54, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_io3uv"]
+script = ExtResource("1_y2gwp")
+Text = "This is trippy..."
+Speaker = "Rock"
+Portrait = ExtResource("2_c1vo1")
+TypewriterTime = 0.75
+TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_si6le"]
+script = ExtResource("1_y2gwp")
+Text = "You, young Leif, have done well to reach here. I have enjoyed watching you two."
+Speaker = "Mythia"
+Portrait = ExtResource("2_nu6qa")
+TypewriterTime = 2.0
+TextColor = Color(0.672, 0.9, 0.54, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_60ojr"]
+script = ExtResource("1_y2gwp")
+Text = "You were watching us?"
+Portrait = ExtResource("3_c1vo1")
+TextColor = Color(0.9, 0.59999996, 0.54, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_tq140"]
+script = ExtResource("1_y2gwp")
+Text = "Yes, for I see all on this mountain. You two have been on a journey!"
+Speaker = "Mythia"
+Portrait = ExtResource("2_nu6qa")
+TypewriterTime = 1.5
+TextColor = Color(0.672, 0.9, 0.54, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_k0hvf"]
+script = ExtResource("1_y2gwp")
+Text = "What is happening?"
+Speaker = "Rock"
+Portrait = ExtResource("2_c1vo1")
+TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_c1vo1"]
+script = ExtResource("1_y2gwp")
+Text = "Leif, your perseverance has been nothing but extraodinary."
+Speaker = "Mythia"
+Portrait = ExtResource("2_nu6qa")
+TypewriterTime = 1.5
+TextColor = Color(0.672, 0.9, 0.54, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_dh6pv"]
+script = ExtResource("1_y2gwp")
+Text = "For this, I shall grant one wish of your choosing."
+Speaker = "Mythia"
+Portrait = ExtResource("2_nu6qa")
+TypewriterTime = 1.25
+TextColor = Color(0.672, 0.9, 0.54, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_1wdu7"]
+script = ExtResource("1_y2gwp")
+Text = "A wish... for anything?!"
+Portrait = ExtResource("3_c1vo1")
+TextColor = Color(0.9, 0.59999996, 0.54, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_gp23f"]
+script = ExtResource("1_y2gwp")
+Text = "Yes, anything you desire."
+Speaker = "Mythia"
+Portrait = ExtResource("2_nu6qa")
+TypewriterTime = 0.75
+TextColor = Color(0.672, 0.9, 0.54, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_md6w6"]
+script = ExtResource("1_y2gwp")
+Text = "..."
+Portrait = ExtResource("4_60ojr")
+TextColor = Color(0.9, 0.59999996, 0.54, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_nu6qa"]
+script = ExtResource("1_y2gwp")
+Text = "Can you... turn Corin back into a human?"
+Portrait = ExtResource("5_tq140")
+TextColor = Color(0.9, 0.59999996, 0.54, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_f0n60"]
+script = ExtResource("1_y2gwp")
+Text = "Huh?!"
+Speaker = "Rock"
+Portrait = ExtResource("7_md6w6")
+TypewriterTime = 0.5
+TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_mkh6f"]
+script = ExtResource("1_y2gwp")
+Text = "If you truly wish this, yes. I shall grant that for you."
+Speaker = "Mythia"
+Portrait = ExtResource("2_nu6qa")
+TextColor = Color(0.672, 0.9, 0.54, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_t7u5d"]
+script = ExtResource("1_y2gwp")
+Text = "Wait wait wait wait."
+Speaker = "Rock"
+Portrait = ExtResource("7_md6w6")
+TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_c4bmi"]
+script = ExtResource("1_y2gwp")
+Text = "What's wrong?!"
+Portrait = ExtResource("6_k0hvf")
+TextColor = Color(0.9, 0.59999996, 0.54, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_wugrh"]
+script = ExtResource("1_y2gwp")
+Text = "You could wish for anything!!!"
+Speaker = "Rock"
+Portrait = ExtResource("9_gp23f")
+TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_a87y1"]
+script = ExtResource("1_y2gwp")
+Text = "I know... but I want us to stay friends."
+Portrait = ExtResource("5_tq140")
+TextColor = Color(0.9, 0.59999996, 0.54, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_3ubr1"]
+script = ExtResource("1_y2gwp")
+Text = "Oh... well... so do I."
+Speaker = "Rock"
+Portrait = ExtResource("10_md6w6")
+TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_l0qop"]
+script = ExtResource("1_y2gwp")
+Text = "Really?!"
+Portrait = ExtResource("5_tq140")
+TextColor = Color(0.9, 0.59999996, 0.54, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_dulpo"]
+script = ExtResource("1_y2gwp")
+Text = "Of course! If it wasn't for you I'd still be stuck on that trail."
+Speaker = "Rock"
+Portrait = ExtResource("10_md6w6")
+TypewriterTime = 1.5
+TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_00nys"]
+script = ExtResource("1_y2gwp")
+Text = "But... are you sure?"
+Speaker = "Rock"
+Portrait = ExtResource("2_c1vo1")
+TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_wexvu"]
+script = ExtResource("1_y2gwp")
+Text = "ABSOLUTELY!"
+Portrait = ExtResource("11_gp23f")
+TypewriterTime = 0.5
+TextColor = Color(0.9, 0.59999996, 0.54, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_n8pyf"]
+script = ExtResource("1_y2gwp")
+Text = "With the help of another, you return to your origin!"
+Speaker = "Mythia"
+Portrait = ExtResource("2_nu6qa")
+TextColor = Color(0.672, 0.9, 0.54, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
 [resource]
 script = ExtResource("2_5dspf")
-Steps = Array[ExtResource("1_y2gwp")]([SubResource("Resource_o0ubs")])
+Steps = Array[ExtResource("1_y2gwp")]([SubResource("Resource_o0ubs"), SubResource("Resource_hqvmf"), SubResource("Resource_pqrbr"), SubResource("Resource_yr8tc"), SubResource("Resource_io3uv"), SubResource("Resource_si6le"), SubResource("Resource_60ojr"), SubResource("Resource_tq140"), SubResource("Resource_k0hvf"), SubResource("Resource_c1vo1"), SubResource("Resource_dh6pv"), SubResource("Resource_1wdu7"), SubResource("Resource_gp23f"), SubResource("Resource_md6w6"), SubResource("Resource_nu6qa"), SubResource("Resource_f0n60"), SubResource("Resource_mkh6f"), SubResource("Resource_t7u5d"), SubResource("Resource_c4bmi"), SubResource("Resource_wugrh"), SubResource("Resource_a87y1"), SubResource("Resource_3ubr1"), SubResource("Resource_l0qop"), SubResource("Resource_dulpo"), SubResource("Resource_00nys"), SubResource("Resource_wexvu"), SubResource("Resource_n8pyf")])
 metadata/_custom_type_script = "uid://daqld867c2jdh"

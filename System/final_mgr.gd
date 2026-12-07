@@ -62,7 +62,7 @@ func the_entire_ending() -> void:
 	await get_tree().create_timer(0.5).timeout
 	
 	#Finally, switch to "The End" scene
-	#TODO: "The End" scene
+	Transition.switch_scenes("res://UI/End/the_end.tscn")
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body is Player:

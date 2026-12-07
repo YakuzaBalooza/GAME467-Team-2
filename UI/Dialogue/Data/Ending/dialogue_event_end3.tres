@@ -1,13 +1,51 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://cbyqj6hcg8dpb"]
 
 [ext_resource type="Script" uid="uid://cq1mun7cai8ih" path="res://System/Data/Dialogue/dialogue_chat_data.gd" id="1_w53uh"]
+[ext_resource type="Texture2D" uid="uid://cm1y3dan03raa" path="res://UI/Dialogue/Portrait/ui_chat_lief_06.png" id="2_2olcq"]
+[ext_resource type="Texture2D" uid="uid://dsk3rnrddbc3y" path="res://UI/Dialogue/Portrait/ui_chat_lief_02.png" id="2_6bjva"]
 [ext_resource type="Script" uid="uid://daqld867c2jdh" path="res://System/Data/Dialogue/dialogue_data.gd" id="2_q3k6e"]
+[ext_resource type="Texture2D" uid="uid://cf6lw0qtfmfgr" path="res://UI/Dialogue/Portrait/ui_chat_corin_00.png" id="3_323ju"]
+[ext_resource type="Texture2D" uid="uid://3bbf203s1i8j" path="res://UI/Dialogue/Portrait/ui_chat_corin_01.png" id="5_06qtu"]
 
 [sub_resource type="Resource" id="Resource_o0ubs"]
 script = ExtResource("1_w53uh")
+Text = "I guess we better go home then."
+Portrait = ExtResource("2_6bjva")
+TextColor = Color(0.9, 0.59999996, 0.54, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_e32wo"]
+script = ExtResource("1_w53uh")
+Text = "Home?"
+Speaker = "Corin"
+Portrait = ExtResource("3_323ju")
+TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_e2oje"]
+script = ExtResource("1_w53uh")
+Text = "Yeah, you can stay with me as long as you need to."
+Portrait = ExtResource("2_2olcq")
+TypewriterTime = 1.5
+TextColor = Color(0.9, 0.59999996, 0.54, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_hyckq"]
+script = ExtResource("1_w53uh")
+Text = "Wow, thank you!"
+Speaker = "Corin"
+Portrait = ExtResource("5_06qtu")
+TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_4nedf"]
+script = ExtResource("1_w53uh")
+Text = "Let's go!"
+Portrait = ExtResource("2_2olcq")
+TextColor = Color(0.9, 0.59999996, 0.54, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
 [resource]
 script = ExtResource("2_q3k6e")
-Steps = Array[ExtResource("1_w53uh")]([SubResource("Resource_o0ubs")])
+Steps = Array[ExtResource("1_w53uh")]([SubResource("Resource_o0ubs"), SubResource("Resource_e32wo"), SubResource("Resource_e2oje"), SubResource("Resource_hyckq"), SubResource("Resource_4nedf")])
 metadata/_custom_type_script = "uid://daqld867c2jdh"

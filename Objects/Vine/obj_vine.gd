@@ -3,6 +3,8 @@ class_name Vine extends Node2D
 var player_in_vine: Player
 var player_attached: bool = false
 
+@onready var climb_audio: AudioStreamPlayer = $ClimbAudio
+
 func _ready() -> void:
 	process_physics_priority = 100
 	var area: Area2D = $Area2D
@@ -20,6 +22,7 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 			player_in_vine.on_pole = false
 		player_attached = false
 		Global.player.climb = false
+		climb_audio.stop()
 		player_in_vine = null
 
 func _physics_process(_delta: float) -> void:
@@ -33,12 +36,14 @@ func _physics_process(_delta: float) -> void:
 		player_attached = true
 		Global.player.climb = true
 		player_in_vine.on_pole = true
+		climb_audio.play()
 	
 	var horizontal_direction := Input.get_axis("MoveLeft", "MoveRight")
 	if player_attached and horizontal_direction != 0.0:
 		player_in_vine.on_pole = false
 		player_attached = false
 		Global.player.climb = false
+		climb_audio.stop()
 		player_in_vine.velocity.x = horizontal_direction * player_in_vine.MaxWalkSpeed
 		return
 	

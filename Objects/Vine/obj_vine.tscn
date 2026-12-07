@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c0c2pqln57pd3" path="res://Objects/Vine/obj_vine.gd" id="1_7qpr3"]
 [ext_resource type="Texture2D" uid="uid://vg77vk1vgby0" path="res://Objects/Vine/Art/obj_vine_light.png" id="2_7qpr3"]
+[ext_resource type="AudioStream" uid="uid://cl128wcv8nv00" path="res://Objects/Vine/Climbing 4_1.mp3" id="3_climb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g81ig"]
 size = Vector2(96, 432)
@@ -20,3 +21,7 @@ texture = ExtResource("2_7qpr3")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=319760879]
 position = Vector2(0, -216)
 shape = SubResource("RectangleShape2D_g81ig")
+
+[node name="ClimbAudio" type="AudioStreamPlayer" parent="." unique_id=1447397164]
+stream = ExtResource("3_climb")
+volume_db = 20.0

@@ -16,6 +16,7 @@ var rock : Rock
 #Reference to ColorRect for ending fade portion
 @export var rect : ColorRect
 
+##Triggers the final cutscene.
 func the_entire_ending() -> void:
 	#Set up player and do first scene step
 	player = Global.player
@@ -66,4 +67,4 @@ func the_entire_ending() -> void:
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body is Player:
-		the_entire_ending()
+		the_entire_ending() #Start final cutscene when Player collides

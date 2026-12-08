@@ -1,4 +1,7 @@
 class_name Switch extends Node2D
+#Switch can be hit with Rock to flip its state, activating LinkedObjects.
+
+##Emitted when this Switch changes states.
 signal state_changed(on: bool)
 
 ##The current state of this Switch.
@@ -15,6 +18,7 @@ var on : bool = false
 @export var SfxOff : AudioStream
 
 func _ready() -> void:
+	#StartOn initialization logic
 	if StartOn:
 		on = true
 		if StayOn: $Root.modulate = Color.PINK
@@ -22,9 +26,10 @@ func _ready() -> void:
 		update_obj_state()
 	else:
 		$Root.modulate = Color.AQUA
+	#Start float animation (cosmetic, no change to collision)
 	$Float.play("Float")
 
-var hit_squish : Tween
+##Attempts to flip state and call logic and cosmetic effects.
 func hit() -> void:
 	#Don't turn off if we should Stay On.
 	if StayOn:
@@ -35,11 +40,10 @@ func hit() -> void:
 	state_changed.emit(on)
 	print(name + ": " + str(on))
 	
-	update_obj_state()
-	
-	$AnimationPlayer.play("Spin")
+	update_obj_state() #Update LinkedObjects with new state
 	
 	#Visuals and sounds for state change.
+	$AnimationPlayer.play("Spin")
 	if on:
 		$CmnSfx.pitch_scale = 1.0
 		$CmnSfx.play_sound(SfxOn)
@@ -52,6 +56,7 @@ func hit() -> void:
 	if StayOn and on:
 		$Root.modulate = Color.PINK
 
+##Updates the state of LinkedObjects, via method state_change().
 func update_obj_state() -> void:
 	#Loop through LinkedObjects and handle state change.
 	if LinkedObjects.size() > 0:
@@ -59,10 +64,12 @@ func update_obj_state() -> void:
 			if obj.has_method("state_change"):
 				obj.state_change(on)
 			else:
+				#Push warning if object has no state_change() method
 				push_warning(name + ": Object " + obj.name + " has no state_change() method.")
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body is Rock:
+	if body is Rock: #Only do hit logic if body was Rock
 		hit()
+		#Force pick up Rock on hit
 		body.player_ref = Global.player
 		body._pick_up()

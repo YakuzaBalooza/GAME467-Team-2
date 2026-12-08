@@ -1,4 +1,5 @@
 class_name InputPrompt extends Control
+#InputPrompt is a UI element that shows a button and text describing the input's action.
 
 ##The title text to show for this InputPrompt. Leave blank to hide it.
 @export var Title : String
@@ -12,24 +13,24 @@ class_name InputPrompt extends Control
 func _ready() -> void:
 	setup()
 
+##Initialize display information.
 func setup() -> void:
 	$Root.offset_transform_scale = Vector2(1,0)
 	%Title.text = Title
 	%Action.text = Action
 	
-	if Title.is_empty():
+	if Title.is_empty(): #Hide title text if not set (making it optional)
 		%Title.hide()
 		%Icon.offset_transform_scale = Vector2(1,1)
-
-func _process(_delta: float) -> void:
-	if Global.usingPad:
-		if Icon_pad: %Icon.texture = Icon_pad
-		else: %Icon.hide()
+	
+	if Icon_kbm: #Set input icon, if set (optional)
+		%Icon.texture = Icon_kbm
 	else:
-		if Icon_kbm: %Icon.texture = Icon_kbm
-		else: %Icon.hide()
+		%Icon.hide()
 
+##Tween used for show/hide animation.
 var tween : Tween
+##Changes the visibility state of this InputPrompt (true for visible, false for hidden).
 func set_state(b: bool) -> void:
 	if tween:
 		tween.kill()

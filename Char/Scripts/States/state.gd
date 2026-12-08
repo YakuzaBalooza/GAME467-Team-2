@@ -1,4 +1,6 @@
 class_name State extends Node
+#Parent class for States, which handle specific logic while a State is active.
+#Based on: https://shaggydev.com/2023/10/08/godot-4-state-machines/
 
 ##The animation to play while in this State.
 @export var animation : String

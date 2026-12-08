@@ -5,6 +5,7 @@
 [ext_resource type="Theme" uid="uid://ddmgkhxsh4itr" path="res://UI/Common/Theme/BodyText.tres" id="3_gbbk2"]
 [ext_resource type="PackedScene" uid="uid://cnxmamrutgf8v" path="res://UI/Title/title_btn.tscn" id="4_ewcyg"]
 [ext_resource type="Script" uid="uid://bv1g08jeiejwu" path="res://Objects/Camera/game_camera.gd" id="5_y7csd"]
+[ext_resource type="Texture2D" uid="uid://d2eykj2gp330k" path="res://UI/Title/title.png" id="6_4sdol"]
 
 [node name="Title" type="Control" unique_id=572907748]
 layout_mode = 3
@@ -17,15 +18,14 @@ script = ExtResource("1_p6p2e")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1271265138]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 13
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
+anchor_bottom = 1.0
 offset_left = -223.5
-offset_top = -98.0
+offset_top = 64.0
 offset_right = 223.5
-offset_bottom = 98.0
+offset_bottom = -64.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 16
@@ -40,6 +40,7 @@ text = "Rock Bottom"
 layout_mode = 2
 size_flags_horizontal = 4
 theme = ExtResource("3_gbbk2")
+theme_override_constants/outline_size = 4
 text = "Between a Rock and a Hard Place"
 
 [node name="MarginContainer" type="MarginContainer" parent="VBoxContainer" unique_id=1227088423]
@@ -48,7 +49,7 @@ theme_override_constants/margin_bottom = 32
 
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=785601400]
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_vertical = 10
 theme_override_constants/separation = 32
 
 [node name="Start" parent="VBoxContainer/VBoxContainer" unique_id=868741290 instance=ExtResource("4_ewcyg")]
@@ -65,5 +66,12 @@ Text = "Quit Game"
 position = Vector2(640, 360)
 script = ExtResource("5_y7csd")
 metadata/_custom_type_script = "uid://bv1g08jeiejwu"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1804680461]
+z_index = -1
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("6_4sdol")
 
 [connection signal="pressed" from="VBoxContainer/VBoxContainer/Start" to="." method="_on_start_pressed"]

@@ -11,6 +11,10 @@ var camera : GameCamera
 var cur_screen : Screen
 
 #Logic for determining if player is using gamepad or KBM, for cosmetics only.
+#This has been disabled because of issues with the checks for setting usingPad.
+#We focused more on keyboard and mouse as the intended way to play anyways.
+
+##Whether a gamepad is being used or not.
 var usingPad : bool = false
 #func _input(event: InputEvent) -> void:
 	#if event is InputEventMouseMotion:

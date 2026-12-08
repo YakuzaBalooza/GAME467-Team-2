@@ -1,4 +1,5 @@
 //Adapted from: https://www.reddit.com/r/godot/comments/16jzakd/2d_tilemap_using_global_uv_tutorial/
+//This is like the original terrain shader, but with world space tiled UV instead of screen space.
 shader_type canvas_item;
 
 uniform sampler2D tex : repeat_enable;

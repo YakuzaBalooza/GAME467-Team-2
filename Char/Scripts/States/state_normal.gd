@@ -20,7 +20,7 @@ func enter() -> void:
 	pass #Pass to bypass inherit animation logic, since Normal handles multiple states itself.
 
 func process_physics(delta: float) -> State:
-	if !parent.on_pole:
+	if !parent.on_pole: #Don't do anything if on pole, as pole controls player position/velocity itself
 		#Handle gravity force.
 		if !parent.is_on_floor():
 			var s : float = GravityScale
@@ -52,13 +52,15 @@ func process_physics(delta: float) -> State:
 			%Sprite2D.flip_h = parent.velocity.x < 0
 		
 		parent.move_and_slide()
-		
 	return null
 
+##Returns if player can move or not.
 func can_move() -> bool:
-	return %WallJumpLock.is_stopped()
+	return %WallJumpLock.is_stopped() #Effectively always true, since we removed wall jump
+##Returns if player can jump or not.
 func can_jump() -> bool:
 	return parent.is_on_floor() and Input.is_action_just_pressed("Jump")
+##Returns if player can wall jump or not.
 func can_wall_jump() -> bool:
 	#return Input.is_action_just_pressed("Jump") and parent.is_on_wall_only() and (%WallCast1.is_colliding() or %WallCast2.is_colliding())
-	return false
+	return false #Always false, since we removed wall jump

@@ -1,4 +1,6 @@
 class_name StateMachine extends Node
+#StateMachine controls and manages the current state the parent is in.
+#Based on: https://shaggydev.com/2023/10/08/godot-4-state-machines/
 
 ##The current State this StateMachine is working with.
 var state_cur : State

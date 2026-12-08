@@ -11,7 +11,8 @@
 script = ExtResource("1_7niha")
 Text = "By the way..."
 Portrait = ExtResource("2_iig66")
-TextColor = Color(0.9, 0.59999996, 0.54, 1)
+TypewriterTime = 0.3
+TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
 [sub_resource type="Resource" id="Resource_6bjva"]
@@ -19,14 +20,16 @@ script = ExtResource("1_7niha")
 Text = "Hm?"
 Speaker = "Corin"
 Portrait = ExtResource("3_pyntv")
+TypewriterTime = 0.2
 TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
 [sub_resource type="Resource" id="Resource_06qtu"]
 script = ExtResource("1_7niha")
-Text = "Why were you a rock to begin with?"
+Text = "Why were you turned into a rock to begin with?"
 Portrait = ExtResource("4_oeeia")
-TextColor = Color(0.9, 0.59999996, 0.54, 1)
+TypewriterTime = 1.2
+TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
 [sub_resource type="Resource" id="Resource_4nedf"]
@@ -34,6 +37,7 @@ script = ExtResource("1_7niha")
 Text = "Heh... it's a long story..."
 Speaker = "Corin"
 Portrait = ExtResource("5_gm6ei")
+TypewriterTime = 0.6
 TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 

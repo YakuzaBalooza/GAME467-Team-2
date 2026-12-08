@@ -5,13 +5,21 @@
 
 [sub_resource type="Resource" id="Resource_74tt8"]
 script = ExtResource("1_6blqq")
-Text = "Once upon a time, a young adventurerer decided to make the fabled climb up the magical Mount Mythia. Even knowing the perilous journey they were about to begin, the young Leif couldn't have imagined how this story would unfold..."
+Text = "Once upon a time, a young adventurerer decided to make the fabled climb up the magical Mount Mythia."
 Speaker = "Narrator"
-TypewriterTime = 9.0
+TypewriterTime = 2.5
+TextColor = Color(0.6427982, 0.4493971, 0.974343, 1)
+metadata/_custom_type_script = "uid://cq1mun7cai8ih"
+
+[sub_resource type="Resource" id="Resource_knff4"]
+script = ExtResource("1_6blqq")
+Text = "Even knowing the perilous journey they were about to begin, the young Leif couldn't have imagined how this story would unfold..."
+Speaker = "Narrator"
+TypewriterTime = 3.3
 TextColor = Color(0.6427982, 0.4493971, 0.974343, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
 [resource]
 script = ExtResource("2_lj3qk")
-Steps = Array[ExtResource("1_6blqq")]([SubResource("Resource_74tt8")])
+Steps = Array[ExtResource("1_6blqq")]([SubResource("Resource_74tt8"), SubResource("Resource_knff4")])
 metadata/_custom_type_script = "uid://daqld867c2jdh"

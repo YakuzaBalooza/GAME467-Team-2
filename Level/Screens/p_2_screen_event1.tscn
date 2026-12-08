@@ -41,15 +41,12 @@ tile_map_data = PackedByteArray("AAALACwAAAABAAIAAAALACsAAAABAAEAAAALACoAAAABAAE
 [node name="ObjScreen" parent="." index="1" unique_id=2116035090]
 modulate = Color(0, 0.41666675, 1, 1)
 
-[node name="Node2D" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="0" unique_id=550144982 instance=ExtResource("3_2cs88")]
-position = Vector2(91, 450)
-
-[node name="Node2D2" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="1" unique_id=906986622 instance=ExtResource("3_2cs88")]
+[node name="Node2D2" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="0" unique_id=906986622 instance=ExtResource("3_2cs88")]
 position = Vector2(656, 224)
 scale = Vector2(1, 4)
 res = ExtResource("3_m07xj")
 
-[node name="ObjGrowthTrigger" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="2" unique_id=1609897620 instance=ExtResource("4_8mj8w")]
+[node name="ObjGrowthTrigger" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="1" unique_id=1609897620 instance=ExtResource("4_8mj8w")]
 growth = 1
 
 [node name="LvTerrainGrassStrip2" type="Sprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="0" unique_id=1431242354]

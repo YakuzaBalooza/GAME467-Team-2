@@ -62,6 +62,7 @@
 [ext_resource type="Texture2D" uid="uid://do846ewlf21pu" path="res://UI/Common/Input/mouse_left.png" id="55_komxd"]
 [ext_resource type="Texture2D" uid="uid://b2bmwa1q2jprn" path="res://Level/Assets/Decor/Tree/tree_2_0.png" id="55_nms1g"]
 [ext_resource type="Texture2D" uid="uid://bjmodjdn0escx" path="res://UI/Common/Input/keyboard_q.png" id="56_komxd"]
+[ext_resource type="PackedScene" uid="uid://dlth53nctewih" path="res://UI/Bark/bark_trigger.tscn" id="63_nms1g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2bo0h"]
 size = Vector2(65, 721)
@@ -745,5 +746,96 @@ offset_right = 13952.0
 offset_bottom = -1216.0
 Title = "@ Swing Apex"
 Action = "Jump Off"
+
+[node name="BarkTrigger" parent="Prompts" unique_id=667282331 instance=ExtResource("63_nms1g")]
+position = Vector2(565, 444)
+bark_text = "Let's go!"
+bark_time = 1.5
+
+[node name="BarkTrigger2" parent="Prompts" unique_id=279383269 instance=ExtResource("63_nms1g")]
+position = Vector2(2834, 184)
+bark_text = "Up we go!"
+bark_time = 1.5
+
+[node name="BarkTrigger3" parent="Prompts" unique_id=215805647 instance=ExtResource("63_nms1g")]
+position = Vector2(4291, -320)
+scale = Vector2(2.4399805, 2.283202)
+bark_text = "Woah!"
+bark_time = 1.5
+
+[node name="BarkTrigger4" parent="Prompts" unique_id=355018366 instance=ExtResource("63_nms1g")]
+position = Vector2(5404.9995, -346)
+scale = Vector2(3.9599805, 1.8399823)
+bark_text = "What's that?"
+bark_time = 1.5
+
+[node name="BarkTrigger5" parent="Prompts" unique_id=718890280 instance=ExtResource("63_nms1g")]
+position = Vector2(6146.0005, -615.00006)
+scale = Vector2(2.96, 2.96)
+bark_text = "That's cool."
+bark_time = 1.5
+
+[node name="BarkTrigger6" parent="Prompts" unique_id=164727113 instance=ExtResource("63_nms1g")]
+position = Vector2(7385.9995, -693.99994)
+scale = Vector2(3.04, 3.04)
+bark_text = "I'm getting the hang of this."
+bark_time = 2.0
+
+[node name="BarkTrigger7" parent="Prompts" unique_id=1443364412 instance=ExtResource("63_nms1g")]
+position = Vector2(10322, -1165)
+bark_text = "I'm getting tired..."
+bark_time = 1.0
+
+[node name="BarkTrigger8" parent="Prompts" unique_id=108377054 instance=ExtResource("63_nms1g")]
+position = Vector2(11893.001, -1222.0001)
+scale = Vector2(2.959961, 2.959961)
+bark_text = "You're kind of heavy..."
+bark_time = 2.0
+
+[node name="BarkTrigger9" parent="Prompts" unique_id=395384633 instance=ExtResource("63_nms1g")]
+position = Vector2(13443, -1279)
+bark_text = "Weeee!"
+bark_time = 2.0
+
+[node name="BarkTrigger10" parent="Prompts" unique_id=690597385 instance=ExtResource("63_nms1g")]
+position = Vector2(15453, -1866)
+scale = Vector2(2.8000782, 2.8000782)
+bark_text = "That one looks different..."
+bark_time = 2.5
+
+[node name="BarkTrigger11" parent="Prompts" unique_id=1441082034 instance=ExtResource("63_nms1g")]
+position = Vector2(19600, -2238)
+scale = Vector2(2.96, 2.96)
+bark_text = "This looks hard..."
+bark_time = 1.5
+
+[node name="BarkTrigger12" parent="Prompts" unique_id=13561546 instance=ExtResource("63_nms1g")]
+position = Vector2(20243, -4777)
+scale = Vector2(3.2439566, 3.24)
+bark_text = "Nailed it!"
+bark_time = 1.5
+
+[node name="BarkTrigger13" parent="Prompts" unique_id=1299723984 instance=ExtResource("63_nms1g")]
+position = Vector2(25072, -5618)
+scale = Vector2(3.16, 3.16)
+bark_text = "What's in that cave?"
+bark_time = 2.0
+
+[node name="BarkTrigger14" parent="Prompts" unique_id=691739793 instance=ExtResource("63_nms1g")]
+position = Vector2(25756, -5557)
+bark_text = "That must be it!"
+bark_time = 1.5
+
+[node name="BarkTrigger15" parent="Prompts" unique_id=52949639 instance=ExtResource("63_nms1g")]
+position = Vector2(25069, -6057)
+scale = Vector2(3.5600781, 3.5600781)
+bark_text = "WOAH!"
+bark_time = 2.0
+
+[node name="BarkTrigger16" parent="Prompts" unique_id=504671939 instance=ExtResource("63_nms1g")]
+position = Vector2(26185, -6576)
+scale = Vector2(4.600078, 4.600078)
+bark_text = "We're almost there!"
+bark_time = 1.0
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

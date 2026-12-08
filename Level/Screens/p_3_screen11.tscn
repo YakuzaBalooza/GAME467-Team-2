@@ -16,7 +16,7 @@ tile_map_data = PackedByteArray("AABPACsAAAACAAEAAABPACoAAAACAAEAAABPACkAAAACAAE
 
 [node name="ObjJumppad" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="0" unique_id=1945361313 instance=ExtResource("3_wtyvq")]
 position = Vector2(704, 496)
-BounceForce = -1600.0
+BounceForce = -1650.0
 
 [node name="Decor_Fore" parent="." index="3" unique_id=1039333771]
 z_index = 2

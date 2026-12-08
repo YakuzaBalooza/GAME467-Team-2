@@ -11,16 +11,18 @@
 
 [sub_resource type="Resource" id="Resource_o0ubs"]
 script = ExtResource("1_78x0w")
-Text = "Whoa... Corin?"
+Text = "Woah... Corin?"
 Portrait = ExtResource("2_gpa5o")
-TextColor = Color(0.9, 0.59999996, 0.54, 1)
+TypewriterTime = 0.4
+TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
 [sub_resource type="Resource" id="Resource_gp23f"]
 script = ExtResource("1_78x0w")
-Text = "... Leif?"
+Text = "...Leif?"
 Speaker = "Corin"
 Portrait = ExtResource("3_r352j")
+TypewriterTime = 0.3
 TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
@@ -29,14 +31,16 @@ script = ExtResource("1_78x0w")
 Text = "I'm... I'm human again!"
 Speaker = "Corin"
 Portrait = ExtResource("4_wl1su")
+TypewriterTime = 0.6
 TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
 [sub_resource type="Resource" id="Resource_e32wo"]
 script = ExtResource("1_78x0w")
-Text = "Whoa, you're taller than I thought you'd be."
+Text = "Woah, you're taller than I thought you'd be!"
 Portrait = ExtResource("5_r352j")
-TextColor = Color(0.9, 0.59999996, 0.54, 1)
+TypewriterTime = 1.1
+TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
 [sub_resource type="Resource" id="Resource_wl1su"]
@@ -44,6 +48,7 @@ script = ExtResource("1_78x0w")
 Text = "What's that supposed to mean?"
 Speaker = "Corin"
 Portrait = ExtResource("6_wl1su")
+TypewriterTime = 0.8
 TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
@@ -51,22 +56,25 @@ metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 script = ExtResource("1_78x0w")
 Text = "Joking! But still, I can't believe it!"
 Portrait = ExtResource("5_r352j")
-TextColor = Color(0.9, 0.59999996, 0.54, 1)
+TypewriterTime = 0.8
+TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
 [sub_resource type="Resource" id="Resource_e2oje"]
 script = ExtResource("1_78x0w")
-Text = "I know. Thank you so much!"
+Text = "I know... It feels like a dream."
 Speaker = "Corin"
 Portrait = ExtResource("4_wl1su")
+TypewriterTime = 0.7
 TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
 [sub_resource type="Resource" id="Resource_r352j"]
 script = ExtResource("1_78x0w")
-Text = "You're the bestest friend I could ask for!"
+Text = "Seriously, you're the best! Thank you for everything."
 Speaker = "Corin"
 Portrait = ExtResource("4_wl1su")
+TypewriterTime = 1.3
 TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
@@ -75,16 +83,17 @@ script = ExtResource("1_78x0w")
 Text = "I am pleased to see you two so delighted!"
 Speaker = "Mythia"
 Portrait = ExtResource("7_e32wo")
-TextColor = Color(0.672, 0.9, 0.54, 1)
+TypewriterTime = 1.2
+TextColor = Color(0.52266663, 0.7, 0.42000002, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
 [sub_resource type="Resource" id="Resource_nic5w"]
 script = ExtResource("1_78x0w")
-Text = "It was an honour to observe your teamwork, Leif and Corin."
+Text = "It was an honour to watch your teamwork, Leif and Corin."
 Speaker = "Mythia"
 Portrait = ExtResource("7_e32wo")
 TypewriterTime = 1.5
-TextColor = Color(0.672, 0.9, 0.54, 1)
+TextColor = Color(0.52266663, 0.7, 0.42000002, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
 [sub_resource type="Resource" id="Resource_hfdd1"]
@@ -99,23 +108,26 @@ metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 script = ExtResource("1_78x0w")
 Text = "Yeah! Thank you so much!"
 Portrait = ExtResource("5_r352j")
-TextColor = Color(0.9, 0.59999996, 0.54, 1)
+TypewriterTime = 0.6
+TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
 [sub_resource type="Resource" id="Resource_x80dl"]
 script = ExtResource("1_78x0w")
-Text = "And with this, I shall depart."
+Text = "I'm glad to have met you too. Now, I must depart."
 Speaker = "Mythia"
 Portrait = ExtResource("7_e32wo")
-TextColor = Color(0.672, 0.9, 0.54, 1)
+TypewriterTime = 1.3
+TextColor = Color(0.52266663, 0.7, 0.42000002, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
 [sub_resource type="Resource" id="Resource_w6g10"]
 script = ExtResource("1_78x0w")
-Text = "Until we meet again, my child..."
+Text = "Until we meet again, my children..."
 Speaker = "Mythia"
 Portrait = ExtResource("7_e32wo")
-TextColor = Color(0.672, 0.9, 0.54, 1)
+TypewriterTime = 0.8
+TextColor = Color(0.52266663, 0.7, 0.42000002, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
 [resource]

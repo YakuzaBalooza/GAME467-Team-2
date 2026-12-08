@@ -3,7 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://cdj2y1txxlwpe" path="res://Char/player.tscn" id="1_vyhko"]
 [ext_resource type="TileSet" uid="uid://qw5xns3ky5ph" path="res://Level/Test/Tileset/tileset_test.tres" id="2_a4qby"]
 [ext_resource type="PackedScene" uid="uid://d32fdsyigwphv" path="res://Level/Test/Dialogue/dialogue_collider.tscn" id="3_hqjxo"]
-[ext_resource type="Resource" uid="uid://dilw6hlr7t28l" path="res://UI/Dialogue/Data/dialogue_event_end.tres" id="4_a4qby"]
+[ext_resource type="Resource" uid="uid://dc0h40gqx3ox8" path="res://UI/Dialogue/Data/Ending/dialogue_event_end1.tres" id="4_hqjxo"]
+[ext_resource type="PackedScene" uid="uid://dlth53nctewih" path="res://UI/Bark/bark_trigger.tscn" id="5_hqjxo"]
 
 [node name="Test" type="Node2D" unique_id=1797935304]
 
@@ -17,5 +18,9 @@ tile_map_data = PackedByteArray("AAAAABEAAQACAAEAAAABABEAAQACAAEAAAACABEAAQACAAE
 tile_set = ExtResource("2_a4qby")
 
 [node name="Node2D" parent="." unique_id=550144982 instance=ExtResource("3_hqjxo")]
-position = Vector2(320, 552)
-res = ExtResource("4_a4qby")
+position = Vector2(895, 525)
+res = ExtResource("4_hqjxo")
+
+[node name="BarkTrigger" parent="." unique_id=667282331 instance=ExtResource("5_hqjxo")]
+position = Vector2(663, 586)
+bark_text = "I'm getting the hang of this"

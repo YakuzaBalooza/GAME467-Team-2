@@ -10,15 +10,16 @@
 script = ExtResource("1_7cmun")
 Text = "Wow, I can't believe we made it..."
 Portrait = ExtResource("2_7cubh")
-TextColor = Color(0.9, 0.59999996, 0.54, 1)
+TypewriterTime = 0.7
+TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
 [sub_resource type="Resource" id="Resource_u32jv"]
 script = ExtResource("1_7cmun")
-Text = "Yeah..."
+Text = "Yeah... It's just like I remember it"
 Speaker = "Rock"
 Portrait = ExtResource("3_5uh1r")
-TypewriterTime = 0.75
+TypewriterTime = 0.7
 TextColor = Color(0.49019608, 0.5764706, 0.7019608, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
@@ -26,7 +27,8 @@ metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 script = ExtResource("1_7cmun")
 Text = "Wait, what's that?"
 Portrait = ExtResource("4_swmp4")
-TextColor = Color(0.9, 0.59999996, 0.54, 1)
+TypewriterTime = 0.4
+TextColor = Color(0.83663577, 0.37534755, 0.333364, 1)
 metadata/_custom_type_script = "uid://cq1mun7cai8ih"
 
 [resource]

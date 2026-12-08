@@ -41,12 +41,9 @@ tile_map_data = PackedByteArray("AAALACwAAAABAAIAAAALACsAAAABAAEAAAALACoAAAABAAE
 [node name="ObjScreen" parent="." index="1" unique_id=2116035090]
 modulate = Color(0, 0.41666675, 1, 1)
 
-[node name="Node2D" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="0" unique_id=550144982 instance=ExtResource("4_4ch4y")]
-position = Vector2(91, 450)
+[node name="ObjGrowthTrigger" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="0" unique_id=1609897620 instance=ExtResource("5_jswke")]
 
-[node name="ObjGrowthTrigger" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="1" unique_id=1609897620 instance=ExtResource("5_jswke")]
-
-[node name="Node2D2" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="2" unique_id=804030546 instance=ExtResource("4_4ch4y")]
+[node name="Node2D2" parent="Objects" parent_id_path=PackedInt32Array(1616740443) index="1" unique_id=804030546 instance=ExtResource("4_4ch4y")]
 position = Vector2(656, 224)
 scale = Vector2(1, 4)
 res = ExtResource("3_dtpd0")

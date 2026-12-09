@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://mg1nio31tueq" path="res://Level/Assets/Terrain/lv_terrain_grass_end0.png" id="4_2ikfn"]
 [ext_resource type="Texture2D" uid="uid://bsfi03jx4xy2n" path="res://Level/Assets/Terrain/lv_terrain_grass_strip0.png" id="5_i1as7"]
 [ext_resource type="Texture2D" uid="uid://cvksbe6gpwsww" path="res://Level/Assets/Sky/lv_sky_screen2.png" id="6_2ikfn"]
+[ext_resource type="PackedScene" uid="uid://dbdyy8boofc83" path="res://Level/Assets/Decor/Butterfly/decor_butterfly_fairy.tscn" id="6_i1as7"]
 
 [node name="ScreenBase" unique_id=390357545 instance=ExtResource("1_lvnlo")]
 
@@ -19,31 +20,47 @@ tile_map_data = PackedByteArray("AAD//wAAAQASAAUAAAAAAAAAAQATAAUAAAABAAAAAQATAAU
 tile_set = ExtResource("2_qd7rw")
 
 [node name="LvTerrainGrassStrip3" type="Sprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="0" unique_id=662982468]
+modulate = Color(0.64, 1, 0.922, 1)
 position = Vector2(960, 440)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("3_vp0nn")
 
 [node name="LvTerrainGrassStrip5" type="Sprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="1" unique_id=1434990647]
+modulate = Color(0.64, 1, 0.922, 1)
 position = Vector2(904, 448)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_2ikfn")
 
 [node name="LvTerrainGrassStrip6" type="Sprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="2" unique_id=508345496]
+modulate = Color(0.64, 1, 0.922, 1)
 position = Vector2(1016, 448)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_2ikfn")
 
 [node name="LvTerrainGrassStrip7" type="Sprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="3" unique_id=113222478]
+modulate = Color(0.64, 1, 0.922, 1)
 z_index = 1
 position = Vector2(1032, 392)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_2ikfn")
 
 [node name="LvTerrainGrassStrip4" type="Sprite2D" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="4" unique_id=218994438]
+modulate = Color(0.64, 1, 0.922, 1)
 position = Vector2(1152, 376)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("5_i1as7")
 flip_h = true
 
-[node name="LvSkyScreen0" parent="Decor_Back" parent_id_path=PackedInt32Array(2127528443) index="0" unique_id=1889887687]
+[node name="DecorButterfly" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="5" unique_id=1501988313 instance=ExtResource("6_i1as7")]
+position = Vector2(896, 192)
+scale = Vector2(0.5, 0.5)
+
+[node name="DecorButterfly2" parent="Decor_Fore" parent_id_path=PackedInt32Array(1039333771) index="6" unique_id=310072392 instance=ExtResource("6_i1as7")]
+position = Vector2(1152, 128)
+scale = Vector2(-0.5, 0.5)
+
+[node name="Decor_Back" parent="." index="4" unique_id=2127528443]
+modulate = Color(0.64, 1, 0.922, 1)
+
+[node name="LvSkyScreen0" parent="Decor_Back" index="0" unique_id=1889887687]
 texture = ExtResource("6_2ikfn")

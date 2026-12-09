@@ -1,0 +1,25 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://byjwb3ke7hbe3"]
+
+[ext_resource type="Texture2D" uid="uid://drxiu0etbtclb" path="res://Level/Assets/Decor/Campfire/lv_decor_campfire.png" id="1_wsojw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m07xj"]
+atlas = ExtResource("1_wsojw")
+region = Rect2(0, 0, 136, 186)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jp06"]
+atlas = ExtResource("1_wsojw")
+region = Rect2(136, 0, 136, 186)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m07xj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jp06")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
